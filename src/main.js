@@ -6,9 +6,16 @@ import { UI } from './ui.js';
 async function waitForFonts() {
   if (!document.fonts || !document.fonts.ready) return;
   try {
+    const load = (spec, text) => document.fonts.load(spec, text).catch(() => null);
     await Promise.race([
-      document.fonts.ready,
-      new Promise((resolve) => window.setTimeout(resolve, 1800)),
+      Promise.all([
+        load('300 90px "Cormorant Garamond"', 'Happy Birthday'),
+        load('500 100px "Noto Serif SC"', '家琅!'),
+        load('400 24px "Noto Serif SC"', '看看蛋糕再看一次'),
+        load('400 16px "Noto Sans SC"', '正在收集星光'),
+        document.fonts.ready,
+      ]),
+      new Promise((resolve) => window.setTimeout(resolve, 2400)),
     ]);
   } catch (err) {
     /* fall back to system serif metrics */

@@ -39,6 +39,12 @@ const FilmShader = {
 
     void main() {
       vec3 col = texture2D(tDiffuse, vUv).rgb;
+      // Never let a NaN/Inf pixel (e.g. an undefined pow() in a particle shader)
+      // turn into a black rectangle after bloom blurring.
+      // NaN fails self-comparison, which survives driver NaN-assumptions better
+      // than the isnan() intrinsic (ANGLE D3D11 warns / may optimise isnan out).
+      if (col.r != col.r || col.g != col.g || col.b != col.b || abs(col.r) > 1e4 || abs(col.g) > 1e4 || abs(col.b) > 1e4) col = vec3(0.0);
+      col = clamp(col, vec3(0.0), vec3(64.0));
 
       // Warm cinematic grade: amber in the shadows, cream in the highlights.
       float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
@@ -82,6 +88,16 @@ export class PostFX {
     this.composer = new EffectComposer(renderer, target);
     this.renderPass = new RenderPass(scene, camera);
     this.bloomPass = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.6, 0.62, 0.78);
+    // Sanitize the bloom input: one NaN texel in a HalfFloat target otherwise
+    // spreads through the blur pyramid into large black rectangles.
+    this.bloomPass.materialHighPassFilter.fragmentShader =
+      this.bloomPass.materialHighPassFilter.fragmentShader.replace(
+        'vec4 texel = texture2D( tDiffuse, vUv );',
+        `vec4 texel = texture2D( tDiffuse, vUv );
+        vec3 safeRgb = texel.rgb;
+        if ( safeRgb.r != safeRgb.r || safeRgb.g != safeRgb.g || safeRgb.b != safeRgb.b || abs( safeRgb.r ) > 1e5 || abs( safeRgb.g ) > 1e5 || abs( safeRgb.b ) > 1e5 ) safeRgb = vec3( 0.0 );
+        texel = vec4( clamp( safeRgb, vec3( 0.0 ), vec3( 256.0 ) ), 1.0 );`
+      );
     this.filmPass = new ShaderPass(FilmShader);
     this.outputPass = new OutputPass();
 

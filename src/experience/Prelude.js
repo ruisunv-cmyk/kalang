@@ -440,13 +440,16 @@ export class Prelude {
           uniform float uAlpha;
           varying vec2 vUv;
           void main() {
-            float x = vUv.x;
+            // Clamped base: pow() with a negative base is undefined and yields
+            // NaN on ANGLE/D3D, which bloom then smears into black rectangles.
+            float x = clamp(vUv.x, 0.0, 1.0);
             float y = (vUv.y - 0.5) * 2.0;
             float taper = pow(x, 1.6);
             float core = exp(-(y * y) / (0.012 + 0.05 * taper));
             float glow = exp(-(y * y) / (0.09 + 0.5 * taper));
             float trail = pow(x, 2.6);
-            float head = exp(-pow((1.0 - x) * 16.0, 2.0)) * exp(-(y * y) / 0.35);
+            float dx = (1.0 - x) * 16.0;
+            float head = exp(-dx * dx) * exp(-(y * y) / 0.35);
             float a = ((core * 0.85 + glow * 0.3) * trail + head * 0.9) * uAlpha;
             // Only luminous fragments should render; hide the rectangular plane's
             // transparent corners so they cannot appear as a dark polygon.
@@ -503,12 +506,13 @@ export class Prelude {
         uniform float uAlpha;
         varying vec2 vUv;
         void main() {
-          float x = vUv.x;
+          float x = clamp(vUv.x, 0.0, 1.0);
           float y = (vUv.y - 0.5) * 2.0;
           float trail = pow(x, 2.6);
           float core = exp(-y * y * 26.0);
           float glow = exp(-y * y * 3.2) * 0.42;
-          float head = exp(-pow((1.0 - x) * 9.0, 2.0));
+          float sx = (1.0 - x) * 9.0;
+          float head = exp(-sx * sx);
           float a = ((core * 0.9 + glow) * trail + head * (core * 0.9 + glow * 1.6)) * uAlpha;
           vec3 col = mix(vec3(1.0, 0.7, 0.36), vec3(1.0, 0.95, 0.84), clamp(head + core * trail, 0.0, 1.0));
           gl_FragColor = vec4(col * a * 1.25, a);
@@ -730,7 +734,8 @@ export class Prelude {
         void main() {
           vec2 d = (vNdc - uCenter) * vec2(uAspect, 1.0);
           float r = length(d);
-          float ring = exp(-pow((r - uRadius) / max(0.001, uThick), 2.0));
+          float q = (r - uRadius) / max(0.001, uThick);
+          float ring = exp(-q * q);
           float inner = smoothstep(uRadius, uRadius * 0.1, r) * 0.2;
           float flash = exp(-r * r * 2.4) * uFlash;
           float a = (ring * 0.95 + inner * step(0.001, uRadius)) * uAlpha + flash;
@@ -775,17 +780,18 @@ export class Prelude {
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     ctx.clearRect(0, 0, W, H);
     const fontPx = H;
-    ctx.font = `600 ${fontPx}px "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif`;
+    ctx.font = `500 ${fontPx}px "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    // Keep in sync with .title__name { letter-spacing: 0.08em }.
     try {
-      ctx.letterSpacing = `${(fontPx * 0.06).toFixed(2)}px`;
+      ctx.letterSpacing = `${(fontPx * 0.08).toFixed(2)}px`;
     } catch (err) {
       /* older browsers simply skip letter spacing */
     }
     ctx.fillStyle = '#fff';
     // The DOM box includes the trailing letter-spacing, so nudge by half of it.
-    ctx.fillText(NAME_TEXT, W / 2 + fontPx * 0.03, H * 0.5);
+    ctx.fillText(NAME_TEXT, W / 2 + fontPx * 0.04, H * 0.5);
 
     const data = ctx.getImageData(0, 0, W, H).data;
     const step = H < 112 ? 1 : 2;
