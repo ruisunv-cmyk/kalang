@@ -448,6 +448,9 @@ export class Prelude {
             float trail = pow(x, 2.6);
             float head = exp(-pow((1.0 - x) * 16.0, 2.0)) * exp(-(y * y) / 0.35);
             float a = ((core * 0.85 + glow * 0.3) * trail + head * 0.9) * uAlpha;
+            // Only luminous fragments should render; hide the rectangular plane's
+            // transparent corners so they cannot appear as a dark polygon.
+            if (a < 0.012) discard;
             vec3 col = mix(vec3(1.0, 0.66, 0.3), vec3(1.0, 0.93, 0.8), clamp(head + core * trail * 0.4, 0.0, 1.0));
             gl_FragColor = vec4(col * a * 1.3, a);
           }
