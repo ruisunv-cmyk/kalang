@@ -1,0 +1,20 @@
+{
+  "name": "kalang-birthday",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Happy Birthday 家琅 — a cinematic black-and-gold birthday card for kalang.space",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^7.0.0"
+  },
+  "homepage": "https://kalang.space"
+}

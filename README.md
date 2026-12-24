@@ -1,0 +1,44 @@
+# kalang.space — Happy Birthday 家琅!
+
+一份黑金与星光质感的沉浸式生日贺卡，发布在 **https://kalang.space**。
+
+单画布 Three.js 场景，一条状态机串起四幕：
+
+1. **许愿** — 暗场里金色星尘向蛋糕汇聚，双层蛋糕与五支蜡烛逐一点亮，光标靠近时星尘像被引力牵引一样绕着蛋糕旋转。
+2. **此刻** — 对着麦克风轻轻吹气，火苗被吹弯、逐支熄灭并化作烟雾与金色微粒；没有麦克风时，轻点或按住任意处即可。
+3. **回忆** — 黑暗里先亮起一粒金光，像瞳孔一样绽开，随后 36,864 个粒子（GPGPU 模拟）从那只眼睛向外铺开，把照片一点点“想”出来。
+4. **永远** — 照片带着 2.5D 视差悬浮，手划过的地方粒子散开、露出底下的照片，停手后弹簧物理慢慢复原。
+
+## 本地运行
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # 产物输出到 dist/
+npm run preview
+```
+
+预览用的隐藏入口：`/?skip=wish | lit | blow | memory | forever`。
+
+## 部署
+
+推送到 `main` 分支后，`.github/workflows/deploy.yml` 会自动 `npm ci && npm run build`，并把 `dist/` 发布到 GitHub Pages；`public/CNAME` 会把站点绑定到自定义域名 `kalang.space`。
+
+## 目录
+
+```
+index.html                 页面骨架（封面、HUD、提示、结局）
+src/style.css              全部样式与中文字体声明
+src/main.js                启动入口
+src/ui.js                  DOM 层：提示、麦克风能量条、幕名、结局
+src/audio/AudioEngine.js   程序化生成的背景音乐（Web Audio）
+src/audio/BlowDetector.js  麦克风吹气检测（音量 + 频谱 + 持续时间）
+src/experience/
+  Experience.js            总控：状态机、相机、指针、各幕切换
+  CakeWorld.js             蛋糕、蜡烛、火焰/烟雾着色器、星尘与汇聚粒子
+  MemoryScene.js           GPGPU 照片粒子、光种、照片底图与光边
+  Backdrop.js              背景穹顶与环境光
+  PostFX.js                辉光、胶片调色、暗角与颗粒
+  utils.js                 数学工具与 GLSL 噪声
+public/assets/             照片、字体（含按需子集化的中文字体）
+```

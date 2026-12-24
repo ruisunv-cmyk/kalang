@@ -1,0 +1,45 @@
+import './style.css';
+import { Experience } from './experience/Experience.js';
+import { UI } from './ui.js';
+
+async function boot() {
+  const canvas = document.getElementById('webgl');
+  const loaderText = document.querySelector('.loader p');
+
+  let experience;
+  try {
+    experience = new Experience({ canvas });
+  } catch (err) {
+    console.error('[Boot] WebGL unavailable', err);
+    if (loaderText) loaderText.textContent = '这个页面需要支持 WebGL 的浏览器';
+    return;
+  }
+
+  const ui = new UI({
+    onBegin: () => experience.begin(),
+    onReplay: () => window.location.reload(),
+    onSoundToggle: () => {
+      const muted = experience.toggleSound();
+      ui.setSoundMuted(muted);
+    },
+  });
+  experience.attachUI(ui);
+
+  try {
+    await experience.init();
+    ui.setReady();
+
+    // Hidden preview/test hooks, e.g. /?skip=lit or /?skip=forever
+    const skip = new URLSearchParams(window.location.search).get('skip');
+    if (skip) experience.debugJump(skip);
+  } catch (err) {
+    console.error('[Boot] failed to gather starlight', err);
+    if (loaderText) loaderText.textContent = '星光没能如约而至，请刷新页面再试';
+  }
+
+  // Handy for debugging and for automated visual checks.
+  window.__experience = experience;
+  window.__ui = ui;
+}
+
+boot();

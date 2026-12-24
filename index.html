@@ -1,26 +1,109 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b12">
-  <meta name="description" content="Kalang — a new digital space.">
-  <title>kalang.space</title>
-  <style>
-    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; overflow: hidden; color: #f4f1eb; background: radial-gradient(ellipse at 50% 42%, #20243b 0%, #101321 38%, #080a10 76%); }
-    .orb { position: fixed; width: min(62vw, 620px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b9b8d8 0%, #7379a8 10%, #393f68 30%, #171c35 58%, transparent 70%); filter: blur(2px); opacity: .62; animation: breathe 12s ease-in-out infinite alternate; }
-    .grain { position: fixed; inset: 0; opacity: .13; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
-    main { position: relative; text-align: center; padding: 2rem; }
-    h1 { margin: 0; font-size: clamp(3.5rem, 12vw, 8rem); font-weight: 300; letter-spacing: -.085em; line-height: 1; }
-    p { margin: 1.4rem 0 0; color: #aeb1c5; font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; }
-    @keyframes breathe { from { transform: scale(.91) translateY(1.5%); opacity: .45; } to { transform: scale(1.06) translateY(-1.5%); opacity: .75; } }
-    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
-  </style>
-</head>
-<body>
-  <div class="orb" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
-  <main><h1>kalang</h1><p>A space of its own</p></main>
-</body>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#030201" />
+    <meta
+      name="description"
+      content="Happy Birthday 家琅！一份黑金与星光的生日仪式。"
+    />
+    <title>Happy Birthday 家琅!</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050301'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6L16 4z' fill='%23e8b76b'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="/assets/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <div id="app" data-phase="landing">
+      <canvas id="webgl" aria-label="一只金色的生日蛋糕、五支蜡烛，以及由光组成的回忆"></canvas>
+
+      <header class="hud" id="hud" aria-hidden="true">
+        <div class="brand">
+          <span class="brand__star" aria-hidden="true">✦</span>
+          <span>A Wish in the Universe</span>
+        </div>
+        <button id="sound-toggle" class="icon-btn sound-toggle" type="button" aria-label="静音" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.2v5.6h3.6L12.6 19V5L7.6 9.2H4z" fill="currentColor" />
+            <path class="sound-wave" d="M15.4 9.1c1.2 1.4 1.2 4.4 0 5.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            <path class="sound-wave" d="M18.1 6.6c2.5 2.7 2.5 8.1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            <path class="sound-mute" d="M15.6 9.4l4.6 5.2M20.2 9.4l-4.6 5.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+        </button>
+      </header>
+
+      <aside class="chapters" id="chapters" aria-hidden="true">
+        <span data-act="0"><b>01</b><i></i></span>
+        <span data-act="1"><b>02</b><i></i></span>
+        <span data-act="2"><b>03</b><i></i></span>
+        <span data-act="3"><b>04</b><i></i></span>
+      </aside>
+
+      <section class="landing" id="landing" aria-labelledby="landing-title">
+        <div class="landing__inner">
+          <h1 class="title reveal reveal-2" id="landing-title">
+            <span class="title__en">Happy Birthday</span>
+            <em class="title__name">家琅!</em>
+          </h1>
+          <div class="ornament reveal reveal-3" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24"><path d="M12 1.6l2.5 7.9 7.9 2.5-7.9 2.5-2.5 7.9-2.5-7.9L1.6 12l7.9-2.5L12 1.6z" /></svg>
+            <span></span>
+          </div>
+          <button id="begin-btn" class="btn btn--primary reveal reveal-5" type="button" disabled>
+            <span>看看蛋糕</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__inner">
+          <div class="loader__star" aria-hidden="true"></div>
+          <p>正在收集星光</p>
+        </div>
+      </div>
+
+      <div class="bottom-ui is-hidden" id="bottom-ui">
+        <div class="hint" id="hint" aria-live="polite"></div>
+        <div class="mic" id="mic" aria-hidden="true">
+          <span class="mic__label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 0 0 3.2-3.2V6.2a3.2 3.2 0 0 0-6.4 0V12a3.2 3.2 0 0 0 3.2 3.2zM6.2 11.6a5.8 5.8 0 0 0 11.6 0M12 17.4V21M8.8 21h6.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" /></svg>
+            你的呼吸
+          </span>
+          <span class="mic__track"><i id="mic-fill"></i></span>
+        </div>
+        <div class="act" id="act">
+          <span class="act__num" id="act-num">01</span>
+          <span class="act__rule"></span>
+          <span class="act__name" id="act-name">许愿</span>
+          <span class="act__total">/ 04</span>
+        </div>
+      </div>
+
+      <section class="finale" id="finale" aria-hidden="true">
+        <p class="finale__quote">
+          <span>In this infinite universe,</span>
+          <em>my favorite place is beside you.</em>
+        </p>
+        <div class="finale__meta">
+          <i></i>
+          <span>Happy Birthday, my love</span>
+          <i></i>
+        </div>
+        <div class="finale__actions">
+          <button id="replay-btn" class="btn btn--ghost" type="button">再看一次</button>
+          <span class="finale__hint">用手穿过这片光</span>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

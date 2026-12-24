@@ -1,0 +1,9 @@
+node_modules/
+dist/
+shots/
+scripts/
+.tmp-fonts/
+.workbuddy-ai/
+*.log
+.DS_Store
+Thumbs.db
