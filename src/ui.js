@@ -8,6 +8,7 @@ export class UI {
     this.loader = document.getElementById('loader');
     this.landing = document.getElementById('landing');
     this.beginBtn = document.getElementById('begin-btn');
+    this.nameText = document.getElementById('landing-name');
     this.replayBtn = document.getElementById('replay-btn');
     this.soundToggle = document.getElementById('sound-toggle');
     this.hud = document.getElementById('hud');
@@ -27,8 +28,10 @@ export class UI {
 
     this._hintTimer = null;
     this._toastTimer = null;
+    this._liveTimer = null;
     this._currentHint = '';
     this._micShown = false;
+    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.beginBtn.addEventListener('click', () => this.callbacks.onBegin && this.callbacks.onBegin());
     this.replayBtn.addEventListener('click', () => this.callbacks.onReplay && this.callbacks.onReplay());
@@ -40,9 +43,38 @@ export class UI {
   }
 
   setReady() {
-    this.beginBtn.disabled = false;
+    this.loader.classList.add('is-hidden');
+  }
+
+  /** Start the opening clock (CSS timeline + dust layout); unlock the portal once it has formed. */
+  startLanding() {
     this.landing.classList.add('is-ready');
-    window.setTimeout(() => this.loader.classList.add('is-hidden'), 260);
+    if (this.callbacks.onLandingLayout) this.callbacks.onLandingLayout();
+    window.clearTimeout(this._liveTimer);
+    const delay = this.reducedMotion ? 320 : 5900;
+    this._liveTimer = window.setTimeout(() => {
+      this.beginBtn.disabled = false;
+      this.landing.classList.add('is-live');
+    }, delay);
+  }
+
+  getLandingNameRect() {
+    return this.nameText ? this.nameText.getBoundingClientRect() : null;
+  }
+
+  getLandingButtonRect() {
+    return this.beginBtn.getBoundingClientRect();
+  }
+
+  /** The portal was pressed: flash from its centre, dissolve the cover, then clear it. */
+  burstLanding({ autoHide = true } = {}) {
+    window.clearTimeout(this._liveTimer);
+    const rect = this.beginBtn.getBoundingClientRect();
+    this.landing.style.setProperty('--bx', `${rect.left + rect.width / 2}px`);
+    this.landing.style.setProperty('--by', `${rect.top + rect.height / 2}px`);
+    this.beginBtn.disabled = true;
+    this.landing.classList.add('is-burst');
+    if (autoHide) window.setTimeout(() => this.hideLanding(), 1180);
   }
 
   hideLanding() {

@@ -106,7 +106,7 @@ button {
   display: grid;
   place-items: center;
   background: #020101;
-  transition: opacity 1.3s ease, visibility 1.3s ease;
+  transition: opacity 0.85s ease, visibility 0.85s ease;
 }
 
 .loader.is-hidden {
@@ -154,8 +154,27 @@ button {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Landing                                                            */
+/*  Landing — a small ritual in the dark                               */
+/*                                                                     */
+/*  The CSS clock below mirrors PRELUDE_TIMING in Prelude.js:          */
+/*    streak  0.50 → 1.85   (WebGL, nothing in the DOM)                */
+/*    letters 1.95 + i*0.075                                           */
+/*    name    4.70 (WebGL dust gathers from 3.35)                      */
+/*    portal  5.35, unlocked at 5.90                                   */
 /* ------------------------------------------------------------------ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 .landing {
   position: fixed;
@@ -165,12 +184,10 @@ button {
   align-items: center;
   justify-content: center;
   padding: 28px 24px;
-  background:
-    radial-gradient(ellipse 75% 62% at 50% 43%, rgba(9, 5, 2, 0.1) 0%, rgba(4, 2, 1, 0.48) 56%, rgba(2, 1, 0, 0.9) 100%),
-    linear-gradient(180deg, rgba(2, 1, 0, 0.55) 0%, rgba(2, 1, 0, 0) 30%, rgba(2, 1, 0, 0) 70%, rgba(2, 1, 0, 0.72) 100%);
+  background: transparent;
   opacity: 1;
   visibility: visible;
-  transition: opacity 1.7s ease, visibility 1.7s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
 }
 
 .landing.is-hidden {
@@ -179,7 +196,42 @@ button {
   pointer-events: none;
 }
 
+.landing__flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--bx, 50%) var(--by, 72%),
+    rgba(255, 242, 218, 0.82) 0%,
+    rgba(255, 198, 122, 0.48) 22%,
+    rgba(255, 160, 70, 0.14) 46%,
+    rgba(255, 150, 60, 0) 72%
+  );
+  mix-blend-mode: screen;
+}
+
+.landing.is-burst .landing__flash {
+  animation: landingFlash 1.15s ease-out forwards;
+}
+
+@keyframes landingFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
 .landing__inner {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -199,11 +251,47 @@ button {
 }
 
 .title__en {
-  display: block;
+  display: inline-flex;
+  gap: 0.26em;
   padding-left: 0.05em;
   font-size: clamp(2.7rem, 6.6vw, 6rem);
   letter-spacing: 0.01em;
+}
+
+.title__word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.title__ch {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(0.16em) scale(1.05);
   text-shadow: 0 6px 60px rgba(0, 0, 0, 0.65);
+  will-change: opacity, filter, transform;
+}
+
+.landing.is-ready .title__ch {
+  animation: letterIn 1.3s var(--ease-out) forwards;
+  animation-delay: calc(1.95s + var(--i) * 0.075s);
+}
+
+@keyframes letterIn {
+  0% {
+    opacity: 0;
+    filter: blur(16px);
+    transform: translateY(0.16em) scale(1.05);
+  }
+  50% {
+    opacity: 0.7;
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
 }
 
 .title__name {
@@ -216,70 +304,343 @@ button {
   font-size: clamp(4.5rem, 12.5vw, 9.4rem);
   line-height: 1.08;
   letter-spacing: 0.06em;
+  filter: drop-shadow(0 0 36px rgba(255, 155, 55, 0.22));
+}
+
+/* Tight text box: its rect is handed to Prelude.setNameRect() so the dust
+   glyphs land exactly under the DOM glyphs. No transform here. */
+.title__name-text {
+  display: inline-block;
+  line-height: 1;
   background: linear-gradient(100deg, #fff0d6 0%, #f2c986 36%, #dfa353 68%, #b97632 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 36px rgba(255, 155, 55, 0.22));
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  filter: blur(12px);
+  will-change: opacity, filter;
 }
 
-.ornament {
+.landing.is-ready .title__name-text {
+  animation: nameIn 1.7s cubic-bezier(0.22, 1, 0.36, 1) 4.7s forwards;
+}
+
+@keyframes nameIn {
+  0% {
+    opacity: 0;
+    filter: blur(14px);
+  }
+  45% {
+    opacity: 0.5;
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ---- The portal button ------------------------------------------- */
+
+.portal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(128px, 19vh, 150px);
+  aspect-ratio: 1;
+  margin-top: clamp(24px, 4.4vh, 46px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fbe9cc;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.84);
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.landing.is-ready .portal {
+  animation: portalIn 1.5s var(--ease-out) 5.35s forwards;
+}
+
+.landing.is-live .portal {
+  pointer-events: auto;
+}
+
+.portal:disabled {
+  cursor: wait;
+}
+
+@keyframes portalIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+    filter: blur(10px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.portal__halo {
+  position: absolute;
+  inset: -36%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 182, 98, 0.38) 0%,
+    rgba(255, 152, 62, 0.14) 44%,
+    rgba(255, 150, 60, 0) 68%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+  animation: portalBreath 4.8s ease-in-out infinite;
+}
+
+@keyframes portalBreath {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.portal__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(255, 170, 80, 0.25));
+  transition: transform 0.8s var(--ease-out), filter 0.8s ease;
+}
+
+.portal:hover:not(:disabled) .portal__ring,
+.portal:focus-visible .portal__ring {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 18px rgba(255, 180, 90, 0.55));
+}
+
+.portal__disc {
+  fill: url(#portal-disc);
+}
+
+.portal__ticks {
+  fill: none;
+  stroke: rgba(255, 214, 156, 0.72);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 1.2 6.2;
+  transform-origin: 100px 100px;
+  transform-box: view-box;
+  animation: portalSpin 34s linear infinite;
+}
+
+.portal__track {
+  fill: none;
+  stroke: rgba(240, 196, 130, 0.5);
+  stroke-width: 1.1;
+}
+
+.portal__flow {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  transform-origin: 100px 100px;
+  transform-box: view-box;
+}
+
+.portal__flow--a {
+  stroke: url(#portal-flow-a);
+  stroke-dasharray: 118 428.6;
+  filter: drop-shadow(0 0 5px rgba(255, 196, 120, 0.9));
+  animation: portalFlow 4.4s linear infinite;
+}
+
+.portal__flow--b {
+  stroke: url(#portal-flow-b);
+  stroke-width: 1.6;
+  stroke-dasharray: 42 504.6;
+  animation: portalFlow 7.2s linear infinite;
+}
+
+@keyframes portalSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portalFlow {
+  to {
+    stroke-dashoffset: -546.6;
+  }
+}
+
+.portal__content {
+  position: relative;
+  z-index: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
-  margin: clamp(22px, 3.6vh, 38px) 0 clamp(26px, 4.4vh, 44px);
+  gap: 7px;
+  pointer-events: none;
 }
 
-.ornament span {
-  width: clamp(44px, 7vw, 76px);
-  height: 1px;
-  background: linear-gradient(90deg, rgba(232, 183, 107, 0), rgba(232, 183, 107, 0.55));
+.portal__label {
+  padding-left: 0.2em;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #fdf0da;
+  text-shadow: 0 0 18px rgba(255, 170, 80, 0.6), 0 1px 12px rgba(0, 0, 0, 0.6);
+  transition: color 0.5s ease, text-shadow 0.5s ease;
 }
 
-.ornament span:last-child {
-  transform: scaleX(-1);
+.portal:hover:not(:disabled) .portal__label {
+  color: #fff6e6;
+  text-shadow: 0 0 24px rgba(255, 190, 110, 0.9), 0 1px 12px rgba(0, 0, 0, 0.5);
 }
 
-.ornament svg {
+.portal__arrow {
   width: 14px;
   height: 14px;
-  fill: var(--gold);
-  filter: drop-shadow(0 0 10px rgba(255, 180, 90, 0.75));
+  opacity: 0.72;
+  animation: portalArrow 2.6s ease-in-out infinite;
+  transition: opacity 0.4s ease;
 }
 
-/* Staggered reveal once assets are ready. */
-.landing .reveal {
-  opacity: 0;
-  transform: translateY(18px);
+.portal:hover:not(:disabled) .portal__arrow {
+  opacity: 1;
 }
 
-.landing.is-ready .reveal-1 {
-  animation: riseIn 1.3s var(--ease-out) 0.15s forwards;
-}
-.landing.is-ready .reveal-2 {
-  animation: riseIn 1.6s var(--ease-out) 0.32s forwards;
-}
-.landing.is-ready .reveal-3 {
-  animation: riseIn 1.3s var(--ease-out) 0.78s forwards;
-}
-.landing.is-ready .reveal-4 {
-  animation: riseIn 1.3s var(--ease-out) 0.95s forwards;
-}
-.landing.is-ready .reveal-5 {
-  animation: riseIn 1.3s var(--ease-out) 1.2s forwards;
-}
-.landing.is-ready .reveal-6 {
-  animation: riseIn 1.3s var(--ease-out) 1.48s forwards;
-}
-
-@keyframes riseIn {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
+@keyframes portalArrow {
+  0%,
+  100% {
+    transform: translateY(-1px);
+    opacity: 0.55;
   }
-  to {
+  50% {
+    transform: translateY(4px);
+    opacity: 0.95;
+  }
+}
+
+/* Hover: the ring opens into slow light waves. */
+.portal::before,
+.portal::after {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 206, 140, 0.7);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portal:hover:not(:disabled)::before {
+  animation: portalWave 1.9s ease-out infinite;
+}
+
+.portal:hover:not(:disabled)::after {
+  animation: portalWave 1.9s ease-out 0.95s infinite;
+}
+
+@keyframes portalWave {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Click: the whole cover dissolves into light while the camera pushes in. */
+.landing.is-burst .title {
+  animation: titleBurst 1.15s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+}
+
+.landing.is-burst .title__ch,
+.landing.is-burst .title__name-text {
+  animation: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.landing.is-burst .portal {
+  animation: portalBurst 1.05s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+}
+
+.landing.is-burst .portal::before,
+.landing.is-burst .portal::after {
+  animation: portalWave 1.05s ease-out forwards;
+}
+
+.landing.is-burst .portal__halo {
+  animation: haloBurst 1.05s ease-out forwards;
+}
+
+@keyframes titleBurst {
+  0% {
+    transform: scale(1);
+    filter: blur(0);
     opacity: 1;
-    transform: translateY(0);
+  }
+  30% {
+    transform: scale(1.025);
+    filter: blur(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.12);
+    filter: blur(12px);
+    opacity: 0;
+  }
+}
+
+@keyframes portalBurst {
+  0% {
+    transform: scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.18);
+    filter: blur(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    filter: blur(14px);
+    opacity: 0;
+  }
+}
+
+@keyframes haloBurst {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
   }
 }
 
@@ -316,40 +677,6 @@ button {
 
 .btn:hover svg {
   transform: translateX(4px);
-}
-
-.btn--primary {
-  padding: 16px 34px 16px 40px;
-  font-size: 0.92rem;
-  letter-spacing: 0.24em;
-  color: #1b0e05;
-  background: linear-gradient(135deg, #f8dfb2 0%, #e8b66b 48%, #d1964c 100%);
-  box-shadow: 0 10px 46px rgba(255, 150, 50, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-.btn--primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.5) 48%, transparent 68%);
-  transform: translateX(-120%);
-  transition: transform 1.1s ease;
-  pointer-events: none;
-}
-
-.btn--primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 56px rgba(255, 160, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.btn--primary:hover:not(:disabled)::after {
-  transform: translateX(120%);
-}
-
-.btn--primary:disabled {
-  opacity: 0.4;
-  cursor: wait;
 }
 
 .btn--ghost {
@@ -873,14 +1200,14 @@ button {
     font-size: clamp(4.2rem, 21vw, 6.2rem);
   }
 
-  .ornament {
-    margin: clamp(18px, 3.2vh, 30px) 0 clamp(22px, 3.8vh, 34px);
+  .portal {
+    width: clamp(118px, 20vh, 138px);
+    margin-top: clamp(20px, 3.6vh, 32px);
   }
 
-  .btn--primary {
-    padding: 15px 30px 15px 34px;
-    font-size: 0.88rem;
-    letter-spacing: 0.2em;
+  .portal__label {
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
   }
 
   .bottom-ui {
@@ -942,8 +1269,13 @@ button {
     font-size: clamp(3.4rem, 15vh, 6.6rem);
   }
 
-  .ornament {
-    margin: 14px 0 16px;
+  .portal {
+    width: clamp(96px, 20vh, 124px);
+    margin-top: 12px;
+  }
+
+  .portal__label {
+    font-size: 0.76rem;
   }
 
   .finale {
@@ -970,9 +1302,27 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .landing .reveal {
-    opacity: 1;
-    transform: none;
+  .landing .title__ch,
+  .landing .title__name-text {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .landing:not(.is-burst) .portal {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .portal__ticks,
+  .portal__flow,
+  .portal__halo,
+  .portal__arrow,
+  .portal::before,
+  .portal::after {
     animation: none !important;
   }
 

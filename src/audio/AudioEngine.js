@@ -340,6 +340,42 @@ export class AudioEngine {
     src.stop(t + 1.05);
   }
 
+  /** The portal opens: an airy rising swell with a few glassy glints. */
+  portal() {
+    if (!this.started || !this.ctx) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime + 0.01;
+
+    const src = ctx.createBufferSource();
+    src.buffer = this._noiseBuffer();
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = 0.9;
+    filter.frequency.setValueAtTime(340, t);
+    filter.frequency.exponentialRampToValueAtTime(2600, t + 0.7);
+    filter.frequency.exponentialRampToValueAtTime(880, t + 1.7);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(0.15, t + 0.5);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+
+    const wet = ctx.createGain();
+    wet.gain.value = 0.85;
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.dry);
+    gain.connect(wet);
+    wet.connect(this.reverbIn);
+    src.start(t);
+    src.stop(t + 2.1);
+
+    [1174.66, 1479.98, 1760.0].forEach((freq, i) => {
+      this._scheduleBell(t + 0.08 + i * 0.11, freq, 0.028, 2.6);
+    });
+  }
+
   /** Final lift: an open D major shimmer and a short cascade of bells. */
   finale() {
     if (!this.started || !this.ctx) return;

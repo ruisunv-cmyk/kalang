@@ -44,19 +44,54 @@
       </aside>
 
       <section class="landing" id="landing" aria-labelledby="landing-title">
+        <div class="landing__flash" aria-hidden="true"></div>
         <div class="landing__inner">
-          <h1 class="title reveal reveal-2" id="landing-title">
-            <span class="title__en">Happy Birthday</span>
-            <em class="title__name">家琅!</em>
+          <h1 class="title" id="landing-title">
+            <span class="title__en">
+              <span class="sr-only">Happy Birthday</span>
+              <span class="title__word" aria-hidden="true">
+                <span class="title__ch" style="--i: 0">H</span><span class="title__ch" style="--i: 1">a</span><span class="title__ch" style="--i: 2">p</span><span class="title__ch" style="--i: 3">p</span><span class="title__ch" style="--i: 4">y</span>
+              </span>
+              <span class="title__word" aria-hidden="true">
+                <span class="title__ch" style="--i: 5">B</span><span class="title__ch" style="--i: 6">i</span><span class="title__ch" style="--i: 7">r</span><span class="title__ch" style="--i: 8">t</span><span class="title__ch" style="--i: 9">h</span><span class="title__ch" style="--i: 10">d</span><span class="title__ch" style="--i: 11">a</span><span class="title__ch" style="--i: 12">y</span>
+              </span>
+            </span>
+            <em class="title__name"><span class="title__name-text" id="landing-name">家琅!</span></em>
           </h1>
-          <div class="ornament reveal reveal-3" aria-hidden="true">
-            <span></span>
-            <svg viewBox="0 0 24 24"><path d="M12 1.6l2.5 7.9 7.9 2.5-7.9 2.5-2.5 7.9-2.5-7.9L1.6 12l7.9-2.5L12 1.6z" /></svg>
-            <span></span>
-          </div>
-          <button id="begin-btn" class="btn btn--primary reveal reveal-5" type="button" disabled>
-            <span>看看蛋糕</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <button id="begin-btn" class="portal" type="button" disabled aria-label="看看蛋糕">
+            <span class="portal__halo" aria-hidden="true"></span>
+            <svg class="portal__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="portal-disc" cx="50%" cy="42%" r="62%">
+                  <stop offset="0%" stop-color="#ffe2b0" stop-opacity="0.26" />
+                  <stop offset="46%" stop-color="#c47a2c" stop-opacity="0.15" />
+                  <stop offset="100%" stop-color="#1a0d04" stop-opacity="0.5" />
+                </radialGradient>
+                <linearGradient id="portal-flow-a" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe9c2" stop-opacity="0" />
+                  <stop offset="28%" stop-color="#ffd18a" stop-opacity="0.85" />
+                  <stop offset="52%" stop-color="#fff7e6" stop-opacity="1" />
+                  <stop offset="80%" stop-color="#f0b063" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#e09a48" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="portal-flow-b" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff1d4" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#ffcf88" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#d88f3f" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <circle class="portal__disc" cx="100" cy="100" r="84" />
+              <circle class="portal__ticks" cx="100" cy="100" r="94" />
+              <circle class="portal__track" cx="100" cy="100" r="87" />
+              <circle class="portal__flow portal__flow--a" cx="100" cy="100" r="87" />
+              <circle class="portal__flow portal__flow--b" cx="100" cy="100" r="87" />
+            </svg>
+            <span class="portal__content">
+              <span class="portal__label">看看蛋糕</span>
+              <svg class="portal__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4.5v14M6.2 12.8 12 18.6l5.8-5.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
           </button>
         </div>
       </section>

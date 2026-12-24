@@ -8,6 +8,7 @@ import {
   PHOTO_CENTER_Y,
 } from './MemoryScene.js';
 import { PostFX } from './PostFX.js';
+import { Prelude } from './Prelude.js';
 import { AudioEngine } from '../audio/AudioEngine.js';
 import { BlowDetector } from '../audio/BlowDetector.js';
 import { clamp, damp, easeInOutCubic, easeOutCubic, lerp, smoothstep } from './utils.js';
@@ -70,6 +71,9 @@ export class Experience {
     this.memoryTime = 0;
     this.fade = 0;
     this.debugHold = false;
+    this.enterT = 0;
+    this.timePaused = false;
+    this._layoutTimer = null;
 
     this.pointerNDC = new THREE.Vector2(0, 0);
     this.pointerSmooth = new THREE.Vector2(0, 0);
@@ -131,7 +135,8 @@ export class Experience {
       },
     });
     this.cakeWorld.setPixelRatio(this.pixelRatio);
-    this.cakeWorld.setVisible(true);
+    // The cake sleeps behind the opening ritual; it wakes when the portal is pressed.
+    this.cakeWorld.setVisible(false);
 
     this.memory = new MemoryScene({
       renderer: this.renderer,
@@ -141,9 +146,34 @@ export class Experience {
     this.memory.setPixelRatio(this.pixelRatio);
     this.scene.add(this.memory.group);
 
+    this.prelude = new Prelude({
+      scene: this.scene,
+      camera: this.camera,
+      quality: this.quality,
+      reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    });
+    this.prelude.setPixelRatio(this.pixelRatio);
+    this.prelude.setSize(window.innerWidth, window.innerHeight, this.pixelRatio);
+
     this.ready = true;
     this.clock.start();
     this._tick();
+  }
+
+  /** Begin the opening timeline (called once fonts and layout are ready). */
+  startPrelude() {
+    if (!this.prelude || this.started) return;
+    this.prelude.start();
+  }
+
+  /** Measure the DOM title and portal so the dust and the click burst line up with them. */
+  layoutLanding() {
+    if (!this.prelude || !this.ui || this.started) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const nameRect = this.ui.getLandingNameRect();
+    if (nameRect) this.prelude.setNameRect(nameRect, vw, vh);
+    this.prelude.setBurstCenter(this.ui.getLandingButtonRect(), vw, vh);
   }
 
   /* ------------------------------------------------------------ */
@@ -156,16 +186,19 @@ export class Experience {
     this.debugHold = false;
 
     if (this.ui) {
-      this.ui.hideLanding();
+      this.ui.burstLanding();
       this.ui.setPhase('wish');
       this.ui.setAct(0, '许愿');
       this.ui.setHint('');
       this.ui.showMic(false);
-      this.ui.setBottomVisible(true);
     }
+
+    // Light burst from the portal; the prelude lingers for a moment while the camera pushes in.
+    if (this.prelude) this.prelude.burst();
 
     this.phase = 'wish';
     this.stateTime = 0;
+    this.enterT = 0;
     this.wishHintShown = false;
     this.fade = 0;
     this.cakeWorld.setVisible(true);
@@ -175,6 +208,7 @@ export class Experience {
     // Music needs a gesture; microphone is requested right after, never blocking the show.
     this.audio
       .start()
+      .then(() => this.audio.portal())
       .catch((err) => console.warn('[Audio] start failed', err))
       .finally(() => this._requestMic());
   }
@@ -190,6 +224,8 @@ export class Experience {
     if (!this.ready) return;
     this.started = true;
     this.debugHold = false;
+    this.enterT = 10;
+    if (this.prelude) this.prelude.setVisible(false);
 
     if (this.ui) {
       const loader = document.getElementById('loader');
@@ -248,6 +284,38 @@ export class Experience {
     }
   }
 
+  /** Test hook: freeze on the frame `t` seconds after the portal was pressed. */
+  debugEnterAt(t) {
+    if (!this.ready) return;
+    this.timePaused = true;
+    if (!this.started) {
+      this.started = true;
+      if (this.ui) {
+        this.ui.burstLanding({ autoHide: false });
+        this.ui.setPhase('wish');
+        this.ui.setAct(0, '许愿');
+        this.ui.setHint('');
+        this.ui.showMic(false);
+      }
+      this.cakeWorld.setVisible(true);
+      this.cakeWorld.startWish();
+      this._setMood({ glow: 0.8, warmth: 0.86, mode: 0, bloom: 0.62 });
+      this.mood = { ...this.moodTarget };
+      this.backdrop.setMood(this.mood);
+    }
+    this.phase = 'wish';
+    this.stateTime = t;
+    this.enterT = t;
+    this.cakeWorld.wishTime = t;
+    if (this.prelude) {
+      this.prelude.burst();
+      this.prelude.departT = Math.max(0.001, Math.min(t, 1.96));
+      if (t >= 1.96) this.prelude.setVisible(false);
+      else this.prelude.setVisible(true);
+    }
+    if (this.ui && t >= 1.18) this.ui.hideLanding();
+  }
+
   /* ------------------------------------------------------------ */
   /*  Events                                                       */
   /* ------------------------------------------------------------ */
@@ -271,6 +339,12 @@ export class Experience {
     this.post.setSize(w, h, this.pixelRatio);
     if (this.cakeWorld) this.cakeWorld.setPixelRatio(this.pixelRatio);
     if (this.memory) this.memory.setPixelRatio(this.pixelRatio);
+    if (this.prelude) {
+      this.prelude.setPixelRatio(this.pixelRatio);
+      this.prelude.setSize(w, h, this.pixelRatio);
+    }
+    window.clearTimeout(this._layoutTimer);
+    this._layoutTimer = window.setTimeout(() => this.layoutLanding(), 140);
   }
 
   _computePixelRatio(w, h) {
@@ -525,6 +599,17 @@ export class Experience {
     return dist;
   }
 
+  /** Slow drifting pose of the opening universe; also the start of the push-in. */
+  _landingPose(t, px, py) {
+    return {
+      x: Math.sin(t * 0.09) * 0.55 + px * 0.85,
+      y: 2.55 + Math.sin(t * 0.13) * 0.16 + py * 0.28,
+      z: 19.4 + Math.sin(t * 0.07) * 0.35,
+      tx: px * 0.3,
+      ty: 0.55 + py * 0.14,
+    };
+  }
+
   _updateCamera(dt) {
     const aspect = this.camera.aspect;
     const px = this.pointerSmooth.x;
@@ -533,11 +618,9 @@ export class Experience {
     let fov = 36;
 
     if (this.phase === 'landing') {
-      const x = Math.sin(t * 0.1) * 0.35 + px * 0.45;
-      const y = 2.35 + Math.sin(t * 0.14) * 0.1 + py * 0.15;
-      const z = 16.2;
-      this.camera.position.set(x, y, z);
-      this.camera.lookAt(0, 0.35, 0);
+      const p = this._landingPose(t, px, py);
+      this.camera.position.set(p.x, p.y, p.z);
+      this.camera.lookAt(p.tx, p.ty, 0);
     } else if (this.phase === 'wish' || this.phase === 'blow' || this.phase === 'interlude') {
       const dist = this._cakeCameraEnd(aspect);
       const pushT = easeInOutCubic(clamp(this.stateTime / 10.8));
@@ -556,8 +639,20 @@ export class Experience {
       y += Math.cos(t * 0.16) * 0.05 + py * 0.18;
       if (this.phase === 'interlude') z += this.stateTime * 0.18;
 
-      const targetX = px * 0.1;
-      const targetY = (0.35 + (-0.36 - 0.35) * pushT) + py * 0.05;
+      let targetX = px * 0.1;
+      let targetY = (0.35 + (-0.36 - 0.35) * pushT) + py * 0.05;
+
+      // Leaving the opening: glide from the drifting universe into the cake framing.
+      if (this.phase === 'wish' && this.enterT < 1.7) {
+        const k = easeInOutCubic(clamp(this.enterT / 1.7, 0, 1));
+        const p = this._landingPose(t, px, py);
+        x = lerp(p.x, x, k);
+        y = lerp(p.y, y, k);
+        z = lerp(p.z, z, k);
+        targetX = lerp(p.tx, targetX, k);
+        targetY = lerp(p.ty, targetY, k);
+      }
+
       this.camera.position.set(x, y, z);
       this.camera.lookAt(targetX, targetY, 0);
     } else {
@@ -631,10 +726,12 @@ export class Experience {
     requestAnimationFrame(this._tick);
     if (!this.ready) return;
 
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+    const rawDt = Math.min(this.clock.getDelta(), 0.05);
+    const dt = this.timePaused ? 0 : rawDt;
     this._lastDt = dt;
     this.elapsed += dt;
     this.stateTime += dt;
+    if (this.phase === 'wish') this.enterT += dt;
     if (this.phase === 'memory' || this.phase === 'forever') this.memoryTime += dt;
 
     if (this.debugHold && this.phase === 'wish') this.stateTime = 9.2;
@@ -658,7 +755,7 @@ export class Experience {
       case 'landing': {
         this.fade = 0;
         this.cakeWorld.update(dt, this.elapsed, { ...pointerArgs, pointerStrength: 0 });
-        this._setMood({ glow: 0.62, warmth: 0.8, mode: 0, bloom: 0.5 });
+        this._setMood({ glow: 0.44, warmth: 0.66, mode: 0, bloom: 0.88 });
         break;
       }
       case 'wish': {
@@ -726,6 +823,13 @@ export class Experience {
       }
       default:
         break;
+    }
+
+    // The opening ritual keeps breathing on its own clock (also during the click burst).
+    if (this.prelude && this.prelude.visible) {
+      this.prelude.update(dt, this.elapsed, {
+        pointer: { x: this.pointerSmooth.x, y: this.pointerSmooth.y },
+      });
     }
 
     // Mood interpolation: glow, warmth, bloom and backdrop mode.

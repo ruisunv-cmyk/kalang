@@ -2,6 +2,19 @@ import './style.css';
 import { Experience } from './experience/Experience.js';
 import { UI } from './ui.js';
 
+/** The dust name is rasterised from the real font, so wait (briefly) for it. */
+async function waitForFonts() {
+  if (!document.fonts || !document.fonts.ready) return;
+  try {
+    await Promise.race([
+      document.fonts.ready,
+      new Promise((resolve) => window.setTimeout(resolve, 1800)),
+    ]);
+  } catch (err) {
+    /* fall back to system serif metrics */
+  }
+}
+
 async function boot() {
   const canvas = document.getElementById('webgl');
   const loaderText = document.querySelector('.loader p');
@@ -22,16 +35,26 @@ async function boot() {
       const muted = experience.toggleSound();
       ui.setSoundMuted(muted);
     },
+    onLandingLayout: () => experience.layoutLanding(),
   });
   experience.attachUI(ui);
 
   try {
     await experience.init();
+    await waitForFonts();
     ui.setReady();
 
     // Hidden preview/test hooks, e.g. /?skip=lit or /?skip=forever
     const skip = new URLSearchParams(window.location.search).get('skip');
-    if (skip) experience.debugJump(skip);
+    if (skip) {
+      experience.debugJump(skip);
+    } else {
+      // A beat of darkness while the loader clears, then the opening ritual begins.
+      window.setTimeout(() => {
+        experience.startPrelude();
+        ui.startLanding();
+      }, 520);
+    }
   } catch (err) {
     console.error('[Boot] failed to gather starlight', err);
     if (loaderText) loaderText.textContent = '星光没能如约而至，请刷新页面再试';
