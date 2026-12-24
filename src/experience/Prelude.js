@@ -337,7 +337,7 @@ export class Prelude {
           vec4 mv = modelViewMatrix * vec4(p, 1.0);
           gl_Position = projectionMatrix * mv;
           float distZ = max(0.6, -mv.z);
-          gl_PointSize = clamp(aSize * uWorldPx / distZ, 1.0, 300.0);
+          gl_PointSize = clamp(aSize * uWorldPx / distZ, 1.0, uLayer < 0.5 ? 72.0 : 36.0);
           float tw = 0.62 + 0.38 * sin(t * (0.8 + aSeed * 2.2) + aSeed * 40.0);
           vAlpha = uOpacity * tw * (1.0 + uBurst * 0.9);
           vTone = aTone;
@@ -370,7 +370,7 @@ export class Prelude {
       // far, mid, near (near = big out-of-focus bokeh close to the lens)
       { count: this.isMobile ? 850 : 1900, box: [15, 8, -20, -6], size: [0.05, 0.11], parallax: [0.25, 0.6], layer: 1.0, opacity: 0.62, orbit: [2.4, 6.8], zOff: [-2.2, 0.2] },
       { count: this.isMobile ? 560 : 1250, box: [11, 6, -6, 2], size: [0.055, 0.13], parallax: [0.5, 1.05], layer: 0.95, opacity: 0.74, orbit: [1.7, 5.0], zOff: [-1.0, 1.0] },
-      { count: this.isMobile ? 24 : 60, box: [9, 5, 8.5, 12.5], size: [0.3, 0.72], parallax: [1.7, 2.6], layer: 0.25, opacity: 0.17, orbit: [3.0, 7.0], zOff: [-3.0, -0.5] },
+      { count: this.isMobile ? 18 : 36, box: [9, 5, 8.5, 12.5], size: [0.16, 0.34], parallax: [0.75, 1.25], layer: 0.25, opacity: 0.12, orbit: [3.0, 7.0], zOff: [-3.0, -0.5] },
     ];
     for (const L of layers) {
       const n = L.count;
