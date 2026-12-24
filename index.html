@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Kalang — a new digital space.">
+  <title>kalang.space</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; overflow: hidden; color: #f4f1eb; background: radial-gradient(ellipse at 50% 42%, #20243b 0%, #101321 38%, #080a10 76%); }
+    .orb { position: fixed; width: min(62vw, 620px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b9b8d8 0%, #7379a8 10%, #393f68 30%, #171c35 58%, transparent 70%); filter: blur(2px); opacity: .62; animation: breathe 12s ease-in-out infinite alternate; }
+    .grain { position: fixed; inset: 0; opacity: .13; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); }
+    main { position: relative; text-align: center; padding: 2rem; }
+    h1 { margin: 0; font-size: clamp(3.5rem, 12vw, 8rem); font-weight: 300; letter-spacing: -.085em; line-height: 1; }
+    p { margin: 1.4rem 0 0; color: #aeb1c5; font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; }
+    @keyframes breathe { from { transform: scale(.91) translateY(1.5%); opacity: .45; } to { transform: scale(1.06) translateY(-1.5%); opacity: .75; } }
+    @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="orb" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+  <main><h1>kalang</h1><p>A space of its own</p></main>
+</body>
+</html>
