@@ -23,7 +23,6 @@ export class UI {
     this.actName = document.getElementById('act-name');
 
     this.finale = document.getElementById('finale');
-    this.finaleHint = document.querySelector('.finale__hint');
     this.toast = document.getElementById('toast');
 
     this._hintTimer = null;
@@ -146,10 +145,6 @@ export class UI {
 
   markFinaleTouched() {
     this.finale.classList.add('is-touched');
-  }
-
-  setFinaleHint(text) {
-    if (this.finaleHint) this.finaleHint.textContent = text;
   }
 
   setSoundMuted(muted) {
