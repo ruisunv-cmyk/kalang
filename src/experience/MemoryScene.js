@@ -95,16 +95,20 @@ const velShader = /* glsl */ `
     );
     acc += breathe * uFloat * smoothstep(0.4, 0.0, dist) * awake;
 
-    // Warm candlelight touch: particles stay on the photo and only breathe upward
-    // by a hair — no outward push, so the picture never breaks into a dark hole.
+    // Interactive disintegration: a local push, swirl and lift toward the viewer.
     float pActive = uInteractive * uPointerActive;
     if (pActive > 0.001) {
       vec3 d = pos - uPointer;
       float r = length(d.xy);
-      float fall = smoothstep(uRadius, uRadius * 0.1, r);
+      float fall = smoothstep(uRadius, uRadius * 0.12, r);
       if (fall > 0.001) {
-        float shimmer = sin(uTime * 3.4 + seed * 61.0);
-        acc += vec3(shimmer * 0.12, 0.42 + 0.2 * shimmer, 0.08) * fall * pActive;
+        vec3 dir = normalize(vec3(d.xy, 0.0) + vec3(0.0001, 0.0001, 0.0));
+        vec3 tang = vec3(-dir.y, dir.x, 0.0);
+        float variation = 0.62 + 0.76 * fract(sin(seed * 127.1 + 3.7) * 43758.5453);
+        vec3 pushDir = dir * (0.9 + 0.55 * depthN)
+                     + tang * (0.5 + 0.65 * seed)
+                     + vec3(0.0, 0.12, 0.85) * (0.35 + 0.65 * seed);
+        acc += pushDir * fall * variation * uPush * pActive;
       }
     }
 
@@ -126,9 +130,6 @@ const particleVertex = /* glsl */ `
   uniform float uPixelRatio;
   uniform float uSizeScale;
   uniform float uOpacity;
-  uniform vec3 uPointer;
-  uniform float uPointerActive;
-  uniform float uInteractive;
   attribute vec3 aColor;
   attribute float aSize;
   attribute float aSeed;
@@ -143,17 +144,13 @@ const particleVertex = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
     float twinkle = 0.86 + 0.14 * sin(uTime * (0.9 + aSeed * 1.8) + aSeed * 39.0);
-    float warm = smoothstep(1.15, 0.05, distance(p.xy, uPointer.xy)) * uPointerActive * uInteractive;
-    float shimmer = 0.65 + 0.35 * sin(uTime * 5.2 + aSeed * 83.0);
-    float glowW = warm * shimmer;
-    gl_PointSize = clamp(aSize * (1.0 + 0.55 * glowW) * twinkle * uPixelRatio * uSizeScale / max(0.1, -mv.z), 1.0, 24.0);
-    // Particles under the fingertip warm into bright candle-gold in place.
-    vColor = mix(aColor, vec3(1.0, 0.76, 0.38), clamp(warm * 0.9, 0.0, 1.0)) * (1.0 + 0.6 * glowW);
+    gl_PointSize = clamp(aSize * twinkle * uPixelRatio * uSizeScale / max(0.1, -mv.z), 1.0, 20.0);
+    vColor = aColor;
     vTwinkle = twinkle;
     // Particles that have found their place glow a little brighter than those still in flight.
     // Settled particles stay slightly translucent so the real photograph breathes through them.
     float settled = 1.0 - smoothstep(0.12, 1.15, distance(p, target));
-    vAlpha = clamp(uOpacity * mix(0.5, 0.74, settled) * (1.0 - 0.35 * glowW), 0.0, 1.0);
+    vAlpha = uOpacity * mix(0.5, 0.74, settled);
   }
 `;
 
@@ -237,8 +234,9 @@ const underlayFragment = /* glsl */ `
     float mask = smoothstep(reach, reach - 2.0, distance(vWorld.xy, uSeed));
     float alpha = uOpacity * edge * mask;
     vec3 col = t.rgb * vec3(1.03, 0.995, 0.95);
-    // A pool of warm candle-gold light gathers where the hand touches the photo.
-    col = mix(col, vec3(1.0, 0.84, 0.54), glow * 0.34) + vec3(1.0, 0.7, 0.3) * glow * 0.22;
+    // A gentle pool of warm candle-gold light stays beneath the moving particles
+    // (the photo never masks into a dark hole where particles scatter away).
+    col = mix(col, vec3(1.0, 0.86, 0.58), glow * 0.22) + vec3(1.0, 0.72, 0.32) * glow * 0.12;
     gl_FragColor = vec4(col, alpha);
   }
 `;
@@ -550,8 +548,8 @@ export class MemoryScene {
     vu.uInteractive = { value: 0 };
     vu.uPointer = { value: new THREE.Vector3(0, 0.4, 0.15) };
     vu.uPointerActive = { value: 0 };
-    vu.uPush = { value: 4.0 };
-    vu.uRadius = { value: 0.95 };
+    vu.uPush = { value: 52.0 };
+    vu.uRadius = { value: 0.92 };
     vu.uSeed = { value: this.seedPos.clone() };
     vu.uTarget = { value: this.targetTexture };
     vu.uInfo = { value: this.infoTexture };
@@ -593,9 +591,6 @@ export class MemoryScene {
         uPixelRatio: { value: this.pixelRatio },
         uSizeScale: { value: 38.0 },
         uOpacity: { value: 0 },
-        uPointer: { value: new THREE.Vector3(0, 0.4, 0.2) },
-        uPointerActive: { value: 0 },
-        uInteractive: { value: 0 },
       },
       vertexShader: particleVertex,
       fragmentShader: particleFragment,
@@ -676,70 +671,6 @@ export class MemoryScene {
     this.underlay.position.set(0, PHOTO_CENTER_Y, -0.03);
     this.underlay.renderOrder = 3;
     this.group.add(this.underlay);
-
-    this._buildTouchHalo();
-  }
-
-  /** A soft golden light ripple that follows the cursor over the photograph. */
-  _buildTouchHalo() {
-    this.touchMat = new THREE.ShaderMaterial({
-      uniforms: {
-        uTime: { value: 0 },
-        uOpacity: { value: 0 },
-      },
-      vertexShader: /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: /* glsl */ `
-        uniform float uTime;
-        uniform float uOpacity;
-        varying vec2 vUv;
-        float hash11(float n) { return fract(sin(n * 127.1 + 311.7) * 43758.5453); }
-        void main() {
-          vec2 p = (vUv - 0.5) * 2.0;
-          float r = length(p);
-          if (r > 1.0) discard;
-          // Soft candle-gold light pool (brightest at the heart, never hollow).
-          float core = exp(-r * r * 4.6) * 0.33;
-          // A gentle, wide breathing halo ring.
-          float ringR = 0.56 + 0.04 * sin(uTime * 2.1);
-          float d1 = (r - ringR) * 8.5;
-          float ring = exp(-d1 * d1) * 0.2;
-          // Slow warm ripples of light drifting outward.
-          float cycle = mod(uTime * 0.34, 1.0);
-          float waveR = 0.12 + cycle * 0.84;
-          float d2 = (r - waveR) * 14.0;
-          float wave = exp(-d2 * d2) * (1.0 - cycle) * (1.0 - cycle) * 0.32;
-          // Tiny golden sparks rising around the fingertip.
-          float sparks = 0.0;
-          for (int i = 0; i < 12; i++) {
-            float fi = float(i) + 1.0;
-            float life = fract(uTime * (0.28 + 0.12 * hash11(fi * 3.1)) + hash11(fi * 7.7));
-            float ang = hash11(fi * 13.3) * 6.28318 + uTime * 0.35 + life * 1.2;
-            float rad = 0.12 + life * 0.68;
-            vec2 sp = vec2(cos(ang), sin(ang) + life * 0.25) * rad;
-            vec2 ds = p - sp;
-            float tw = sin(life * 3.14159);
-            sparks += exp(-dot(ds, ds) * 2600.0) * tw * 0.85;
-          }
-          float a = (core + ring + wave + sparks) * uOpacity;
-          vec3 col = mix(vec3(1.0, 0.6, 0.2), vec3(1.0, 0.86, 0.56), exp(-r * r * 4.5));
-          gl_FragColor = vec4(col * a, a);
-        }
-      `,
-      transparent: true,
-      depthTest: false,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-    });
-    this.touchHalo = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 1.85), this.touchMat);
-    this.touchHalo.visible = false;
-    this.touchHalo.renderOrder = 7;
-    this.group.add(this.touchHalo);
   }
 
   _buildAura() {
@@ -881,7 +812,7 @@ export class MemoryScene {
     this.time = time;
     const safeDt = Math.min(dt, 1 / 30);
 
-    const interactive = smoothstep(5.6, 7.2, time);
+    const interactive = smoothstep(7.0, 7.9, time);
     const pActive = interactive * pointerActive;
 
     if (this.gpuReady) {
@@ -912,27 +843,6 @@ export class MemoryScene {
     this.underlayMat.uniforms.uReveal.value = revealPhoto;
     this.underlayMat.uniforms.uMouse.value.copy(pointerWorld);
     this.underlayMat.uniforms.uMouseActive.value = pActive;
-    this.particleMat.uniforms.uPointer.value.copy(pointerWorld);
-    this.particleMat.uniforms.uPointerActive.value = pActive;
-    this.particleMat.uniforms.uInteractive.value = interactive;
-
-    if (this.touchHalo) {
-      this._haloAlpha = THREE.MathUtils.damp(this._haloAlpha || 0, pActive, 7, safeDt);
-      if (this._haloAlpha > 0.004) {
-        if (!this.touchHalo.visible || this._haloAlpha < 0.01) {
-          this.touchHalo.position.lerp(pointerWorld, 0.5);
-        }
-        this.touchHalo.visible = true;
-        const follow = 1 - Math.exp(-safeDt * 12);
-        this.touchHalo.position.lerp(pointerWorld, follow);
-        this.touchHalo.position.z = 0.25;
-        this.touchHalo.quaternion.copy(camera.quaternion);
-      } else {
-        this.touchHalo.visible = false;
-      }
-      this.touchMat.uniforms.uTime.value = time;
-      this.touchMat.uniforms.uOpacity.value = this._haloAlpha * 0.95;
-    }
 
     this.auraMat.uniforms.uTime.value = time;
     // A faint golden frame sketches the photo's outline early, then fills in.

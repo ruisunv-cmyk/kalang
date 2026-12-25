@@ -706,10 +706,10 @@ export class Experience {
     this.pointerMotion = damp(this.pointerMotion, 0, 2.0, dt);
     if (isMemory) {
       this.pointerStrength = damp(this.pointerStrength, 0, 4, dt);
-      const engaged = this.isCoarse ? this.pointerDown : this.pointerInside;
-      const warmWindow = this.phase === 'forever' || (this.phase === 'memory' && this.memoryTime >= 6.2);
-      const active = warmWindow && engaged && this._isPointerOverPhoto() ? 1 : 0;
-      this.memoryPointerActive = damp(this.memoryPointerActive, active, 6, dt);
+      const engaged = this.isCoarse ? this.pointerDown : this.pointerInside && this.pointerMotion > 0.16;
+      const active =
+        this.phase === 'forever' && engaged && this._isPointerOverPhoto() ? 1 : 0;
+      this.memoryPointerActive = damp(this.memoryPointerActive, active, 9, dt);
     } else {
       this.memoryPointerActive = 0;
       const d = Math.hypot(this.pointerWorld.x, (this.pointerWorld.y + 0.2) * 0.78);
@@ -803,7 +803,7 @@ export class Experience {
         this.memory.update(dt, this.memoryTime, {
           camera: this.camera,
           pointerWorld: this.pointerWorld,
-          pointerActive: this.memoryPointerActive,
+          pointerActive: 0,
         });
         if (this.memoryHintShown && this.memoryTime >= MEMORY_HINT_UNTIL && this.ui) {
           this.ui.setHint('');
