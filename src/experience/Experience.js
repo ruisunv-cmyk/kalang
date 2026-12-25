@@ -269,7 +269,7 @@ export class Experience {
       this.memoryTime = 0;
       this.ui.setAct(mode === 'memory' ? 2 : 3, mode === 'memory' ? '回忆' : '永远');
       if (mode === 'memory') {
-        this.ui.setHint('有一束光，记得你。');
+        this.ui.setHint('想对你说');
         this.memoryHintShown = true;
         this._setMood({ glow: 0.7, warmth: 0.62, mode: 1, bloom: 0.55 });
       } else {
@@ -568,7 +568,7 @@ export class Experience {
       this.ui.setBottomVisible(true);
       this.ui.setAct(2, '回忆');
       this.ui.showMic(false);
-      this.ui.setHint('有一束光，记得你。', { delay: 1900 });
+      this.ui.setHint('想对你说', { delay: 1900 });
     }
     this._setMood({ glow: 0.7, warmth: 0.62, mode: 1, bloom: 0.55 });
   }
@@ -706,10 +706,10 @@ export class Experience {
     this.pointerMotion = damp(this.pointerMotion, 0, 2.0, dt);
     if (isMemory) {
       this.pointerStrength = damp(this.pointerStrength, 0, 4, dt);
-      const engaged = this.isCoarse ? this.pointerDown : this.pointerInside && this.pointerMotion > 0.16;
-      const active =
-        this.phase === 'forever' && engaged && this._isPointerOverPhoto() ? 1 : 0;
-      this.memoryPointerActive = damp(this.memoryPointerActive, active, 9, dt);
+      const engaged = this.isCoarse ? this.pointerDown : this.pointerInside;
+      const warmWindow = this.phase === 'forever' || (this.phase === 'memory' && this.memoryTime >= 6.2);
+      const active = warmWindow && engaged && this._isPointerOverPhoto() ? 1 : 0;
+      this.memoryPointerActive = damp(this.memoryPointerActive, active, 6, dt);
     } else {
       this.memoryPointerActive = 0;
       const d = Math.hypot(this.pointerWorld.x, (this.pointerWorld.y + 0.2) * 0.78);
@@ -803,7 +803,7 @@ export class Experience {
         this.memory.update(dt, this.memoryTime, {
           camera: this.camera,
           pointerWorld: this.pointerWorld,
-          pointerActive: 0,
+          pointerActive: this.memoryPointerActive,
         });
         if (this.memoryHintShown && this.memoryTime >= MEMORY_HINT_UNTIL && this.ui) {
           this.ui.setHint('');
@@ -829,6 +829,8 @@ export class Experience {
     if (this.prelude && this.prelude.visible) {
       this.prelude.update(dt, this.elapsed, {
         pointer: { x: this.pointerSmooth.x, y: this.pointerSmooth.y },
+        pointerRaw: { x: this.pointerNDC.x, y: this.pointerNDC.y },
+        pointerInside: this.pointerInside || this.pointerDown,
       });
     }
 

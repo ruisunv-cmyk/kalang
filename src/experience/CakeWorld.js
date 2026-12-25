@@ -95,7 +95,10 @@ function makeBumpTexture(seed = 7) {
   return texture;
 }
 
-function makeCandleTexture() {
+function makeCandleTexture(opts = {}) {
+  const stops = opts.stops || ['#d8bd96', '#fff3dd', '#f4dfbf', '#c6a276'];
+  const spacing = opts.spacing || 46;
+  const width = opts.width || 4;
   const w = 96;
   const h = 384;
   const canvas = document.createElement('canvas');
@@ -104,16 +107,16 @@ function makeCandleTexture() {
   const ctx = canvas.getContext('2d');
 
   const bg = ctx.createLinearGradient(0, 0, w, 0);
-  bg.addColorStop(0, '#d8bd96');
-  bg.addColorStop(0.28, '#fff3dd');
-  bg.addColorStop(0.62, '#f4dfbf');
-  bg.addColorStop(1, '#c6a276');
+  bg.addColorStop(0, stops[0]);
+  bg.addColorStop(0.28, stops[1]);
+  bg.addColorStop(0.62, stops[2]);
+  bg.addColorStop(1, stops[3]);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
   // Delicate diagonal gold threads.
-  ctx.lineWidth = 4;
-  for (let y = -w; y < h + w; y += 46) {
+  ctx.lineWidth = width;
+  for (let y = -w; y < h + w; y += spacing) {
     const g = ctx.createLinearGradient(0, y, w, y + 32);
     g.addColorStop(0, 'rgba(196, 132, 48, 0.15)');
     g.addColorStop(0.5, 'rgba(255, 196, 96, 0.95)');
@@ -201,6 +204,58 @@ function starGeometry(outer = 1, inner = 0.44) {
     curveSegments: 4,
   });
   geo.center();
+  return geo;
+}
+
+/** Teardrop ganache drip; origin at the top, hanging down to y = -1 (unit length). */
+function dripGeometry() {
+  const R = 0.042;
+  const raw = [
+    [0.0, 0.0],
+    [1.0, 0.0],
+    [0.94, -0.22],
+    [0.86, -0.46],
+    [0.92, -0.66],
+    [1.06, -0.82],
+    [0.98, -0.93],
+    [0.6, -1.0],
+    [0.0, -1.0],
+  ];
+  const pts = raw.map(([r, y]) => new THREE.Vector2(r * R, y));
+  return new THREE.LatheGeometry(pts, 16);
+}
+
+/** Fluted, slightly twisted piped-cream rosette (radius ~0.105, height ~0.12). */
+function pipedRosetteGeometry() {
+  const profile = [
+    [0.0, 0.0],
+    [0.098, 0.0],
+    [0.11, 0.022],
+    [0.104, 0.052],
+    [0.088, 0.08],
+    [0.062, 0.1],
+    [0.03, 0.114],
+    [0.0, 0.12],
+  ];
+  const geo = new THREE.LatheGeometry(
+    profile.map(([r, y]) => new THREE.Vector2(r, y)),
+    56,
+  );
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const r = Math.hypot(x, z);
+    if (r < 1e-5) continue;
+    const ang = Math.atan2(z, x);
+    // Twisted flutes: the ridge angle rotates as the cream rises to the tip.
+    const mod = 1 + 0.2 * Math.sin(9 * ang + y * 42);
+    const twist = y * 3.2;
+    pos.setX(i, Math.cos(ang + twist) * r * mod);
+    pos.setZ(i, Math.sin(ang + twist) * r * mod);
+  }
+  geo.computeVertexNormals();
   return geo;
 }
 
@@ -554,7 +609,12 @@ export class CakeWorld {
 
     this.rng = mulberry32(20261224);
     this.haloTexture = makeHaloTexture();
-    this.candleTexture = makeCandleTexture();
+    this.candleTexture = makeCandleTexture({ spacing: 54, width: 3.2 });
+    this.champagneCandleTexture = makeCandleTexture({
+      stops: ['#b98845', '#f8d99c', '#ecc27a', '#9e6c2e'],
+      spacing: 38,
+      width: 3.4,
+    });
     this.bumpTexture = makeBumpTexture();
 
     this._buildLights();
@@ -702,13 +762,77 @@ export class CakeWorld {
         emissiveIntensity: 0.34,
         envMapIntensity: 1.65,
       }),
-      candle: new THREE.MeshStandardMaterial({
+      candle: new THREE.MeshPhysicalMaterial({
         map: this.candleTexture,
-        roughness: 0.48,
+        roughness: 0.42,
         metalness: 0.06,
+        clearcoat: 0.4,
+        clearcoatRoughness: 0.28,
         emissive: 0x3c1d08,
         emissiveIntensity: 0.1,
-        envMapIntensity: 0.5,
+        envMapIntensity: 0.6,
+      }),
+      candleChampagne: new THREE.MeshPhysicalMaterial({
+        map: this.champagneCandleTexture,
+        roughness: 0.3,
+        metalness: 0.5,
+        clearcoat: 0.55,
+        clearcoatRoughness: 0.2,
+        emissive: 0x4a2406,
+        emissiveIntensity: 0.14,
+        envMapIntensity: 1.4,
+      }),
+      waxCream: new THREE.MeshPhysicalMaterial({
+        color: 0xfbead0,
+        roughness: 0.4,
+        metalness: 0.03,
+        clearcoat: 0.35,
+        emissive: 0x3c1d08,
+        emissiveIntensity: 0.08,
+      }),
+      // Poured metallic gold ganache for drips and glaze rings.
+      ganache: new THREE.MeshPhysicalMaterial({
+        color: 0xe8ae4e,
+        metalness: 1.0,
+        roughness: 0.22,
+        clearcoat: 0.55,
+        clearcoatRoughness: 0.18,
+        emissive: 0x4d2304,
+        emissiveIntensity: 0.3,
+        envMapIntensity: 2.1,
+      }),
+      mirrorGold: new THREE.MeshStandardMaterial({
+        color: 0xf2c06a,
+        metalness: 1.0,
+        roughness: 0.12,
+        emissive: 0x5a2c06,
+        emissiveIntensity: 0.24,
+        envMapIntensity: 2.4,
+      }),
+      cream: new THREE.MeshPhysicalMaterial({
+        color: 0xf8e7cc,
+        roughness: 0.52,
+        metalness: 0.02,
+        clearcoat: 0.2,
+        sheen: 0.45,
+        sheenColor: new THREE.Color(0xffd9a0),
+        sheenRoughness: 0.55,
+        emissive: 0x3d1e0a,
+        emissiveIntensity: 0.07,
+        envMapIntensity: 0.55,
+      }),
+      // Textured metallic gold for the 「3」「1」 number candles.
+      digitGold: new THREE.MeshPhysicalMaterial({
+        color: 0xf8c871,
+        metalness: 1.0,
+        roughness: 0.22,
+        bumpMap: this.bumpTexture,
+        bumpScale: 0.006,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.24,
+        emissive: 0x5e2d06,
+        emissiveIntensity: 0.32,
+        envMapIntensity: 2.3,
       }),
       wick: new THREE.MeshStandardMaterial({
         color: 0x1c1009,
@@ -774,9 +898,122 @@ export class CakeWorld {
       rotation: [Math.PI / 2, 0, 0],
     });
 
+    // Mirror-polished gold cake board sitting on the plinth.
+    this._addMesh(roundedCylinderGeometry(1.69, 0.032, 0.012, 96), m.mirrorGold, {
+      position: [0, -1.868, 0],
+    });
+
+    this._buildPatisserieDetails();
     this._buildPearls();
     this._buildGoldFlakes();
     this._buildFloatingStar();
+  }
+
+  /** Gold ganache drips, beaded lace trim, and piped cream rosettes with gold pearls. */
+  _buildPatisserieDetails() {
+    const m = this.materials;
+    const rng = this.rng;
+
+    const addDripRing = ({ radius, topY, count, minLen, maxLen, ringTube }) => {
+      // Continuous glaze collar that the drips hang from.
+      this._addMesh(new THREE.TorusGeometry(radius - 0.01, ringTube, 12, 128), m.ganache, {
+        position: [0, topY - 0.004, 0],
+        rotation: [Math.PI / 2, 0, 0],
+      });
+      this._addMesh(new THREE.CylinderGeometry(radius - 0.004, radius - 0.002, 0.026, 128, 1, true), m.ganache, {
+        position: [0, topY - 0.012, 0],
+      });
+
+      const geo = dripGeometry();
+      const mesh = new THREE.InstancedMesh(geo, m.ganache, count);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < count; i++) {
+        // Slightly irregular spacing so it reads hand-poured, not mechanical.
+        const a = (i / count) * TAU + (rng() - 0.5) * (TAU / count) * 0.45;
+        // Smoothly varying lengths so drips look hand-poured rather than jagged.
+        const wave = 0.5 + 0.5 * Math.sin(a * 6.0 + 1.3) * 0.65 + 0.35 * Math.sin(a * 13.0);
+        const len = lerp(minLen, maxLen, clamp(wave * 0.72 + rng() * 0.34, 0, 1));
+        const w = 0.78 + rng() * 0.34;
+        const r = radius + 0.003;
+        dummy.position.set(Math.cos(a) * r, topY + 0.002, Math.sin(a) * r);
+        dummy.rotation.set(0, Math.PI / 2 - a, 0);
+        dummy.scale.set(w, len, w * 0.75);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      this.cakeMeshGroup.add(mesh);
+    };
+
+    // Dark chocolate tier: gold ganache pouring down the top edge.
+    addDripRing({ radius: 1.648, topY: -0.702, count: 52, minLen: 0.085, maxLen: 0.25, ringTube: 0.022 });
+    // Ivory tier: delicate gold glaze along its rim.
+    addDripRing({ radius: 1.078, topY: TOP_Y, count: 42, minLen: 0.06, maxLen: 0.17, ringTube: 0.017 });
+
+    // Beaded gold sugar lace just below the dark tier's glaze.
+    {
+      const count = 92;
+      const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.016, 10, 8), m.goldBright, count);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * TAU;
+        dummy.position.set(Math.cos(a) * 1.653, -0.744, Math.sin(a) * 1.653);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      this.cakeMeshGroup.add(mesh);
+    }
+
+    // Ring of piped cream rosettes on the lower tier's ledge, each crowned with a gold pearl,
+    // with tiny gold dragees between them.
+    {
+      const rosetteCount = 20;
+      const rosetteGeo = pipedRosetteGeometry();
+      const rosettes = new THREE.InstancedMesh(rosetteGeo, m.cream, rosetteCount);
+      const crowns = new THREE.InstancedMesh(new THREE.SphereGeometry(0.027, 14, 10), m.goldBright, rosetteCount);
+      const dragees = new THREE.InstancedMesh(new THREE.SphereGeometry(0.026, 12, 10), m.goldBright, rosetteCount);
+      const dummy = new THREE.Object3D();
+      const ringR = 1.352;
+      for (let i = 0; i < rosetteCount; i++) {
+        const a = (i / rosetteCount) * TAU + 0.08;
+        dummy.position.set(Math.cos(a) * ringR, -0.698, Math.sin(a) * ringR);
+        dummy.rotation.set(0, rng() * TAU, 0);
+        dummy.scale.set(0.92, 0.92 + rng() * 0.08, 0.92);
+        dummy.updateMatrix();
+        rosettes.setMatrixAt(i, dummy.matrix);
+
+        dummy.position.set(Math.cos(a) * ringR, -0.698 + 0.114, Math.sin(a) * ringR);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        crowns.setMatrixAt(i, dummy.matrix);
+
+        const aMid = a + Math.PI / rosetteCount;
+        dummy.position.set(Math.cos(aMid) * ringR, -0.674, Math.sin(aMid) * ringR);
+        dummy.updateMatrix();
+        dragees.setMatrixAt(i, dummy.matrix);
+      }
+      rosettes.instanceMatrix.needsUpdate = true;
+      crowns.instanceMatrix.needsUpdate = true;
+      dragees.instanceMatrix.needsUpdate = true;
+      this.cakeMeshGroup.add(rosettes, crowns, dragees);
+    }
+
+    // A delicate string of tiny sugar pearls around the inner top rim of the ivory tier.
+    {
+      const count = 56;
+      const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.021, 10, 8), m.pearl, count);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * TAU;
+        dummy.position.set(Math.cos(a) * 0.985, TOP_Y + 0.016, Math.sin(a) * 0.985);
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      this.cakeMeshGroup.add(mesh);
+    }
   }
 
   _buildPearls() {
@@ -810,7 +1047,7 @@ export class CakeWorld {
 
   _buildGoldFlakes() {
     const m = this.materials;
-    const count = 164;
+    const count = 198;
     const geo = new THREE.CircleGeometry(1, 5);
     const mesh = new THREE.InstancedMesh(geo, m.goldFlake, count);
     const dummy = new THREE.Object3D();
@@ -835,14 +1072,14 @@ export class CakeWorld {
       mesh.setMatrixAt(idx++, dummy.matrix);
     };
 
-    const addTopFlake = (radiusMax) => {
+    const addTopFlake = (radiusMax, ySurface = TOP_Y, minR = 0.18) => {
       const a = rng() * TAU;
-      const r = 0.18 + rng() * (radiusMax - 0.18);
+      const r = minR + rng() * (radiusMax - minR);
       normal.set(0, 1, 0);
       qAlign.setFromUnitVectors(zAxis, normal);
       qSpin.setFromAxisAngle(normal, rng() * TAU);
       dummy.quaternion.copy(qSpin).multiply(qAlign);
-      dummy.position.set(Math.cos(a) * r, TOP_Y + 0.008 + rng() * 0.004, Math.sin(a) * r);
+      dummy.position.set(Math.cos(a) * r, ySurface + 0.008 + rng() * 0.004, Math.sin(a) * r);
       const s = 0.010 + rng() * 0.020;
       dummy.scale.set(s * (0.8 + rng() * 0.6), s * (0.7 + rng() * 0.6), 1);
       dummy.updateMatrix();
@@ -851,7 +1088,9 @@ export class CakeWorld {
 
     for (let i = 0; i < 64; i++) addSideFlake(1.662, -1.70, -0.84);
     for (let i = 0; i < 60; i++) addSideFlake(1.094, -0.60, 0.13);
-    for (let i = 0; i < 40; i++) addTopFlake(1.02);
+    for (let i = 0; i < 40; i++) addTopFlake(0.94);
+    // Gold leaf flecks scattered on the piped lower-tier ledge.
+    for (let i = 0; i < 34; i++) addTopFlake(i % 2 ? 1.57 : 1.2, -0.698, i % 2 ? 1.5 : 1.15);
 
     mesh.instanceMatrix.needsUpdate = true;
     this.cakeMeshGroup.add(mesh);
@@ -860,7 +1099,7 @@ export class CakeWorld {
   _buildFloatingStar() {
     const m = this.materials;
     const geo = starGeometry(1, 0.44);
-    this.star = this._addMesh(geo, m.starGold, { position: [0, 1.95, -0.1], scale: [0.2, 0.2, 0.2] });
+    this.star = this._addMesh(geo, m.starGold, { position: [0, 2.08, -0.14], scale: [0.2, 0.2, 0.2] });
     this.star.rotation.set(0.12, 0, 0.12);
 
     const haloMat = new THREE.SpriteMaterial({
@@ -913,132 +1152,252 @@ export class CakeWorld {
 
   /* --------------------------- candles -------------------------- */
 
-  _buildCandles() {
-    const m = this.materials;
-    // A graceful arc of five candles across the top tier.
-    const xs = [-0.68, -0.34, 0, 0.34, 0.68];
-    const zForX = (x) => 0.42 - 0.52 * x * x;
-
-    for (let i = 0; i < 5; i++) {
-      const x = xs[i];
-      const z = zForX(x);
-
-      const candle = new THREE.Group();
-      candle.position.set(x, 0, z);
-      this.cakeMeshGroup.add(candle);
-
-      // Holder dish + rim.
-      this._addMesh(new THREE.CylinderGeometry(0.078, 0.092, 0.035, 28), m.gold, {
-        parent: candle,
-        position: [0, TOP_Y + 0.0175, 0],
-      });
-      this._addMesh(new THREE.TorusGeometry(0.072, 0.011, 8, 28), m.goldBright, {
-        parent: candle,
-        position: [0, TOP_Y + 0.04, 0],
-        rotation: [Math.PI / 2, 0, 0],
-      });
-
-      // Striped ivory candle body.
-      this._addMesh(
-        new THREE.CylinderGeometry(CANDLE_RADIUS_TOP, CANDLE_RADIUS_BOTTOM, CANDLE_HEIGHT, 24, 1, false),
-        m.candle,
-        { parent: candle, position: [0, CANDLE_BASE_Y + CANDLE_HEIGHT / 2, 0] },
-      );
-
-      // Slightly domed wax top.
-      this._addMesh(new THREE.SphereGeometry(CANDLE_RADIUS_TOP, 20, 10, 0, TAU, 0, Math.PI / 2), m.candle, {
-        parent: candle,
-        position: [0, CANDLE_TOP_Y, 0],
-        scale: [1, 0.34, 1],
-      });
-
-      // Wick.
-      this._addMesh(new THREE.CylinderGeometry(0.0065, 0.008, 0.07, 8), m.wick, {
-        parent: candle,
-        position: [0, CANDLE_TOP_Y + 0.028, 0],
-      });
-
-      // Flame plane, billboarded in update().
-      const flameGeo = new THREE.PlaneGeometry(0.25, 0.42, 1, 10);
-      flameGeo.translate(0, 0.21, 0);
-      const flameMat = new THREE.ShaderMaterial({
-        uniforms: {
-          uTime: { value: 0 },
-          uBend: { value: 0 },
-          uSeed: { value: i * 3.17 + 0.6 },
-          uIntensity: { value: 0 },
-        },
-        vertexShader: flameVertex,
-        fragmentShader: flameFragment,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        side: THREE.DoubleSide,
-      });
-      const flameMesh = new THREE.Mesh(flameGeo, flameMat);
-      flameMesh.position.set(0, CANDLE_TOP_Y + 0.06, 0);
-      flameMesh.frustumCulled = false;
-      flameMesh.renderOrder = 10;
-      flameMesh.visible = false;
-      this.flameGroup.add(flameMesh);
-      this.flameMaterials.push(flameMat);
-
-      const haloMat = new THREE.SpriteMaterial({
-        map: this.haloTexture,
-        color: 0xff9a3c,
-        transparent: true,
-        opacity: 0,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-      });
-      const halo = new THREE.Sprite(haloMat);
-      halo.position.set(0, CANDLE_TOP_Y + 0.19, 0);
-      halo.scale.set(0.6, 0.6, 1);
-      halo.visible = false;
-      halo.renderOrder = 9;
-      this.flameGroup.add(halo);
-
-      // Tiny glowing ember at the wick tip.
-      const emberMat = new THREE.MeshBasicMaterial({
-        color: 0xff7a1a,
-        transparent: true,
-        opacity: 0,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        toneMapped: false,
-      });
-      const ember = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), emberMat);
-      ember.position.set(0, CANDLE_TOP_Y + 0.066, 0);
-      ember.visible = false;
-      this.flameGroup.add(ember);
-
-      const light = new THREE.PointLight(0xffa64d, 0, 4.4, 2);
-      light.position.set(0, CANDLE_TOP_Y + 0.2, 0);
-      light.visible = false;
-      this.group.add(light);
-
-      this.candles.push({
-        index: i,
-        group: candle,
-        flameMesh,
-        flameMat,
-        halo,
-        ember,
-        emberMat,
-        light,
-        localWickTip: new THREE.Vector3(0, CANDLE_TOP_Y + 0.065, 0),
-        localHaloPos: new THREE.Vector3(0, CANDLE_TOP_Y + 0.195, 0),
-        localLightPos: new THREE.Vector3(0, CANDLE_TOP_Y + 0.25, 0),
-        litAt: 6.15 + i * 0.62,
-        lit: false,
-        extinguished: false,
-        extinguishAt: Infinity,
-        flame: 0,
-        litAge: 0,
-        extinguishAge: 0,
-        seed: i * 3.17 + 0.6,
+  /** Two-pointed rounded metal rod segment (used for the serif numeral candles). */
+  _addCapsule(a, b, radius, material, parent, radialSegments = 20) {
+    const dir = new THREE.Vector3().subVectors(b, a);
+    const len = dir.length();
+    const mid = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
+    const cyl = this._addMesh(new THREE.CylinderGeometry(radius, radius, len, radialSegments), material, {
+      parent,
+      position: [mid.x, mid.y, mid.z],
+    });
+    cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    for (const p of [a, b]) {
+      this._addMesh(new THREE.SphereGeometry(radius, radialSegments, 14), material, {
+        parent,
+        position: [p.x, p.y, p.z],
       });
     }
+  }
+
+  /** Metallic gold 「3」/「1」 number candle; returns its wick tip (cake-local Y). */
+  _buildNumeralCandle(digit, group, rotY = 0) {
+    const m = this.materials;
+    group.rotation.y = rotY;
+
+    // Gold foot with a bright rim so the numeral sits cleanly on the icing.
+    this._addMesh(roundedCylinderGeometry(0.155, 0.028, 0.012, 48), m.gold, {
+      parent: group,
+      position: [0, TOP_Y + 0.014, 0],
+      scale: [1.12, 1, 0.92],
+    });
+    this._addMesh(new THREE.TorusGeometry(0.155, 0.008, 10, 56), m.goldBright, {
+      parent: group,
+      position: [0, TOP_Y + 0.029, 0],
+      rotation: [Math.PI / 2, 0, 0],
+      scale: [1.12, 0.92, 1],
+    });
+
+    const yBase = TOP_Y + 0.042;
+    const H = 0.68;
+    const yTop = yBase + H;
+    const R = 0.056;
+
+    if (digit === 3) {
+      const pts = [
+        [-0.165, 0.585],
+        [0.005, 0.675],
+        [0.155, 0.61],
+        [0.205, 0.49],
+        [0.095, 0.385],
+        [-0.02, 0.35],
+        [0.135, 0.315],
+        [0.22, 0.195],
+        [0.19, 0.06],
+        [0.055, -0.015],
+        [-0.12, 0.005],
+        [-0.19, 0.07],
+      ].map(([x, y]) => new THREE.Vector3(x, yBase + y, 0));
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
+      this._addMesh(new THREE.TubeGeometry(curve, 180, R, 22, false), m.digitGold, { parent: group });
+      for (const p of [pts[0], pts[pts.length - 1]]) {
+        this._addMesh(new THREE.SphereGeometry(R, 22, 16), m.digitGold, {
+          parent: group,
+          position: [p.x, p.y, p.z],
+        });
+      }
+      // Wick on the top crest of the curve.
+      let crest = pts[1].clone();
+      for (const p of curve.getPoints(240)) if (p.y > crest.y) crest = p;
+      const tipY = crest.y + R + 0.05;
+      this._addMesh(new THREE.CylinderGeometry(0.005, 0.0065, 0.06, 8), m.wick, {
+        parent: group,
+        position: [crest.x, crest.y + R + 0.018, 0],
+      });
+      return new THREE.Vector3(crest.x, tipY, 0);
+    }
+
+    // '1': vertical stem with a classic serif flag and foot bar.
+    const A = (x, y) => new THREE.Vector3(x, y, 0);
+    this._addCapsule(A(0, yBase + 0.01), A(0, yTop - 0.01), R, m.digitGold, group, 24);
+    this._addCapsule(A(-0.12, yTop - 0.12), A(-0.004, yTop - 0.012), 0.048, m.digitGold, group);
+    this._addCapsule(A(-0.125, yBase + 0.024), A(0.125, yBase + 0.024), 0.048, m.digitGold, group);
+    const tipY = yTop + R + 0.05;
+    this._addMesh(new THREE.CylinderGeometry(0.005, 0.0065, 0.06, 8), m.wick, {
+      parent: group,
+      position: [0, yTop + R + 0.018, 0],
+    });
+    return new THREE.Vector3(0, tipY, 0);
+  }
+
+  /** Slender tapered candle on a turned brass cup, with melted wax drips. */
+  _buildSlimTaper(group, { height, material }) {
+    const m = this.materials;
+    // Turned brass cup + bright rim.
+    this._addMesh(new THREE.CylinderGeometry(0.056, 0.072, 0.026, 32), m.gold, {
+      parent: group,
+      position: [0, TOP_Y + 0.013, 0],
+    });
+    this._addMesh(new THREE.TorusGeometry(0.057, 0.008, 10, 36), m.goldBright, {
+      parent: group,
+      position: [0, TOP_Y + 0.027, 0],
+      rotation: [Math.PI / 2, 0, 0],
+    });
+
+    const rTop = 0.027;
+    const rBot = 0.033;
+    const base = TOP_Y + 0.026;
+    const top = base + height;
+    this._addMesh(new THREE.CylinderGeometry(rTop, rBot, height, 32), material, {
+      parent: group,
+      position: [0, base + height / 2, 0],
+    });
+    // Softly melted wax crown + two tiny frozen wax runs on the rim.
+    this._addMesh(new THREE.SphereGeometry(rTop, 20, 10, 0, TAU, 0, Math.PI / 2), m.waxCream, {
+      parent: group,
+      position: [0, top, 0],
+      scale: [1, 0.36, 1],
+    });
+    for (const [a, len] of [[0.55, 0.05], [2.4, 0.032]]) {
+      const rr = rTop + (rBot - rTop) * 0.85 + 0.001;
+      this._addMesh(new THREE.CapsuleGeometry(0.0055, len, 4, 8), m.waxCream, {
+        parent: group,
+        position: [Math.cos(a) * rr, top - 0.022 - len / 2, Math.sin(a) * rr],
+      });
+    }
+    // Wick.
+    this._addMesh(new THREE.CylinderGeometry(0.0045, 0.0055, 0.048, 8), m.wick, {
+      parent: group,
+      position: [0, top + 0.024, 0],
+    });
+    return new THREE.Vector3(0, top + 0.05, 0);
+  }
+
+  _createFlameRig({ parentGroup, localWickTip, flameScale, lightScale, litAt, seed, index }) {
+    const flameGeo = new THREE.PlaneGeometry(0.25, 0.42, 1, 10);
+    flameGeo.translate(0, 0.21, 0);
+    const flameMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uBend: { value: 0 },
+        uSeed: { value: seed },
+        uIntensity: { value: 0 },
+      },
+      vertexShader: flameVertex,
+      fragmentShader: flameFragment,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+    });
+    const flameMesh = new THREE.Mesh(flameGeo, flameMat);
+    flameMesh.position.copy(localWickTip);
+    flameMesh.frustumCulled = false;
+    flameMesh.renderOrder = 10;
+    flameMesh.visible = false;
+    this.flameGroup.add(flameMesh);
+    this.flameMaterials.push(flameMat);
+
+    const haloMat = new THREE.SpriteMaterial({
+      map: this.haloTexture,
+      color: 0xff9a3c,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const halo = new THREE.Sprite(haloMat);
+    halo.visible = false;
+    halo.renderOrder = 9;
+    this.flameGroup.add(halo);
+
+    // Tiny glowing ember at the wick tip.
+    const emberMat = new THREE.MeshBasicMaterial({
+      color: 0xff7a1a,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      toneMapped: false,
+    });
+    const ember = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), emberMat);
+    ember.visible = false;
+    this.flameGroup.add(ember);
+
+    const light = new THREE.PointLight(0xffa64d, 0, 4.4, 2);
+    // Keep the light in the scene permanently (intensity 0 while unlit) so toggling a
+    // candle never changes NUM_POINT_LIGHTS and triggers full material recompiles.
+    light.visible = true;
+    this.group.add(light);
+
+    this.candles.push({
+      index,
+      group: parentGroup,
+      flameMesh,
+      flameMat,
+      halo,
+      ember,
+      emberMat,
+      light,
+      flameScale,
+      lightScale,
+      localWickTip,
+      localHaloPos: new THREE.Vector3(localWickTip.x, localWickTip.y + 0.13 * flameScale, localWickTip.z),
+      localLightPos: new THREE.Vector3(localWickTip.x, localWickTip.y + 0.2 * flameScale, localWickTip.z),
+      litAt,
+      lit: false,
+      extinguished: false,
+      extinguishAt: Infinity,
+      flame: 0,
+      litAge: 0,
+      extinguishAge: 0,
+      seed,
+    });
+  }
+
+  _buildCandles() {
+    const m = this.materials;
+    // Thirty-first birthday: golden 「3」 and 「1」 numeral candles in the centre,
+    // framed by four slender tapers in ivory-gold and champagne.
+    const specs = [
+      { kind: 'digit', digit: 3, x: -0.26, z: -0.06, rotY: 0.06, flameScale: 1.14, lightScale: 1.05, litAt: 6.0 },
+      { kind: 'digit', digit: 1, x: 0.26, z: -0.06, rotY: -0.07, flameScale: 1.14, lightScale: 1.05, litAt: 6.24 },
+      { kind: 'slim', x: -0.54, z: -0.17, height: 0.5, mat: m.candle, flameScale: 0.84, lightScale: 0.72, litAt: 6.48 },
+      { kind: 'slim', x: 0.54, z: -0.17, height: 0.5, mat: m.candle, flameScale: 0.84, lightScale: 0.72, litAt: 6.72 },
+      { kind: 'slim', x: -0.79, z: 0.12, height: 0.64, mat: m.candleChampagne, flameScale: 0.88, lightScale: 0.76, litAt: 6.96 },
+      { kind: 'slim', x: 0.79, z: 0.12, height: 0.64, mat: m.candleChampagne, flameScale: 0.88, lightScale: 0.76, litAt: 7.2 },
+    ];
+
+    specs.forEach((spec, i) => {
+      const group = new THREE.Group();
+      group.position.set(spec.x, 0, spec.z);
+      this.cakeMeshGroup.add(group);
+
+      const localWickTip =
+        spec.kind === 'digit'
+          ? this._buildNumeralCandle(spec.digit, group, spec.rotY)
+          : this._buildSlimTaper(group, { height: spec.height, material: spec.mat });
+
+      this._createFlameRig({
+        parentGroup: group,
+        localWickTip,
+        flameScale: spec.flameScale,
+        lightScale: spec.lightScale,
+        litAt: spec.litAt,
+        seed: i * 3.17 + 0.6,
+        index: i,
+      });
+    });
   }
 
   /* ------------------------- floor glow ------------------------- */
@@ -1521,7 +1880,7 @@ export class CakeWorld {
     this.state = 'extinguishing';
     const now = this.wishTime;
     this.candles.forEach((c, i) => {
-      if (!c.extinguished) c.extinguishAt = now + i * 0.14;
+      if (!c.extinguished) c.extinguishAt = now + i * 0.12;
     });
   }
 
@@ -1634,8 +1993,8 @@ export class CakeWorld {
         c.flameMesh.visible = true;
         c.flameMesh.position.copy(c.group.position).add(c.localWickTip);
         c.flameMesh.quaternion.copy(camera.quaternion);
-        const sx = (0.72 + 0.28 * f) * (1 - 0.12 * this.blowStrength) * (0.94 + 0.06 * flicker);
-        const sy = (0.5 + 0.5 * f) * pop * (1 - 0.10 * this.blowStrength);
+        const sx = c.flameScale * (0.72 + 0.28 * f) * (1 - 0.12 * this.blowStrength) * (0.94 + 0.06 * flicker);
+        const sy = c.flameScale * (0.5 + 0.5 * f) * pop * (1 - 0.10 * this.blowStrength);
         c.flameMesh.scale.set(sx, sy, 1);
         c.flameMat.uniforms.uTime.value = time;
         c.flameMat.uniforms.uBend.value = this.blowStrength * (1.15 + 0.12 * Math.sin(time * 14.0 + c.seed));
@@ -1647,16 +2006,14 @@ export class CakeWorld {
       c.halo.visible = visible;
       if (visible) {
         c.halo.position.copy(c.group.position).add(c.localHaloPos);
-        c.halo.material.opacity = 0.34 * f * flicker * pop;
-        const hs = (0.5 + 0.3 * f) * (0.92 + 0.08 * flicker) * (1 + 0.28 * this.blowStrength);
+        c.halo.material.opacity = 0.25 * f * flicker * pop;
+        const hs = c.flameScale * (0.42 + 0.24 * f) * (0.92 + 0.08 * flicker) * (1 + 0.28 * this.blowStrength);
         c.halo.scale.set(hs, hs, 1);
       }
 
-      c.light.visible = visible;
-      if (visible) {
-        c.light.position.copy(c.group.position).add(c.localLightPos);
-        c.light.intensity = 2.35 * f * flicker * pop;
-      }
+      c.light.visible = true;
+      c.light.position.copy(c.group.position).add(c.localLightPos);
+      c.light.intensity = visible ? 2.0 * c.lightScale * f * flicker * pop : 0;
 
       // Ember at the wick: bright while burning, then a fading orange afterglow.
       let emberAlpha = 0;
@@ -1666,7 +2023,7 @@ export class CakeWorld {
       if (c.ember.visible) {
         c.ember.position.copy(c.group.position).add(c.localWickTip);
         c.emberMat.opacity = emberAlpha;
-        const es = 0.8 + 0.4 * emberAlpha;
+        const es = (0.8 + 0.4 * emberAlpha) * c.flameScale;
         c.ember.scale.setScalar(es);
       }
     }
@@ -1689,7 +2046,7 @@ export class CakeWorld {
 
     // ---- floating star ----
     if (this.star) {
-      this.star.position.y = 1.95 + Math.sin(time * 0.9) * 0.055;
+      this.star.position.y = 2.08 + Math.sin(time * 0.9) * 0.055;
       this.star.rotation.y = time * 0.45;
       this.star.rotation.z = 0.12 + Math.sin(time * 0.7) * 0.08;
     }

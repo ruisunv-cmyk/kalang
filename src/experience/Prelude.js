@@ -67,7 +67,7 @@ export class Prelude {
     this.pxScale = 1;
     this.parallax = new THREE.Vector2();
     this.rng = mulberry32(20261224);
-    this.nameCount = this.isMobile ? 1300 : 2600;
+    this.nameCount = this.isMobile ? 3800 : 7200;
     this._meteorTimer = 2.6;
     this._nameCenterNdc = new THREE.Vector2(0, 0.05);
     this._burstCenterNdc = new THREE.Vector2(0, -0.22);
@@ -537,11 +537,21 @@ export class Prelude {
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
     geo.setAttribute('aTarget', new THREE.BufferAttribute(new Float32Array(N * 2), 2));
     geo.setAttribute('aStart', new THREE.BufferAttribute(new Float32Array(N * 2), 2));
+    geo.setAttribute('aOffset', new THREE.BufferAttribute(new Float32Array(N * 2), 2).setUsage(THREE.DynamicDrawUsage));
     geo.setAttribute('aSeed', new THREE.BufferAttribute(new Float32Array(N), 1));
     geo.setAttribute('aSize', new THREE.BufferAttribute(new Float32Array(N), 1));
     geo.setAttribute('aTone', new THREE.BufferAttribute(new Float32Array(N), 1));
     geo.setAttribute('aDelay', new THREE.BufferAttribute(new Float32Array(N), 1));
+    geo.setAttribute('aHero', new THREE.BufferAttribute(new Float32Array(N), 1));
     this.nameGeo = geo;
+
+    // CPU spring state for pointer interaction (aspect-corrected NDC units).
+    this.nameOffX = new Float32Array(N);
+    this.nameOffY = new Float32Array(N);
+    this.nameVelX = new Float32Array(N);
+    this.nameVelY = new Float32Array(N);
+    this._namePtrPrev = new THREE.Vector2(0, 0);
+    this._namePtrInit = false;
 
     this.nameMat = new THREE.ShaderMaterial({
       uniforms: {
@@ -569,11 +579,14 @@ export class Prelude {
         uniform vec2 uCenterNdc;
         attribute vec2 aTarget;
         attribute vec2 aStart;
+        attribute vec2 aOffset;
         attribute float aSeed;
         attribute float aSize;
         attribute float aTone;
         attribute float aDelay;
+        attribute float aHero;
         varying float vAlpha;
+        varying float vHero;
         varying vec3 vColor;
         void main() {
           float local = (uTime - uStart - aDelay) / uDur;
@@ -584,28 +597,58 @@ export class Prelude {
           vec2 ndc = aStart + rel * e + perp * sin((1.0 - e) * 3.14159) * 0.22 * (aSeed - 0.5) * 2.0;
           // extra spiral wobble while travelling
           ndc += vec2(sin(aSeed * 40.0 + uTime * 1.7), cos(aSeed * 31.0 + uTime * 1.3)) * 0.035 * (1.0 - e);
+          // Once gathered, stars breathe gently in place.
+          float gathered = smoothstep(0.85, 1.0, t);
+          ndc += vec2(
+            sin(uTime * (0.9 + aSeed) + aSeed * 50.0),
+            cos(uTime * (0.8 + aSeed * 1.3) + aSeed * 23.0)
+          ) * 0.0028 * gathered;
+          // Pointer-driven spring offset (aOffset is in aspect-corrected NDC).
+          float excite = length(aOffset);
+          ndc += aOffset / vec2(uAspect, 1.0);
           // push outward on the click burst
           ndc += (ndc - uCenterNdc) * uBurst * 0.55;
 
           vec3 pos = vec3(ndc.x * uAspect * uTan * uDist, ndc.y * uTan * uDist, -uDist + 0.5 * (1.0 - e) * (aSeed - 0.3));
           gl_Position = projectionMatrix * vec4(pos, 1.0);
 
-          float tw = 0.72 + 0.28 * sin(uTime * (2.2 + aSeed * 3.2) + aSeed * 40.0);
-          gl_PointSize = clamp(aSize * uPxScale * tw, 1.0, 22.0);
+          // Deep starfield twinkle: each star breathes on its own rhythm plus sharp glints.
+          float tw = 0.5 + 0.5 * sin(uTime * (1.4 + aSeed * 3.8) + aSeed * 40.0);
+          float glint = pow(max(0.0, sin(uTime * (0.8 + aSeed * 1.6) + aSeed * 91.0)), 24.0);
+          float baseSize = aSize * (1.0 + aHero * 0.85);
+          float exciteBoost = min(excite * 6.0, 1.0);
+          float scale = (0.62 + 0.48 * tw) * (1.0 + 0.75 * glint) * (1.0 + 0.85 * exciteBoost);
+          gl_PointSize = clamp(baseSize * scale * uPxScale, 1.2, 16.0);
+
           float settle = smoothstep(0.86, 1.0, t);
-          vAlpha = uOpacity * smoothstep(0.0, 0.1, t) * (0.5 + 0.5 * settle) * tw;
-          vColor = mix(vec3(1.0, 0.6, 0.24), vec3(1.0, 0.88, 0.68), aTone);
+          vAlpha = uOpacity * smoothstep(0.0, 0.12, t) * (0.44 + 0.34 * settle)
+                 * (0.3 + 0.72 * tw + 0.95 * glint) * (1.0 + 0.9 * exciteBoost);
+          vHero = aHero;
+          // Rich candle-gold to amber variation across the glyph, flashing champagne on glints.
+          vec3 goldA = vec3(1.0, 0.48, 0.12);
+          vec3 goldB = vec3(1.0, 0.76, 0.32);
+          vec3 goldC = vec3(1.0, 0.92, 0.68);
+          float mixSeed = fract(aSeed * 7.31 + aTone * 0.35);
+          vec3 starGold = mix(goldA, goldB, smoothstep(0.0, 0.85, mixSeed));
+          vColor = mix(starGold, goldC, clamp(glint * 0.8 + aHero * 0.22 + exciteBoost * 0.35, 0.0, 1.0));
         }
       `,
       fragmentShader: /* glsl */ `
         varying float vAlpha;
+        varying float vHero;
         varying vec3 vColor;
         void main() {
-          vec2 c = gl_PointCoord - 0.5;
-          float d = length(c) * 2.0;
-          if (d > 1.0) discard;
-          float a = pow(smoothstep(1.0, 0.0, d), 1.5) * vAlpha;
-          gl_FragColor = vec4(vColor * a * 1.85, a);
+          vec2 c = (gl_PointCoord - 0.5) * 2.0;
+          float r2 = dot(c, c);
+          float core = exp(-r2 * 5.5);
+          // Four-point star diffraction spikes on hero stars only.
+          float ax = exp(-abs(c.x) * 19.0) * exp(-abs(c.y) * 4.2);
+          float ay = exp(-abs(c.y) * 19.0) * exp(-abs(c.x) * 4.2);
+          float rays = (ax + ay) * vHero * 0.6;
+          float halo = exp(-r2 * 3.2) * (0.05 + 0.1 * vHero);
+          float a = (core + rays + halo) * vAlpha;
+          if (a < 0.004) discard;
+          gl_FragColor = vec4(vColor * a * 0.95, a);
         }
       `,
       transparent: true,
@@ -618,6 +661,101 @@ export class Prelude {
     this.namePoints.renderOrder = 31;
     this.namePoints.visible = false;
     this.camGroup.add(this.namePoints);
+  }
+
+  /** Spring physics so pointer sweeps scatter the stars of the name and they spring back. */
+  _updateNameStars(dt, t, pointer, master, pointerInside = true) {
+    if (!this.nameReady) return;
+    const attr = this.nameGeo.attributes;
+    const offArr = attr.aOffset.array;
+    const targets = attr.aTarget.array;
+    const N = this.nameCount;
+    const aspect = this.aspect;
+
+    const mx = (pointer ? pointer.x : 0) * aspect;
+    const my = pointer ? pointer.y : 0;
+    if (!this._namePtrInit) {
+      this._namePtrPrev.set(mx, my);
+      this._namePtrInit = true;
+    }
+    let vxPtr = 0;
+    let vyPtr = 0;
+    if (dt > 0.0001) {
+      vxPtr = (mx - this._namePtrPrev.x) / dt;
+      vyPtr = (my - this._namePtrPrev.y) / dt;
+    }
+    this._namePtrPrev.set(mx, my);
+    const ptrSpeed = Math.hypot(vxPtr, vyPtr);
+    if (ptrSpeed > 12) {
+      const s = 12 / ptrSpeed;
+      vxPtr *= s;
+      vyPtr *= s;
+    }
+
+    // Stars only react once gathered, while on stage AND while the cursor is really on the page
+    // (otherwise pointerSmooth sits at (0, 0) and carves a phantom crater out of the name).
+    this._ptrInfluence = damp(this._ptrInfluence || 0, pointerInside ? 1 : 0, 9, Math.max(dt, 1 / 60));
+    const interact = this.reducedMotion
+      ? 0
+      : smoothstep(PRELUDE_TIMING.NAME_START + 0.7, PRELUDE_TIMING.NAME_START + 2.0, t) * master * this._ptrInfluence;
+    const R = 0.26;
+    const R2 = R * R;
+    const springK = 30;
+    const damping = 4.8;
+    const pushAcc = 34;
+    const steps = dt > 0.025 ? 2 : 1;
+    const subDt = dt / steps;
+
+    for (let step = 0; step < steps; step++) {
+      for (let i = 0; i < N; i++) {
+        let ox = this.nameOffX[i];
+        let oy = this.nameOffY[i];
+        let vx = this.nameVelX[i];
+        let vy = this.nameVelY[i];
+        let fx = -springK * ox - damping * vx;
+        let fy = -springK * oy - damping * vy;
+
+        if (interact > 0.01) {
+          // Current star position in aspect-corrected NDC (approximate settled base).
+          const bx = targets[i * 2] * aspect + ox;
+          const by = targets[i * 2 + 1] + oy;
+          const dx = bx - mx;
+          const dy = by - my;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < R2) {
+            const d = Math.sqrt(d2) + 1e-4;
+            const fall = 1 - d / R;
+            const push = fall * fall * pushAcc * interact;
+            fx += (dx / d) * push - (dy / d) * push * 0.38;
+            fy += (dy / d) * push + (dx / d) * push * 0.38;
+            // A breeze following the cursor's motion.
+            fx += vxPtr * fall * 6.0 * interact;
+            fy += vyPtr * fall * 6.0 * interact;
+          }
+        }
+
+        vx += fx * subDt;
+        vy += fy * subDt;
+        ox += vx * subDt;
+        oy += vy * subDt;
+        // Keep stars near their home.
+        const oLen = Math.hypot(ox, oy);
+        if (oLen > 0.42) {
+          ox *= 0.42 / oLen;
+          oy *= 0.42 / oLen;
+        }
+        this.nameOffX[i] = ox;
+        this.nameOffY[i] = oy;
+        this.nameVelX[i] = vx;
+        this.nameVelY[i] = vy;
+      }
+    }
+
+    for (let i = 0; i < N; i++) {
+      offArr[i * 2] = this.nameOffX[i];
+      offArr[i * 2 + 1] = this.nameOffY[i];
+    }
+    attr.aOffset.needsUpdate = true;
   }
 
   _buildOrbitDust() {
@@ -813,6 +951,11 @@ export class Prelude {
     const size = attr.aSize.array;
     const tone = attr.aTone.array;
     const delay = attr.aDelay.array;
+    const hero = attr.aHero.array;
+    this.nameOffX.fill(0);
+    this.nameOffY.fill(0);
+    this.nameVelX.fill(0);
+    this.nameVelY.fill(0);
     const jitterU = (step / W) * 0.55;
     const jitterV = (step / H) * 0.55;
 
@@ -832,10 +975,14 @@ export class Prelude {
       start[i * 2] = this._nameCenterNdc.x * 0.4 + Math.cos(ang) * rad * 1.25;
       start[i * 2 + 1] = this._nameCenterNdc.y * 0.4 + Math.sin(ang) * rad * 0.75;
       seed[i] = rng();
-      size[i] = 1.5 + Math.pow(rng(), 2.0) * 3.1;
+      size[i] = 1.55 + Math.pow(rng(), 2.2) * 2.3;
       tone[i] = 1 - u;
       delay[i] = Math.pow(rng(), 1.35) * PRELUDE_TIMING.NAME_DELAY;
+      hero[i] = rng() < 0.08 ? 1 : 0;
     }
+    attr.aOffset.array.fill(0);
+    attr.aOffset.needsUpdate = true;
+    attr.aHero.needsUpdate = true;
     attr.aTarget.needsUpdate = true;
     attr.aStart.needsUpdate = true;
     attr.aSeed.needsUpdate = true;
@@ -899,6 +1046,16 @@ export class Prelude {
     this.time = t;
     this.clock = t;
     this.parallax.set(0, 0);
+    this.nameOffX.fill(0);
+    this.nameOffY.fill(0);
+    this.nameVelX.fill(0);
+    this.nameVelY.fill(0);
+    this._ptrInfluence = 0;
+    if (this.nameGeo) {
+      this.nameGeo.attributes.aOffset.array.fill(0);
+      this.nameGeo.attributes.aOffset.needsUpdate = true;
+    }
+    this._namePtrInit = false;
   }
 
   /** The guest pressed the portal: light burst, then the whole prelude fades. */
@@ -917,7 +1074,7 @@ export class Prelude {
     return smoothstep(0.0, 0.55, this.time);
   }
 
-  update(dt, elapsed, { pointer }) {
+  update(dt, elapsed, { pointer, pointerRaw = null, pointerInside = true }) {
     if (!this.visible) return;
     const safeDt = Math.min(dt, 0.05);
     this.clock += safeDt;
@@ -975,16 +1132,23 @@ export class Prelude {
     const lensFlare = Math.pow(Math.max(0, Math.sin(t * 0.33 + 1.1)), 26.0) * 0.6;
     this.coreMat.uniforms.uTime.value = tc;
     this.coreMat.uniforms.uOpacity.value = coreIn * master * (0.85 + 0.15 * smoothstep(1.0, 3.0, t));
+    // Let the star-built name own the stage: soften the breathing core behind it.
+    const nameHold = smoothstep(T.NAME_START - 0.15, T.NAME_START + 1.1, t);
+    const departSwell = this.departT >= 0 ? smoothstep(0.0, 0.35, this.departT) : 0;
+    this.coreMat.uniforms.uBase.value = 0.5 * (1 - 0.86 * nameHold * (1 - departSwell));
     this.coreMat.uniforms.uFlare.value = Math.max(sweepPeak * 0.9, burstFlare, lensFlare);
 
     // ---- dust field ----
-    const gather = 0.62 * smoothstep(1.0, 2.8, t) - 0.2 * smoothstep(3.4, 5.4, t);
+    // Once the name is written in stars, the gathered dust drifts back out of the
+    // letterforms so it frames the name instead of hazing behind it.
+    const nameRelease = smoothstep(T.NAME_START - 0.1, T.NAME_START + 1.4, t) * (1 - departSwell);
+    const gather = (0.62 * smoothstep(1.0, 2.8, t) - 0.2 * smoothstep(3.4, 5.4, t)) * (1 - 0.82 * nameRelease);
     const burstU = this.departT >= 0 ? easeOutCubic(clamp(this.departT / 1.2, 0, 1)) : 0;
     for (const L of this.dustLayers) {
       const u = L.mat.uniforms;
       u.uTime.value = tc;
       u.uGather.value = gather;
-      u.uOpacity.value = L.base * master * smoothstep(0.1, 1.1, t) * (1 + 0.25 * gather);
+      u.uOpacity.value = L.base * master * smoothstep(0.1, 1.1, t) * (1 + 0.25 * gather) * (1 - 0.28 * nameRelease);
       u.uBurst.value = burstU;
       u.uWorldPx.value = this.worldPx;
       u.uParallax.value.set(parX * 1.6, parY * 0.9);
@@ -1010,9 +1174,10 @@ export class Prelude {
       u.uAspect.value = this.aspect;
       u.uTan.value = this.tanHalf;
       u.uPxScale.value = this.pxScale;
-      u.uOpacity.value = smoothstep(T.NAME_START - 0.05, T.NAME_START + 0.3, t) * (1 - smoothstep(5.85, 7.1, t)) * master;
+      u.uOpacity.value = smoothstep(T.NAME_START - 0.05, T.NAME_START + 0.3, t) * master;
       u.uBurst.value = burstU;
       this.namePoints.visible = this.nameReady && u.uOpacity.value > 0.002;
+      this._updateNameStars(safeDt, t, pointerRaw || pointer, master, pointerInside);
     }
 
     // ---- orbit dust around the title ----

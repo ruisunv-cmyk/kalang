@@ -338,21 +338,13 @@ button {
 
 /* Tight text box: its rect is handed to Prelude.setNameRect() so the dust
    glyphs land exactly under the DOM glyphs. No transform here. */
+/* Layout-only placeholder: the visible 「家琅!」 is written by thousands of
+   twinkling star particles in Prelude (kept in the DOM for metrics & screen readers). */
 .title__name-text {
   display: inline-block;
   line-height: 1;
-  background: linear-gradient(100deg, #fff0d6 0%, #f2c986 36%, #dfa353 68%, #b97632 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
   color: transparent;
-  -webkit-text-fill-color: transparent;
   opacity: 0;
-  filter: blur(12px);
-  will-change: opacity, filter;
-}
-
-.landing.is-ready .title__name-text {
-  animation: nameIn 1.7s cubic-bezier(0.22, 1, 0.36, 1) 4.7s forwards;
 }
 
 @keyframes nameIn {
@@ -605,8 +597,7 @@ button {
   animation: titleBurst 1.15s cubic-bezier(0.3, 0, 0.2, 1) forwards;
 }
 
-.landing.is-burst .title__ch,
-.landing.is-burst .title__name-text {
+.landing.is-burst .title__ch {
   animation: none;
   opacity: 1;
   filter: none;
@@ -1146,12 +1137,12 @@ button {
   font-size: 0.74rem;
   font-weight: 400;
   letter-spacing: 0.2em;
-  color: rgba(246, 234, 215, 0.46);
+  color: rgba(246, 234, 215, 0.56);
   transition: opacity 1.2s ease;
 }
 
 .finale.is-touched .finale__hint {
-  opacity: 0.35;
+  opacity: 0.68;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1333,12 +1324,15 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .landing .title__ch,
-  .landing .title__name-text {
+  .landing .title__ch {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
     animation: none !important;
+  }
+
+  .landing .title__name-text {
+    opacity: 0 !important;
   }
 
   .landing:not(.is-burst) .portal {
