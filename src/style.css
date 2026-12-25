@@ -752,12 +752,21 @@ button {
   align-items: center;
   gap: 11px;
   font-family: var(--sans);
-  font-size: clamp(0.54rem, 0.72vw, 0.66rem);
+  font-size: clamp(0.6rem, 0.75vw, 0.7rem);
   font-weight: 400;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  color: rgba(246, 234, 215, 0.58);
+  letter-spacing: 0.3em;
+  color: rgba(246, 234, 215, 0.64);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+}
+
+/* Remove trailing tracking space so the label sits optically flush left. */
+.brand__text {
+  margin-right: -0.3em;
+}
+
+.brand__latin {
+  font-family: 'Inter', var(--sans);
+  letter-spacing: 0.26em;
 }
 
 .brand__star {
@@ -1199,8 +1208,12 @@ button {
 
   .brand {
     gap: 8px;
-    font-size: 0.5rem;
-    letter-spacing: 0.24em;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+  }
+
+  .brand__text {
+    margin-right: -0.22em;
   }
 
   .brand__star {
