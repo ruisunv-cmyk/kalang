@@ -12,10 +12,10 @@ export function createStudioEnvironment(renderer) {
   const ctx = canvas.getContext('2d');
 
   const bg = ctx.createLinearGradient(0, 0, 0, 256);
-  bg.addColorStop(0, '#050302');
-  bg.addColorStop(0.45, '#1b0d05');
-  bg.addColorStop(0.62, '#2a1609');
-  bg.addColorStop(1, '#040201');
+  bg.addColorStop(0, '#160a14');
+  bg.addColorStop(0.45, '#3b1a31');
+  bg.addColorStop(0.62, '#54243f');
+  bg.addColorStop(1, '#190b17');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 256);
 
@@ -28,14 +28,14 @@ export function createStudioEnvironment(renderer) {
 
   // Big softbox on the left, a hotter strip light on the right, and two small rim lights.
   blob(125, 105, 130, [
-    [0, 'rgba(255, 214, 158, 0.95)'],
-    [0.25, 'rgba(255, 160, 76, 0.55)'],
-    [1, 'rgba(255, 120, 30, 0)'],
+    [0, 'rgba(255, 210, 226, 0.95)'],
+    [0.25, 'rgba(255, 152, 190, 0.6)'],
+    [1, 'rgba(255, 120, 165, 0)'],
   ]);
   blob(380, 75, 95, [
     [0, 'rgba(255, 240, 214, 1)'],
     [0.2, 'rgba(255, 174, 92, 0.7)'],
-    [1, 'rgba(255, 120, 30, 0)'],
+    [1, 'rgba(255, 120, 165, 0)'],
   ]);
   blob(255, 170, 60, [
     [0, 'rgba(255, 140, 50, 0.7)'],
@@ -101,7 +101,7 @@ export class Backdrop {
           float y = dir.y;
 
           // Deep charcoal base with a touch of warm brown near the horizon.
-          vec3 base = mix(vec3(0.0025, 0.0018, 0.0012), vec3(0.006, 0.003, 0.0015), smoothstep(-0.7, 0.8, y));
+          vec3 base = mix(vec3(0.014, 0.005, 0.012), vec3(0.026, 0.01, 0.02), smoothstep(-0.7, 0.8, y));
 
           // The glow sits behind the subject, centered on the camera's view axis.
           vec2 c = dir.xy;
@@ -114,11 +114,11 @@ export class Backdrop {
           float n2 = fbm3(vec3(dir.xy * 5.2 + 3.7, uTime * 0.012 + 8.0));
           float nebula = smoothstep(-0.25, 0.75, n1) * 0.7 + smoothstep(0.05, 0.8, n2) * 0.3;
 
-          vec3 amber = mix(vec3(0.072, 0.03, 0.009), vec3(0.12, 0.055, 0.016), uMode);
+          vec3 amber = mix(vec3(0.095, 0.03, 0.06), vec3(0.12, 0.042, 0.07), uMode);
           vec3 col = base;
           col += amber * halo * (0.34 + 0.46 * nebula) * uWarmth;
-          col += vec3(0.16, 0.075, 0.022) * core * (0.2 + 0.14 * nebula) * uWarmth;
-          col += vec3(0.02, 0.008, 0.002) * smoothstep(0.05, -0.85, y) * uWarmth;
+          col += vec3(0.17, 0.075, 0.085) * core * (0.2 + 0.14 * nebula) * uWarmth;
+          col += vec3(0.028, 0.01, 0.02) * smoothstep(0.05, -0.85, y) * uWarmth;
 
           // Faint vignette baked into the dome.
           col *= 1.0 - 0.34 * smoothstep(0.4, 1.0, r);

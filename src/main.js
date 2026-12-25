@@ -9,10 +9,9 @@ async function waitForFonts() {
     const load = (spec, text) => document.fonts.load(spec, text).catch(() => null);
     await Promise.race([
       Promise.all([
-        load('300 90px "Cormorant Garamond"', 'Happy Birthday'),
-        load('500 100px "Noto Serif SC"', '家琅!'),
-        load('400 24px "Noto Serif SC"', '看看蛋糕再看一次'),
-        load('400 16px "Noto Sans SC"', '正在收集星光'),
+        load('400 100px "ZCOOL KuaiLe"', '家琅!生日快乐呀'),
+        load('400 24px "ZCOOL KuaiLe"', '吃蛋糕去再玩一次'),
+        load('500 16px "Noto Sans SC"', '正在撒星星糖'),
         document.fonts.ready,
       ]),
       new Promise((resolve) => window.setTimeout(resolve, 2400)),
@@ -64,7 +63,7 @@ async function boot() {
     }
   } catch (err) {
     console.error('[Boot] failed to gather starlight', err);
-    if (loaderText) loaderText.textContent = '星光没能如约而至，请刷新页面再试';
+    if (loaderText) loaderText.textContent = '星星糖撒了一地…刷新一下再试试';
   }
 
   // Handy for debugging and for automated visual checks.

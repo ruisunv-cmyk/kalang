@@ -3,30 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#030201" />
+    <meta name="theme-color" content="#1a0d18" />
     <meta
       name="description"
-      content="Happy Birthday 家琅！一份黑金与星光的生日仪式。"
+      content="家琅的 31 岁生日小宇宙：有蛋糕，有星星，还有一张合照！"
     />
-    <title>Happy Birthday 家琅!</title>
+    <title>家琅生日快乐！</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050301'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6L16 4z' fill='%23e8b76b'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a0d18'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6L16 4z' fill='%23ff9ec4'/%3E%3C/svg%3E"
     />
-    <link rel="preload" href="/assets/noto-serif-sc-500.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/zcool-kuaile.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/noto-sans-sc-500.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="app" data-phase="landing">
-      <canvas id="webgl" aria-label="一只金色的生日蛋糕、五支蜡烛，以及由光组成的回忆"></canvas>
+      <canvas id="webgl" aria-label="草莓奶油生日蛋糕、数字蜡烛，以及由光点组成的合照"></canvas>
+
+      <div class="confetti" aria-hidden="true">
+        <i class="cf cf--heart" style="--x:4%; --y:18%; --size:15px; --d:9.5s; --delay:-1.2s; --c:#ff9ec4"></i>
+        <i class="cf cf--star" style="--x:9%; --y:42%; --size:13px; --d:11s; --delay:-3.5s; --c:#ffe08a"></i>
+        <i class="cf cf--bar" style="--x:7%; --y:68%; --size:8px; --d:8.5s; --delay:-5s; --c:#ffb088"></i>
+        <i class="cf cf--dot" style="--x:12%; --y:82%; --size:10px; --d:10.5s; --delay:-2.4s; --c:#a8e6cf"></i>
+        <i class="cf cf--heart" style="--x:6%; --y:24%; --size:18px; --d:12s; --delay:-6.5s; --c:#ffb088"></i>
+        <i class="cf cf--star" style="--x:15%; --y:11%; --size:12px; --d:9.8s; --delay:-4.1s; --c:#ff9ec4"></i>
+        <i class="cf cf--bar" style="--x:18%; --y:91%; --size:7px; --d:11.2s; --delay:-7.2s; --c:#a8e6cf"></i>
+        <i class="cf cf--heart" style="--x:14%; --y:63%; --size:12px; --d:10.4s; --delay:-1.8s; --c:#ffe08a"></i>
+        <i class="cf cf--star" style="--x:22%; --y:78%; --size:10px; --d:9.2s; --delay:-5.5s; --c:#fff0dc"></i>
+        <i class="cf cf--dot" style="--x:5%; --y:54%; --size:9px; --d:8.8s; --delay:-2.9s; --c:#ff9ec4"></i>
+        <i class="cf cf--bar" style="--x:86%; --y:15%; --size:8px; --d:10.8s; --delay:-6.1s; --c:#ffe08a"></i>
+        <i class="cf cf--heart" style="--x:91%; --y:38%; --size:16px; --d:12.2s; --delay:-3.3s; --c:#ff9ec4"></i>
+        <i class="cf cf--star" style="--x:95%; --y:62%; --size:14px; --d:9.6s; --delay:-0.7s; --c:#ffe08a"></i>
+        <i class="cf cf--dot" style="--x:89%; --y:81%; --size:10px; --d:11.5s; --delay:-4.8s; --c:#ffb088"></i>
+        <i class="cf cf--heart" style="--x:94%; --y:22%; --size:13px; --d:10.1s; --delay:-8.1s; --c:#ffb088"></i>
+        <i class="cf cf--star" style="--x:85%; --y:90%; --size:11px; --d:8.7s; --delay:-2.2s; --c:#a8e6cf"></i>
+        <i class="cf cf--bar" style="--x:87%; --y:54%; --size:7px; --d:9.9s; --delay:-6.7s; --c:#ff9ec4"></i>
+        <i class="cf cf--star" style="--x:30%; --y:7%; --size:11px; --d:11.8s; --delay:-1.6s; --c:#ff9ec4"></i>
+        <i class="cf cf--dot" style="--x:68%; --y:8%; --size:9px; --d:10.3s; --delay:-5.2s; --c:#ffe08a"></i>
+        <i class="cf cf--heart" style="--x:78%; --y:6%; --size:11px; --d:9.1s; --delay:-7.7s; --c:#ff9ec4"></i>
+      </div>
 
       <header class="hud" id="hud" aria-hidden="true">
         <div class="brand">
           <span class="brand__star" aria-hidden="true">✦</span>
-          <span class="brand__text">to KALANG</span>
+          <span class="brand__text">家琅今天最大</span>
         </div>
         <button id="sound-toggle" class="icon-btn sound-toggle" type="button" aria-label="静音" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -49,37 +69,53 @@
         <div class="landing__flash" aria-hidden="true"></div>
         <div class="landing__inner">
           <h1 class="title" id="landing-title">
+            <svg class="party-hat" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="hat-cone-clip">
+                  <path d="M50 12 L87 80 Q50 92 13 80 Z" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#hat-cone-clip)">
+                <rect x="0" y="0" width="100" height="96" fill="#ff9ec4" />
+                <circle cx="36" cy="38" r="4.5" fill="#fff5ea" opacity="0.9" />
+                <circle cx="62" cy="32" r="3.6" fill="#ffe08a" />
+                <circle cx="52" cy="56" r="4.5" fill="#fff5ea" opacity="0.9" />
+                <circle cx="29" cy="63" r="3.8" fill="#ffe08a" />
+                <circle cx="72" cy="62" r="4.4" fill="#fff5ea" opacity="0.9" />
+                <circle cx="44" cy="77" r="3.2" fill="#ffe08a" />
+              </g>
+              <path d="M50 12 L87 80 Q50 92 13 80 Z" fill="none" stroke="#ffd9e6" stroke-width="2" stroke-linejoin="round" />
+              <ellipse cx="50" cy="81" rx="38" ry="8.5" fill="#fff4e6" />
+              <circle cx="50" cy="10" r="10.5" fill="#ffe08a" stroke="#fff4e6" stroke-width="2.5" />
+            </svg>
             <span class="title__en">
-              <span class="sr-only">Happy Birthday</span>
+              <span class="sr-only">生日快乐呀，家琅!</span>
               <span class="title__word" aria-hidden="true">
-                <span class="title__ch" style="--i: 0">H</span><span class="title__ch" style="--i: 1">a</span><span class="title__ch" style="--i: 2">p</span><span class="title__ch" style="--i: 3">p</span><span class="title__ch" style="--i: 4">y</span>
-              </span>
-              <span class="title__word" aria-hidden="true">
-                <span class="title__ch" style="--i: 5">B</span><span class="title__ch" style="--i: 6">i</span><span class="title__ch" style="--i: 7">r</span><span class="title__ch" style="--i: 8">t</span><span class="title__ch" style="--i: 9">h</span><span class="title__ch" style="--i: 10">d</span><span class="title__ch" style="--i: 11">a</span><span class="title__ch" style="--i: 12">y</span>
+                <span class="title__ch" style="--i: 0">生</span><span class="title__ch" style="--i: 1">日</span><span class="title__ch" style="--i: 2">快</span><span class="title__ch" style="--i: 3">乐</span><span class="title__ch" style="--i: 4">呀</span>
               </span>
             </span>
             <em class="title__name"><span class="title__name-text" id="landing-name">家琅!</span></em>
           </h1>
-          <button id="begin-btn" class="portal" type="button" disabled aria-label="看看蛋糕">
+          <button id="begin-btn" class="portal" type="button" disabled aria-label="吃蛋糕去">
             <span class="portal__halo" aria-hidden="true"></span>
             <svg class="portal__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
               <defs>
                 <radialGradient id="portal-disc" cx="50%" cy="42%" r="62%">
-                  <stop offset="0%" stop-color="#ffe2b0" stop-opacity="0.26" />
-                  <stop offset="46%" stop-color="#c47a2c" stop-opacity="0.15" />
-                  <stop offset="100%" stop-color="#1a0d04" stop-opacity="0.5" />
+                  <stop offset="0%" stop-color="#ffd9e6" stop-opacity="0.34" />
+                  <stop offset="46%" stop-color="#ff8fb3" stop-opacity="0.2" />
+                  <stop offset="100%" stop-color="#2a1224" stop-opacity="0.55" />
                 </radialGradient>
                 <linearGradient id="portal-flow-a" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#ffe9c2" stop-opacity="0" />
-                  <stop offset="28%" stop-color="#ffd18a" stop-opacity="0.85" />
+                  <stop offset="28%" stop-color="#ffb3cc" stop-opacity="0.88" />
                   <stop offset="52%" stop-color="#fff7e6" stop-opacity="1" />
-                  <stop offset="80%" stop-color="#f0b063" stop-opacity="0.75" />
-                  <stop offset="100%" stop-color="#e09a48" stop-opacity="0" />
+                  <stop offset="80%" stop-color="#ff9ab8" stop-opacity="0.78" />
+                  <stop offset="100%" stop-color="#ffb27a" stop-opacity="0" />
                 </linearGradient>
                 <linearGradient id="portal-flow-b" x1="100%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#fff1d4" stop-opacity="0" />
-                  <stop offset="50%" stop-color="#ffcf88" stop-opacity="0.9" />
-                  <stop offset="100%" stop-color="#d88f3f" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#ffe08a" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#ff8fb3" stop-opacity="0" />
                 </linearGradient>
               </defs>
               <circle class="portal__disc" cx="100" cy="100" r="84" />
@@ -89,7 +125,7 @@
               <circle class="portal__flow portal__flow--b" cx="100" cy="100" r="87" />
             </svg>
             <span class="portal__content">
-              <span class="portal__label">看看蛋糕</span>
+              <span class="portal__label">吃蛋糕去</span>
               <svg class="portal__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M12 4.5v14M6.2 12.8 12 18.6l5.8-5.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -101,7 +137,7 @@
       <div class="loader" id="loader" role="status" aria-live="polite">
         <div class="loader__inner">
           <div class="loader__star" aria-hidden="true"></div>
-          <p>正在收集星光</p>
+          <p>正在撒星星糖</p>
         </div>
       </div>
 
@@ -110,7 +146,7 @@
         <div class="mic" id="mic" aria-hidden="true">
           <span class="mic__label">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 0 0 3.2-3.2V6.2a3.2 3.2 0 0 0-6.4 0V12a3.2 3.2 0 0 0 3.2 3.2zM6.2 11.6a5.8 5.8 0 0 0 11.6 0M12 17.4V21M8.8 21h6.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" /></svg>
-            你的呼吸
+            呼呼吹气
           </span>
           <span class="mic__track"><i id="mic-fill"></i></span>
         </div>
@@ -124,16 +160,16 @@
 
       <section class="finale" id="finale" aria-hidden="true">
         <p class="finale__quote">
-          <span>In this infinite universe,</span>
-          <em>my favorite place is beside you.</em>
+          <span>恭喜你，成功升级到 31 岁！</span>
+          <em>愿你多吃不胖，头发茂密，钱包鼓鼓。</em>
         </p>
         <div class="finale__meta">
           <i></i>
-          <span>Happy Birthday, my love</span>
+          <span>生日快乐呀 · 继续一起吃好喝好</span>
           <i></i>
         </div>
         <div class="finale__actions">
-          <button id="replay-btn" class="btn btn--ghost finale__replay" type="button">再看一次</button>
+          <button id="replay-btn" class="btn btn--ghost finale__replay" type="button">再玩一次</button>
         </div>
       </section>
 

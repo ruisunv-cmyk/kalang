@@ -611,7 +611,7 @@ export class CakeWorld {
     this.haloTexture = makeHaloTexture();
     this.candleTexture = makeCandleTexture({ spacing: 54, width: 3.2 });
     this.champagneCandleTexture = makeCandleTexture({
-      stops: ['#b98845', '#f8d99c', '#ecc27a', '#9e6c2e'],
+      stops: ['#f094b5', '#ffe3ee', '#ffc2d8', '#e07b9f'],
       spacing: 38,
       width: 3.4,
     });
@@ -665,17 +665,17 @@ export class CakeWorld {
 
   _buildMaterials() {
     const darkMap = makeSurfaceTexture({
-      base: '#3a1d10',
-      light: '#8c5a32',
-      dark: '#160904',
+      base: '#f5b4ca',
+      light: '#ffe4ee',
+      dark: '#d488a6',
       seed: 11,
       count: 11000,
       repeat: [3, 2],
     });
     const ivoryMap = makeSurfaceTexture({
-      base: '#efd8b8',
-      light: '#fff4df',
-      dark: '#b88c60',
+      base: '#fff0dc',
+      light: '#fffbf4',
+      dark: '#e0bd9c',
       seed: 23,
       count: 9000,
       repeat: [3, 2],
@@ -687,8 +687,8 @@ export class CakeWorld {
         bumpMap: this.bumpTexture,
         bumpScale: 0.012,
         color: 0xffffff,
-        roughness: 0.42,
-        metalness: 0.18,
+        roughness: 0.48,
+        metalness: 0.02,
         clearcoat: 0.62,
         clearcoatRoughness: 0.24,
         envMapIntensity: 0.5,
@@ -790,16 +790,16 @@ export class CakeWorld {
         emissive: 0x3c1d08,
         emissiveIntensity: 0.08,
       }),
-      // Poured metallic gold ganache for drips and glaze rings.
+      // Glossy strawberry jam glaze for drips on the vanilla top tier.
       ganache: new THREE.MeshPhysicalMaterial({
-        color: 0xe8ae4e,
-        metalness: 1.0,
-        roughness: 0.22,
-        clearcoat: 0.55,
-        clearcoatRoughness: 0.18,
-        emissive: 0x4d2304,
-        emissiveIntensity: 0.3,
-        envMapIntensity: 2.1,
+        color: 0xf06392,
+        metalness: 0.06,
+        roughness: 0.2,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.12,
+        emissive: 0x4a1226,
+        emissiveIntensity: 0.18,
+        envMapIntensity: 1.3,
       }),
       mirrorGold: new THREE.MeshStandardMaterial({
         color: 0xf2c06a,
@@ -810,7 +810,7 @@ export class CakeWorld {
         envMapIntensity: 2.4,
       }),
       cream: new THREE.MeshPhysicalMaterial({
-        color: 0xf8e7cc,
+        color: 0xfff1e2,
         roughness: 0.52,
         metalness: 0.02,
         clearcoat: 0.2,
@@ -914,18 +914,18 @@ export class CakeWorld {
     const m = this.materials;
     const rng = this.rng;
 
-    const addDripRing = ({ radius, topY, count, minLen, maxLen, ringTube }) => {
+    const addDripRing = ({ radius, topY, count, minLen, maxLen, ringTube, mat = m.ganache }) => {
       // Continuous glaze collar that the drips hang from.
-      this._addMesh(new THREE.TorusGeometry(radius - 0.01, ringTube, 12, 128), m.ganache, {
+      this._addMesh(new THREE.TorusGeometry(radius - 0.01, ringTube, 12, 128), mat, {
         position: [0, topY - 0.004, 0],
         rotation: [Math.PI / 2, 0, 0],
       });
-      this._addMesh(new THREE.CylinderGeometry(radius - 0.004, radius - 0.002, 0.026, 128, 1, true), m.ganache, {
+      this._addMesh(new THREE.CylinderGeometry(radius - 0.004, radius - 0.002, 0.026, 128, 1, true), mat, {
         position: [0, topY - 0.012, 0],
       });
 
       const geo = dripGeometry();
-      const mesh = new THREE.InstancedMesh(geo, m.ganache, count);
+      const mesh = new THREE.InstancedMesh(geo, mat, count);
       const dummy = new THREE.Object3D();
       for (let i = 0; i < count; i++) {
         // Slightly irregular spacing so it reads hand-poured, not mechanical.
@@ -946,7 +946,7 @@ export class CakeWorld {
     };
 
     // Dark chocolate tier: gold ganache pouring down the top edge.
-    addDripRing({ radius: 1.648, topY: -0.702, count: 52, minLen: 0.085, maxLen: 0.25, ringTube: 0.022 });
+    addDripRing({ radius: 1.648, topY: -0.702, count: 52, minLen: 0.085, maxLen: 0.25, ringTube: 0.022, mat: m.waxCream });
     // Ivory tier: delicate gold glaze along its rim.
     addDripRing({ radius: 1.078, topY: TOP_Y, count: 42, minLen: 0.06, maxLen: 0.17, ringTube: 0.017 });
 

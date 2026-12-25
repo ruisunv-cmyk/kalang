@@ -38,7 +38,7 @@ export class Experience {
       stencil: false,
       depth: true,
     });
-    this.renderer.setClearColor(0x030201, 1);
+    this.renderer.setClearColor(0x1a0d18, 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
@@ -188,7 +188,7 @@ export class Experience {
     if (this.ui) {
       this.ui.burstLanding();
       this.ui.setPhase('wish');
-      this.ui.setAct(0, '许愿');
+      this.ui.setAct(0, '许个愿');
       this.ui.setHint('');
       this.ui.showMic(false);
     }
@@ -250,7 +250,7 @@ export class Experience {
       this.stateTime = mode === 'wish' ? 0.7 : 9.2;
       this.cakeWorld.wishTime = mode === 'wish' ? 0.7 : mode === 'lit' ? 8.95 : 10.2;
       this.debugHold = mode === 'lit';
-      this.ui.setAct(0, '许愿');
+      this.ui.setAct(0, '许个愿');
       if (mode === 'wish') {
         // Let the convergence be inspected without the hint covering it.
         this.ui.setBottomVisible(true);
@@ -267,9 +267,9 @@ export class Experience {
       this.memory.setVisible(true);
       this.stateTime = 0;
       this.memoryTime = 0;
-      this.ui.setAct(mode === 'memory' ? 2 : 3, mode === 'memory' ? '回忆' : '永远');
+      this.ui.setAct(mode === 'memory' ? 2 : 3, mode === 'memory' ? '彩蛋来啦' : '生日快乐');
       if (mode === 'memory') {
-        this.ui.setHint('想对你说');
+        this.ui.setHint('铛铛！请你看照片');
         this.memoryHintShown = true;
         this._setMood({ glow: 0.7, warmth: 0.62, mode: 1, bloom: 0.55 });
       } else {
@@ -293,7 +293,7 @@ export class Experience {
       if (this.ui) {
         this.ui.burstLanding({ autoHide: false });
         this.ui.setPhase('wish');
-        this.ui.setAct(0, '许愿');
+        this.ui.setAct(0, '许个愿');
         this.ui.setHint('');
         this.ui.showMic(false);
       }
@@ -442,7 +442,7 @@ export class Experience {
           }
         } else {
           if (this.ui && this.phase !== 'landing') {
-            this.ui.showToast('没有麦克风也没关系——轻点一下，就能吹灭蜡烛。', 4600);
+            this.ui.showToast('麦克风请假啦～点一下屏幕就能吹蜡烛！', 4600);
           }
           if (this.phase === 'blow' && this.extinguishT < 0) {
             this._refreshBlowHint();
@@ -459,11 +459,11 @@ export class Experience {
     if (!this.ui) return;
     if (this.micAvailable) {
       this.ui.setHint(
-        '深吸一口气，轻轻吹向蜡烛<small>或轻点任意处，吹灭蜡烛</small>',
+        '深吸一口气，呼呼吹蜡烛～<small>或者点一下屏幕，也能吹灭哦</small>',
       );
     } else {
       this.ui.setHint(
-        '轻点任意处，吹灭蜡烛<small>麦克风未开启，你的触碰就足够</small>',
+        '点一下屏幕，蜡烛就灭啦<small>不开麦克风也可以玩</small>',
       );
     }
   }
@@ -480,7 +480,7 @@ export class Experience {
     this._whooshed = false;
 
     if (this.ui) {
-      this.ui.setAct(1, '此刻');
+      this.ui.setAct(1, '吹蜡烛啦');
       this._refreshBlowHint();
       this.ui.showMic(this.micAvailable);
     }
@@ -566,9 +566,9 @@ export class Experience {
     if (this.ui) {
       this.ui.setHudVisible(true);
       this.ui.setBottomVisible(true);
-      this.ui.setAct(2, '回忆');
+      this.ui.setAct(2, '彩蛋来啦');
       this.ui.showMic(false);
-      this.ui.setHint('想对你说', { delay: 1900 });
+      this.ui.setHint('铛铛！请你看照片', { delay: 1900 });
     }
     this._setMood({ glow: 0.7, warmth: 0.62, mode: 1, bloom: 0.55 });
   }
@@ -577,7 +577,7 @@ export class Experience {
     this.phase = 'forever';
     this.stateTime = 0;
     if (this.ui) {
-      this.ui.setAct(3, '永远');
+      this.ui.setAct(3, '生日快乐');
       this.ui.showFinale();
     }
     this.audio.finale();
@@ -765,11 +765,7 @@ export class Experience {
         if (!this.wishHintShown && this.stateTime >= WISH_HINT_AT) {
           this.wishHintShown = true;
           if (this.ui) {
-            this.ui.setHint(
-              this.isCoarse
-                ? '在蛋糕旁滑动，星尘在听。'
-                : '把光标靠近蛋糕，星尘在听。',
-            );
+            this.ui.setHint('快许愿！不灵不要钱～');
           }
         }
         if (this.wishHintShown && this.stateTime >= WISH_HINT_UNTIL && this.ui) {
