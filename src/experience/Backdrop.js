@@ -12,10 +12,10 @@ export function createStudioEnvironment(renderer) {
   const ctx = canvas.getContext('2d');
 
   const bg = ctx.createLinearGradient(0, 0, 0, 256);
-  bg.addColorStop(0, '#160a14');
-  bg.addColorStop(0.45, '#3b1a31');
-  bg.addColorStop(0.62, '#54243f');
-  bg.addColorStop(1, '#190b17');
+  bg.addColorStop(0, '#0a1422');
+  bg.addColorStop(0.45, '#132c4a');
+  bg.addColorStop(0.62, '#1d4063');
+  bg.addColorStop(1, '#0c1728');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 256);
 
@@ -28,22 +28,22 @@ export function createStudioEnvironment(renderer) {
 
   // Big softbox on the left, a hotter strip light on the right, and two small rim lights.
   blob(125, 105, 130, [
-    [0, 'rgba(255, 210, 226, 0.95)'],
-    [0.25, 'rgba(255, 152, 190, 0.6)'],
-    [1, 'rgba(255, 120, 165, 0)'],
+    [0, 'rgba(210, 235, 255, 0.95)'],
+    [0.25, 'rgba(115, 192, 255, 0.6)'],
+    [1, 'rgba(80, 165, 255, 0)'],
   ]);
   blob(380, 75, 95, [
     [0, 'rgba(255, 240, 214, 1)'],
-    [0.2, 'rgba(255, 174, 92, 0.7)'],
-    [1, 'rgba(255, 120, 165, 0)'],
+    [0.2, 'rgba(255, 214, 120, 0.65)'],
+    [1, 'rgba(80, 165, 255, 0)'],
   ]);
   blob(255, 170, 60, [
-    [0, 'rgba(255, 140, 50, 0.7)'],
-    [1, 'rgba(255, 90, 20, 0)'],
+    [0, 'rgba(255, 206, 102, 0.65)'],
+    [1, 'rgba(255, 180, 70, 0)'],
   ]);
   blob(460, 190, 80, [
-    [0, 'rgba(255, 110, 40, 0.55)'],
-    [1, 'rgba(255, 80, 10, 0)'],
+    [0, 'rgba(120, 195, 255, 0.5)'],
+    [1, 'rgba(90, 170, 255, 0)'],
   ]);
 
   // A thin warm horizon streak adds a long highlight to metal.
@@ -101,7 +101,7 @@ export class Backdrop {
           float y = dir.y;
 
           // Deep charcoal base with a touch of warm brown near the horizon.
-          vec3 base = mix(vec3(0.014, 0.005, 0.012), vec3(0.026, 0.01, 0.02), smoothstep(-0.7, 0.8, y));
+          vec3 base = mix(vec3(0.006, 0.014, 0.028), vec3(0.012, 0.026, 0.048), smoothstep(-0.7, 0.8, y));
 
           // The glow sits behind the subject, centered on the camera's view axis.
           vec2 c = dir.xy;
@@ -114,11 +114,11 @@ export class Backdrop {
           float n2 = fbm3(vec3(dir.xy * 5.2 + 3.7, uTime * 0.012 + 8.0));
           float nebula = smoothstep(-0.25, 0.75, n1) * 0.7 + smoothstep(0.05, 0.8, n2) * 0.3;
 
-          vec3 amber = mix(vec3(0.095, 0.03, 0.06), vec3(0.12, 0.042, 0.07), uMode);
+          vec3 amber = mix(vec3(0.03, 0.075, 0.14), vec3(0.042, 0.09, 0.16), uMode);
           vec3 col = base;
           col += amber * halo * (0.34 + 0.46 * nebula) * uWarmth;
-          col += vec3(0.17, 0.075, 0.085) * core * (0.2 + 0.14 * nebula) * uWarmth;
-          col += vec3(0.028, 0.01, 0.02) * smoothstep(0.05, -0.85, y) * uWarmth;
+          col += vec3(0.08, 0.14, 0.21) * core * (0.2 + 0.14 * nebula) * uWarmth;
+          col += vec3(0.012, 0.024, 0.048) * smoothstep(0.05, -0.85, y) * uWarmth;
 
           // Faint vignette baked into the dome.
           col *= 1.0 - 0.34 * smoothstep(0.4, 1.0, r);

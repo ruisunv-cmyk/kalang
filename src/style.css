@@ -35,15 +35,15 @@
   --cream: #fff5ef;
   --cream-dim: rgba(255, 240, 233, 0.74);
   --cream-faint: rgba(255, 240, 233, 0.48);
-  --gold: #ff9ec4;
+  --gold: #7cc8ff;
   --gold-bright: #ffe08a;
-  --gold-deep: #ff7fa3;
-  --pink: #ff9ec4;
-  --pink-soft: #ffc4d8;
+  --gold-deep: #5bb5ff;
+  --pink: #7cc8ff;
+  --pink-soft: #bfe6ff;
   --butter: #ffe08a;
   --peach: #ffb088;
   --mint: #a8e6cf;
-  --line: rgba(255, 158, 196, 0.32);
+  --line: rgba(124, 200, 255, 0.32);
   --cute: 'ZCOOL KuaiLe', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --serif: var(--cute);
   --serif-cn: var(--cute);
@@ -132,9 +132,9 @@ button {
 .loader__star {
   width: 18px;
   height: 18px;
-  background: linear-gradient(140deg, #fff5ea, #ff9ec4 55%, #ffb088);
+  background: linear-gradient(140deg, #fff5ea, #7cc8ff 55%, #ffb088);
   clip-path: polygon(50% 0%, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0% 50%, 39% 38%);
-  filter: drop-shadow(0 0 16px rgba(255, 158, 196, 0.8));
+  filter: drop-shadow(0 0 16px rgba(124, 200, 255, 0.8));
   animation: starPulse 2.2s ease-in-out infinite;
 }
 
@@ -145,7 +145,7 @@ button {
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0.16em;
-  color: #ffc4d8;
+  color: #bfe6ff;
 }
 
 @keyframes starPulse {
@@ -252,7 +252,7 @@ button {
   margin-bottom: -2px;
   transform: rotate(-7deg);
   transform-origin: 50% 85%;
-  filter: drop-shadow(0 8px 24px rgba(255, 130, 175, 0.35));
+  filter: drop-shadow(0 8px 24px rgba(110, 195, 255, 0.35));
   opacity: 0;
 }
 
@@ -302,7 +302,7 @@ button {
   filter: blur(14px);
   transform: translateY(0.16em) scale(1.05);
   color: #fff4ea;
-  text-shadow: 0 6px 32px rgba(255, 130, 175, 0.42), 0 3px 14px rgba(20, 5, 18, 0.65);
+  text-shadow: 0 6px 32px rgba(110, 195, 255, 0.42), 0 3px 14px rgba(20, 5, 18, 0.65);
   will-change: opacity, filter, transform;
 }
 
@@ -338,7 +338,7 @@ button {
   font-size: clamp(4.8rem, 13vw, 9.8rem);
   line-height: 1.08;
   letter-spacing: 0.08em;
-  filter: drop-shadow(0 0 40px rgba(255, 140, 185, 0.3));
+  filter: drop-shadow(0 0 40px rgba(110, 195, 255, 0.3));
 }
 
 /* Tight text box: its rect is handed to Prelude.setNameRect() so the dust
@@ -380,7 +380,7 @@ button {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #fff0f5;
+  color: #f2f9ff;
   cursor: pointer;
   opacity: 0;
   transform: scale(0.84);
@@ -423,8 +423,8 @@ button {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 158, 196, 0.42) 0%,
-    rgba(255, 176, 136, 0.16) 44%,
+    rgba(124, 200, 255, 0.42) 0%,
+    rgba(255, 224, 138, 0.18) 44%,
     rgba(255, 150, 60, 0) 68%
   );
   filter: blur(6px);
@@ -451,7 +451,7 @@ button {
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 0 10px rgba(255, 158, 196, 0.32));
+  filter: drop-shadow(0 0 10px rgba(124, 200, 255, 0.32));
   transition: transform 0.8s var(--ease-out), filter 0.8s ease;
 }
 
@@ -467,7 +467,7 @@ button {
 
 .portal__ticks {
   fill: none;
-  stroke: rgba(255, 205, 224, 0.78);
+  stroke: rgba(180, 225, 255, 0.78);
   stroke-width: 1.3;
   stroke-linecap: round;
   stroke-dasharray: 1.2 6.2;
@@ -478,7 +478,7 @@ button {
 
 .portal__track {
   fill: none;
-  stroke: rgba(255, 176, 204, 0.55);
+  stroke: rgba(124, 200, 255, 0.55);
   stroke-width: 1.1;
 }
 
@@ -533,14 +533,14 @@ button {
   font-weight: 400;
   letter-spacing: 0.2em;
   color: #fff4f8;
-  text-shadow: 0 0 18px rgba(255, 130, 175, 0.75), 0 2px 10px rgba(20, 5, 18, 0.65);
+  text-shadow: 0 0 18px rgba(110, 195, 255, 0.75), 0 2px 10px rgba(20, 5, 18, 0.65);
   transition: color 0.4s ease, text-shadow 0.4s ease, transform 0.4s var(--ease-bounce);
 }
 
 .portal:hover:not(:disabled) .portal__label {
   color: #ffffff;
   transform: scale(1.08);
-  text-shadow: 0 0 24px rgba(255, 158, 196, 0.95), 0 2px 10px rgba(20, 5, 18, 0.6);
+  text-shadow: 0 0 24px rgba(124, 200, 255, 0.95), 0 2px 10px rgba(20, 5, 18, 0.6);
 }
 
 .portal__arrow {
@@ -574,7 +574,7 @@ button {
   position: absolute;
   inset: 9%;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 158, 196, 0.65);
+  border: 1.5px solid rgba(124, 200, 255, 0.65);
   opacity: 0;
   pointer-events: none;
 }
@@ -758,15 +758,15 @@ button {
   align-items: center;
   gap: 9px;
   padding: 8px 16px 8px 14px;
-  border: 1.5px solid rgba(255, 158, 196, 0.32);
+  border: 1.5px solid rgba(124, 200, 255, 0.32);
   border-radius: 999px;
-  background: rgba(46, 20, 40, 0.45);
+  background: rgba(14, 30, 52, 0.5);
   backdrop-filter: blur(8px);
   font-family: var(--cute);
   font-size: clamp(0.84rem, 1vw, 0.96rem);
   font-weight: 400;
   letter-spacing: 0.14em;
-  color: #ffd6e5;
+  color: #d6eeff;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
@@ -867,7 +867,7 @@ button {
   display: block;
   width: 16px;
   height: 1px;
-  background: rgba(255, 158, 196, 0.32);
+  background: rgba(124, 200, 255, 0.32);
   transition: width 0.8s var(--ease-out), background-color 0.6s ease, box-shadow 0.6s ease;
 }
 
@@ -880,11 +880,11 @@ button {
 .chapters span.is-active i {
   width: 36px;
   background: var(--gold-bright);
-  box-shadow: 0 0 12px rgba(255, 158, 196, 0.8);
+  box-shadow: 0 0 12px rgba(124, 200, 255, 0.8);
 }
 
 .chapters span.is-done i {
-  background: rgba(255, 158, 196, 0.6);
+  background: rgba(124, 200, 255, 0.6);
 }
 
 /* ------------------------------------------------------------------ */
@@ -915,9 +915,9 @@ button {
   max-width: 88vw;
   min-height: 1.5em;
   padding: 11px 26px;
-  border: 1.5px solid rgba(255, 158, 196, 0.42);
+  border: 1.5px solid rgba(124, 200, 255, 0.42);
   border-radius: 28px;
-  background: rgba(44, 18, 40, 0.58);
+  background: rgba(14, 30, 54, 0.62);
   backdrop-filter: blur(10px);
   box-shadow: 0 8px 30px rgba(20, 5, 18, 0.28);
   font-family: var(--cute);
@@ -955,7 +955,7 @@ button {
   font-size: clamp(0.72rem, 0.95vw, 0.82rem);
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: #ffc4d8;
+  color: #ffe08a;
   line-height: 1.5;
 }
 
@@ -982,7 +982,7 @@ button {
   font-size: 0.86rem;
   font-weight: 400;
   letter-spacing: 0.12em;
-  color: #ffc4d8;
+  color: #bfe6ff;
   white-space: nowrap;
 }
 
@@ -997,7 +997,7 @@ button {
   width: clamp(110px, 16vw, 170px);
   height: 2px;
   border-radius: 2px;
-  background: rgba(255, 158, 196, 0.2);
+  background: rgba(124, 200, 255, 0.2);
   overflow: hidden;
 }
 
@@ -1006,7 +1006,7 @@ button {
   inset: 0;
   display: block;
   border-radius: inherit;
-  background: linear-gradient(90deg, #ff8fb3 0%, #ffb088 55%, #ffe08a 100%);
+  background: linear-gradient(90deg, #7cc8ff 0%, #ffb088 55%, #ffe08a 100%);
   box-shadow: 0 0 14px rgba(255, 185, 95, 0.85);
   transform-origin: left center;
   transform: scaleX(0);
@@ -1040,7 +1040,7 @@ button {
   font-family: var(--cute);
   font-size: 0.88rem;
   letter-spacing: 0.12em;
-  color: #ffd6e5;
+  color: #d6eeff;
 }
 
 .act__total {
@@ -1083,7 +1083,7 @@ button {
   line-height: 1.45;
   letter-spacing: 0.06em;
   color: #fff5ec;
-  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.85), 0 0 50px rgba(255, 130, 175, 0.22);
+  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.85), 0 0 50px rgba(110, 195, 255, 0.22);
 }
 
 .finale__quote span,
@@ -1096,7 +1096,7 @@ button {
 
 .finale__quote em {
   font-style: normal;
-  color: #ffb8d1;
+  color: #8fd3ff;
   padding-bottom: 0.08em;
 }
 
@@ -1130,7 +1130,7 @@ button {
   width: clamp(18px, 3vw, 34px);
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, rgba(255, 158, 196, 0), rgba(255, 158, 196, 0.65));
+  background: linear-gradient(90deg, rgba(124, 200, 255, 0), rgba(124, 200, 255, 0.65));
 }
 
 .finale__meta i:last-child {
@@ -1165,24 +1165,24 @@ button {
 .finale .finale__replay,
 .finale .finale__replay.btn--ghost {
   padding: 10px 26px;
-  border: 1.5px solid rgba(255, 158, 196, 0.45);
+  border: 1.5px solid rgba(124, 200, 255, 0.45);
   border-radius: 999px;
-  background: rgba(255, 158, 196, 0.12);
+  background: rgba(124, 200, 255, 0.12);
   backdrop-filter: blur(8px);
   box-shadow: none;
   font-family: var(--cute);
   font-weight: 400;
   font-size: 0.92rem;
   letter-spacing: 0.2em;
-  color: #ffd6e5;
+  color: #d6eeff;
   text-indent: 0.2em;
 }
 
 .finale .finale__replay:hover,
 .finale .finale__replay.btn--ghost:hover {
-  border-color: rgba(255, 196, 216, 0.85);
-  background: rgba(255, 158, 196, 0.24);
-  box-shadow: 0 8px 28px rgba(255, 130, 175, 0.3);
+  border-color: rgba(160, 218, 255, 0.85);
+  background: rgba(124, 200, 255, 0.24);
+  box-shadow: 0 8px 28px rgba(110, 195, 255, 0.3);
   transform: translateY(-2px) scale(1.05);
   color: #ffffff;
   text-shadow: none;
@@ -1402,7 +1402,7 @@ button {
 
 
 /* ------------------------------------------------------------------ */
-/*  Cute confetti layer (粉橘星夜 floating hearts, stars and sprinkles)  */
+/*  Cute confetti layer (海盐蓝+奶油黄 floating hearts, stars and sprinkles)  */
 /* ------------------------------------------------------------------ */
 
 .confetti {
@@ -1429,7 +1429,7 @@ button {
   height: var(--size);
   background-color: var(--c);
   opacity: 0.82;
-  filter: drop-shadow(0 0 8px rgba(255, 158, 196, 0.35));
+  filter: drop-shadow(0 0 8px rgba(124, 200, 255, 0.35));
   animation: cfFloat var(--d) ease-in-out var(--delay) infinite alternate;
   will-change: transform;
 }

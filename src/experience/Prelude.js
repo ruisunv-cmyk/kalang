@@ -146,10 +146,10 @@ export class Prelude {
             float cloud = smoothstep(0.18, 0.7, n);
             float r = length((vUv - vec2(0.5, 0.52)) * vec2(1.3, 1.0));
             float mask = smoothstep(0.8, 0.08, r);
-            vec3 deep = vec3(0.42, 0.15, 0.24);
-            vec3 hot = vec3(1.0, 0.6, 0.72);
+            vec3 deep = vec3(0.12, 0.28, 0.5);
+            vec3 hot = vec3(0.55, 0.82, 1.0);
             vec3 col = mix(deep, hot, smoothstep(0.3, 0.88, n));
-            col += vec3(0.32, 0.18, 0.22) * smoothstep(0.66, 0.95, n);
+            col += vec3(0.3, 0.24, 0.14) * smoothstep(0.66, 0.95, n);
             float a = cloud * mask * uBase * uOpacity;
             gl_FragColor = vec4(col * a * 1.15, a);
           }
@@ -264,8 +264,8 @@ export class Prelude {
 
           float base = (halo * 0.4 * pulse + core * (0.5 + 0.28 * pulse)) * uBase * uOpacity;
           float anam = (streak * 1.15 + ghosts) * uBase * uOpacity * flareAmt;
-          vec3 col = mix(vec3(1.0, 0.52, 0.68), vec3(1.0, 0.88, 0.78), clamp(core * 1.3 + streak * 0.45 * flareAmt, 0.0, 1.0));
-          vec3 flareCol = mix(vec3(1.0, 0.62, 0.74), vec3(1.0, 0.92, 0.8), clamp(ghosts * 1.6, 0.0, 1.0));
+          vec3 col = mix(vec3(0.5, 0.8, 1.0), vec3(1.0, 0.9, 0.68), clamp(core * 1.3 + streak * 0.45 * flareAmt, 0.0, 1.0));
+          vec3 flareCol = mix(vec3(0.58, 0.84, 1.0), vec3(1.0, 0.92, 0.8), clamp(ghosts * 1.6, 0.0, 1.0));
           vec3 outc = col * base + flareCol * anam;
           gl_FragColor = vec4(outc * 2.2, base + anam);
         }
@@ -353,7 +353,7 @@ export class Prelude {
           float soft = smoothstep(1.0, 0.0, d);
           float core = smoothstep(0.42, 0.0, d);
           float a = (pow(soft, 1.7) * 0.62 + core * 0.55) * vAlpha;
-          vec3 col = mix(vec3(1.0, 0.55, 0.72), vec3(1.0, 0.86, 0.62), vTone);
+          vec3 col = mix(vec3(0.45, 0.78, 1.0), vec3(1.0, 0.86, 0.52), vTone);
           gl_FragColor = vec4(col * a * 1.85, a);
         }
       `,
@@ -454,7 +454,7 @@ export class Prelude {
             // Only luminous fragments should render; hide the rectangular plane's
             // transparent corners so they cannot appear as a dark polygon.
             if (a < 0.012) discard;
-            vec3 col = mix(vec3(1.0, 0.64, 0.78), vec3(1.0, 0.94, 0.84), clamp(head + core * trail * 0.4, 0.0, 1.0));
+            vec3 col = mix(vec3(0.58, 0.85, 1.0), vec3(1.0, 0.95, 0.85), clamp(head + core * trail * 0.4, 0.0, 1.0));
             gl_FragColor = vec4(col * a * 1.3, a);
           }
         `,
@@ -514,7 +514,7 @@ export class Prelude {
           float sx = (1.0 - x) * 9.0;
           float head = exp(-sx * sx);
           float a = ((core * 0.9 + glow) * trail + head * (core * 0.9 + glow * 1.6)) * uAlpha;
-          vec3 col = mix(vec3(1.0, 0.68, 0.8), vec3(1.0, 0.95, 0.86), clamp(head + core * trail, 0.0, 1.0));
+          vec3 col = mix(vec3(0.6, 0.86, 1.0), vec3(1.0, 0.95, 0.86), clamp(head + core * trail, 0.0, 1.0));
           gl_FragColor = vec4(col * a * 1.25, a);
         }
       `,
@@ -625,7 +625,7 @@ export class Prelude {
                  * (0.3 + 0.72 * tw + 0.95 * glint) * (1.0 + 0.9 * exciteBoost);
           vHero = aHero;
           // Rich candle-gold to amber variation across the glyph, flashing champagne on glints.
-          vec3 goldA = vec3(1.0, 0.42, 0.64);
+          vec3 goldA = vec3(0.4, 0.78, 1.0);
           vec3 goldB = vec3(1.0, 0.78, 0.36);
           vec3 goldC = vec3(1.0, 0.96, 0.9);
           float mixSeed = fract(aSeed * 7.31 + aTone * 0.35);
@@ -818,7 +818,7 @@ export class Prelude {
           float tw = 0.55 + 0.45 * sin(uTime * (1.1 + aSeed * 2.0) + aSeed * 50.0);
           gl_PointSize = clamp(aSize * uPxScale * (0.75 + 0.35 * tw), 1.0, 16.0);
           vAlpha = uOpacity * (0.35 + 0.65 * tw);
-          vColor = mix(vec3(1.0, 0.6, 0.74), vec3(1.0, 0.86, 0.66), aTone);
+          vColor = mix(vec3(0.5, 0.82, 1.0), vec3(1.0, 0.86, 0.6), aTone);
         }
       `,
       fragmentShader: /* glsl */ `
@@ -877,7 +877,7 @@ export class Prelude {
           float inner = smoothstep(uRadius, uRadius * 0.1, r) * 0.2;
           float flash = exp(-r * r * 2.4) * uFlash;
           float a = (ring * 0.95 + inner * step(0.001, uRadius)) * uAlpha + flash;
-          vec3 col = mix(vec3(1.0, 0.62, 0.76), vec3(1.0, 0.94, 0.86), clamp(ring + flash, 0.0, 1.0));
+          vec3 col = mix(vec3(0.55, 0.84, 1.0), vec3(1.0, 0.94, 0.86), clamp(ring + flash, 0.0, 1.0));
           gl_FragColor = vec4(col * a, a);
         }
       `,

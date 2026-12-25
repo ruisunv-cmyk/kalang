@@ -611,7 +611,7 @@ export class CakeWorld {
     this.haloTexture = makeHaloTexture();
     this.candleTexture = makeCandleTexture({ spacing: 54, width: 3.2 });
     this.champagneCandleTexture = makeCandleTexture({
-      stops: ['#f094b5', '#ffe3ee', '#ffc2d8', '#e07b9f'],
+      stops: ['#5aaae8', '#e3f4ff', '#b8e1ff', '#4b95d6'],
       spacing: 38,
       width: 3.4,
     });
@@ -665,9 +665,9 @@ export class CakeWorld {
 
   _buildMaterials() {
     const darkMap = makeSurfaceTexture({
-      base: '#f5b4ca',
-      light: '#ffe4ee',
-      dark: '#d488a6',
+      base: '#a9d7f5',
+      light: '#dcf0ff',
+      dark: '#6ea8d4',
       seed: 11,
       count: 11000,
       repeat: [3, 2],
@@ -790,16 +790,16 @@ export class CakeWorld {
         emissive: 0x3c1d08,
         emissiveIntensity: 0.08,
       }),
-      // Glossy strawberry jam glaze for drips on the vanilla top tier.
+      // Warm golden butter-caramel glaze for drips on the vanilla top tier.
       ganache: new THREE.MeshPhysicalMaterial({
-        color: 0xf06392,
-        metalness: 0.06,
+        color: 0xf0b24a,
+        metalness: 0.32,
         roughness: 0.2,
         clearcoat: 1.0,
         clearcoatRoughness: 0.12,
-        emissive: 0x4a1226,
-        emissiveIntensity: 0.18,
-        envMapIntensity: 1.3,
+        emissive: 0x4d2a06,
+        emissiveIntensity: 0.22,
+        envMapIntensity: 1.6,
       }),
       mirrorGold: new THREE.MeshStandardMaterial({
         color: 0xf2c06a,

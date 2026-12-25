@@ -38,7 +38,7 @@ export class Experience {
       stencil: false,
       depth: true,
     });
-    this.renderer.setClearColor(0x1a0d18, 1);
+    this.renderer.setClearColor(0x0b1526, 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
