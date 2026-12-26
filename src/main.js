@@ -6,33 +6,31 @@ const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-
-const STEP_LABELS = ['点火', '许愿', '吹灭', '彩蛋', '封底'];
 const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 const body = document.body;
-const page = $('#page');
-const svg = $('#stillSvg');
-const fx = $('#stillFx');
-const notes = $$('.note');
-const markers = $$('.marker');
-const candles = $$('.candle');
-const match = $('#match');
-const pageNo = $('#pageNo');
-const stepLabel = $('#stepLabel');
-const photoSpread = $('#photoSpread');
-const backCover = $('#backCover');
-const postcard = $('#postcard');
-const matchbox = $('#matchbox');
-const canvas = $('#photoCanvas');
+const book = $('#book');
+const cover = $('#cover');
+const spreads = $$('.spread');
+const turner = $('#turner');
+const cakeSvg = $('#cakeSvg');
+const flames = $$('.flame', cakeSvg);
+const wishTexts = $$('[data-wish-text]');
+const wishActions = $$('[data-wish-actions]');
 const micBtn = $('#micBtn');
 const micMsg = $('#micMsg');
 const soundBtn = $('#soundBtn');
+const ribbon = $('#ribbon');
+const canvas = $('#photoCanvas');
+const scene = $('#scene');
 const sound = new Sound();
 
+/* ───────────── 状态 ───────────── */
+
 const state = {
-  step: 0,
+  view: 'closed', // closed | opening | open
+  spread: 0, // 0 环衬·扉页 / 1 许愿 / 2 纸窗 / 3 终章
+  wish: 0, // 0 未点 / 1 已点 / 2 可吹 / 3 已吹灭
   busy: false,
   micStream: null,
   micCtx: null,
@@ -41,258 +39,209 @@ const state = {
 
 const photo = new InkPhoto(canvas, {
   src: '/assets/memory.jpg',
+  rows: 140,
   onReady: (count) => {
     const el = $('#dotCount');
     if (el) el.textContent = count.toLocaleString('en-US');
+    if (state.view === 'open' && state.spread === 2) photo.play();
   },
 });
 
-/* ───────────── 步骤状态 ───────────── */
+/* 桌面星点 */
+(() => {
+  const box = $('#deskStars');
+  if (!box) return;
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('i');
+    s.style.setProperty('--x', `${(Math.random() * 100).toFixed(1)}%`);
+    s.style.setProperty('--y', `${(Math.random() * 100).toFixed(1)}%`);
+    s.style.setProperty('--s', `${(1 + Math.random() * 2.1).toFixed(1)}px`);
+    s.style.setProperty('--d', `${(Math.random() * 3.2).toFixed(2)}s`);
+    frag.appendChild(s);
+  }
+  box.appendChild(frag);
+})();
 
-function setStep(n) {
-  state.step = n;
-  page.dataset.step = String(n);
-  body.classList.toggle('night', n >= 1);
-  notes.forEach((el) => {
-    const k = Number(el.dataset.note);
-    el.classList.toggle('is-active', k === n + 1);
-    el.classList.toggle('is-done', k <= n);
-    el.classList.toggle('is-future', k > n + 1);
+/* ───────────── 翻页与纸雕 ───────────── */
+
+function sheen(el) {
+  el.classList.remove('is-sheen');
+  void el.offsetWidth;
+  el.classList.add('is-sheen');
+  window.setTimeout(() => el.classList.remove('is-sheen'), 1300);
+}
+
+function afterSpreadShown(n) {
+  if (n === 2) {
+    window.setTimeout(() => {
+      if (state.view === 'open' && state.spread === 2) photo.play();
+    }, prefersReduced ? 80 : 900);
+  }
+}
+
+function activateSpread(n) {
+  spreads.forEach((s) => s.classList.toggle('is-active', Number(s.dataset.spread) === n));
+  book.dataset.spread = String(n);
+  state.spread = n;
+  cover.classList.toggle('is-away', n >= 1);
+  sheen(spreads[n]);
+}
+
+async function openBook() {
+  if (state.view !== 'closed' || state.busy) return;
+  state.busy = true;
+  state.view = 'opening';
+  sound.paper();
+  book.dataset.state = 'opening';
+  body.classList.add('is-open');
+  await wait(prefersReduced ? 80 : 1780);
+  state.view = 'open';
+  book.dataset.state = 'open';
+  state.busy = false;
+  activateSpread(0);
+  await wait(prefersReduced ? 0 : 120);
+  spreads[0].classList.add('is-up');
+  afterSpreadShown(0);
+}
+
+async function turnTo(next) {
+  if (state.view !== 'open' || state.busy) return;
+  if (next < 0 || next > 3 || next === state.spread) return;
+  state.busy = true;
+  const prev = state.spread;
+  const prevEl = spreads[prev];
+  const nextEl = spreads[next];
+
+  // ① 先把纸雕折回去
+  prevEl.classList.remove('is-up');
+  prevEl.classList.add('is-collapsing');
+  sound.paper();
+  if (prev === 2) photo.stop();
+  await wait(prefersReduced ? 30 : 420);
+
+  // ② 纸页绕书脊翻过去
+  turner.classList.add('is-on');
+  void turner.offsetWidth;
+  turner.classList.add('is-turning');
+  book.classList.add('is-turning');
+  await wait(prefersReduced ? 40 : 520);
+
+  // 翻到一半：换页
+  prevEl.classList.remove('is-active', 'is-collapsing', 'is-stars');
+  activateSpread(next);
+  await wait(prefersReduced ? 40 : 600);
+
+  turner.classList.remove('is-turning');
+  await wait(prefersReduced ? 0 : 60);
+  turner.classList.remove('is-on');
+  book.classList.remove('is-turning');
+
+  // ③ 新一页的纸雕「啪」地立起来
+  nextEl.classList.add('is-up');
+  afterSpreadShown(next);
+  state.busy = false;
+}
+
+function nextAllowed() {
+  if (state.view !== 'open' || state.busy) return;
+  if (state.spread === 0) turnTo(1);
+  else if (state.spread === 1 && state.wish === 3) turnTo(2);
+  else if (state.spread === 2) turnTo(3);
+}
+
+/* ───────────── ② 许愿：点蜡烛 / 许愿 / 吹灭 ───────────── */
+
+function setWish(n) {
+  state.wish = n;
+  wishTexts.forEach((el) => {
+    el.hidden = Number(el.dataset.wishText) !== n;
   });
-  markers.forEach((m) => {
-    const k = Number(m.dataset.mark);
-    m.classList.toggle('is-active', k === n + 1);
-    m.classList.toggle('is-done', k <= n);
-    m.classList.toggle('is-future', k > n + 1);
-    m.disabled = k !== n + 1;
-  });
-  if (pageNo) pageNo.textContent = String(n + 1).padStart(2, '0');
-  if (stepLabel) stepLabel.textContent = STEP_LABELS[n] || '';
-  if (window.innerWidth <= 900 && n < 3) {
-    const active = notes[n];
-    if (active) window.setTimeout(() => active.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
-  }
-}
-
-/* ───────────── 星屑与火花 ───────────── */
-
-function fxPoint(x, y) {
-  return { left: (x / 900) * 100, top: (y / 620) * 100 };
-}
-
-function sparkBurst(x, y, n = 10) {
-  const p = fxPoint(x, y);
-  const palette = ['#e3b23c', '#e2542f', '#1b1b1b', '#f3c14f'];
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement('span');
-    s.className = 'spark';
-    const a = Math.random() * Math.PI * 2;
-    const d = 16 + Math.random() * 32;
-    s.style.left = `calc(${p.left}% - 2.5px)`;
-    s.style.top = `calc(${p.top}% - 2.5px)`;
-    s.style.setProperty('--dx', `${Math.cos(a) * d}px`);
-    s.style.setProperty('--dy', `${Math.sin(a) * d - 8}px`);
-    s.style.background = palette[i % palette.length];
-    fx.appendChild(s);
-    window.setTimeout(() => s.remove(), 700);
-  }
-}
-
-function dustBurst() {
-  const palette = ['#f3c14f', '#f1e9d6', '#f0623c', '#f3c14f', '#ffe9a8'];
-  const n = 38;
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement('span');
-    const star = i % 3 === 0;
-    s.className = star ? 'dust dust--star' : 'dust';
-    const x = 326 + Math.random() * 188;
-    const y = 168 + Math.random() * 112;
-    const size = star ? 8 + Math.random() * 10 : 3 + Math.random() * 5;
-    const p = fxPoint(x, y);
-    s.style.left = `calc(${p.left}% - ${size / 2}px)`;
-    s.style.top = `calc(${p.top}% - ${size / 2}px)`;
-    s.style.width = `${size}px`;
-    s.style.height = `${size}px`;
-    s.style.background = palette[i % palette.length];
-    s.style.setProperty('--dx', `${(Math.random() - 0.5) * 130}px`);
-    s.style.setProperty('--dy', `${-70 - Math.random() * 150}px`);
-    s.style.setProperty('--rot', `${(Math.random() - 0.5) * 280}deg`);
-    s.style.setProperty('--dur', `${1.6 + Math.random() * 1.2}s`);
-    s.style.animationDelay = `${Math.random() * 0.25}s`;
-    fx.appendChild(s);
-    window.setTimeout(() => s.remove(), 3300);
-  }
-}
-
-/* ───────────── ① 擦火柴：火柴走到每支蜡烛前点燃 ───────────── */
-
-function setMatch(x, y, rot, opacity = 1) {
-  match.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
-  match.style.opacity = String(opacity);
-}
-
-function tweenMatch(from, to, dur) {
-  return new Promise((resolve) => {
-    const t0 = performance.now();
-    const tick = (now) => {
-      const p = clamp((now - t0) / dur, 0, 1);
-      const e = easeInOut(p);
-      setMatch(
-        from.x + (to.x - from.x) * e,
-        from.y + (to.y - from.y) * e,
-        from.rot + (to.rot - from.rot) * e,
-        to.opacity ?? 1
-      );
-      if (p < 1) requestAnimationFrame(tick);
-      else resolve();
-    };
-    requestAnimationFrame(tick);
+  wishActions.forEach((el) => {
+    el.hidden = Number(el.dataset.wishActions) !== n;
   });
 }
 
 async function strikeMatch() {
-  if (state.step !== 0 || state.busy) return;
+  if (state.busy || state.view !== 'open' || state.spread !== 1 || state.wish !== 0) return;
   state.busy = true;
-  match.classList.remove('is-lit');
-
-  const tips = candles.map((c) => {
-    const [x, y] = c.dataset.tip.split(',').map(Number);
-    return { x, y, el: c };
-  });
-
-  const start = { x: 224, y: 492, rot: -16, opacity: 0 };
-  const shown = { ...start, opacity: 1 };
-  const strikeA = { x: 268, y: 534, rot: -30 };
-  const strikeB = { x: 280, y: 544, rot: -6 };
-
-  setMatch(start.x, start.y, start.rot, 0);
-  await tweenMatch(start, shown, 160);
-  await tweenMatch(shown, strikeA, 330);
-
   sound.strike();
-  await tweenMatch(strikeA, strikeB, 110);
-  match.classList.add('is-lit');
-  sound.ignite();
-  sparkBurst(strikeB.x, strikeB.y, 11);
-  await wait(150);
-
-  let prev = strikeB;
-  for (const tip of tips) {
-    const target = { x: tip.x, y: tip.y + 13, rot: -24 };
-    await tweenMatch(prev, target, 310);
-    tip.el.classList.add('lit');
-    sound.ignite(0.55);
-    prev = target;
-    await wait(95);
+  await wait(140);
+  cakeSvg.classList.add('cake-lit');
+  flames.forEach((f, i) => {
+    f.style.transitionDelay = `${0.06 + i * 0.13}s`;
+  });
+  for (let i = 0; i < flames.length; i++) {
+    await wait(125);
+    sound.ignite(0.5);
   }
-
-  const lifted = { x: prev.x + 50, y: prev.y - 28, rot: -42 };
-  await tweenMatch(prev, lifted, 240);
-  await tweenMatch(lifted, { ...lifted, opacity: 0 }, 200);
-  match.classList.remove('is-lit');
-
+  await wait(260);
+  setWish(1);
   state.busy = false;
-  sound.paper();
-  setStep(1);
 }
-
-/* ───────────── ② 许愿 ───────────── */
 
 async function confirmWish() {
-  if (state.step !== 1 || state.busy) return;
+  if (state.busy || state.view !== 'open' || state.spread !== 1 || state.wish !== 1) return;
   state.busy = true;
   sound.paper();
-  await wait(140);
+  await wait(180);
+  setWish(2);
   state.busy = false;
-  setStep(2);
 }
 
-/* ───────────── ③ 吹灭 ───────────── */
-
 async function blowOut() {
-  if (state.step !== 2 || state.busy) return;
+  if (state.busy || state.view !== 'open' || state.spread !== 1 || state.wish !== 2) return;
   state.busy = true;
   stopMic();
   sound.whoosh();
-  svg.classList.remove('out');
-  svg.classList.add('blowing');
+  cakeSvg.classList.remove('is-out');
+  cakeSvg.classList.add('is-blowing');
   await wait(340);
-  svg.classList.remove('blowing');
-  svg.classList.add('out');
-  dustBurst();
-  await wait(1500);
+  cakeSvg.classList.remove('is-blowing');
+  cakeSvg.classList.add('is-out');
+  await wait(240);
+  spreads[1].classList.add('is-stars');
+  await wait(320);
+  setWish(3);
   state.busy = false;
-  setStep(3);
-  await wait(140);
-  openPhoto();
 }
 
-/* ───────────── ④ 明信片展开 ───────────── */
+/* ───────────── ④ 再翻一遍 ───────────── */
 
-function openPhoto() {
-  if (state.step !== 3 || photoSpread.classList.contains('is-open')) return;
-  const origin = postcard.getBoundingClientRect();
-  const top = clamp(origin.top, 0, window.innerHeight);
-  const left = clamp(origin.left, 0, window.innerWidth);
-  const right = clamp(window.innerWidth - origin.right, 0, window.innerWidth);
-  const bottom = clamp(window.innerHeight - origin.bottom, 0, window.innerHeight);
-  const inset = `inset(${top}px ${right}px ${bottom}px ${left}px round 6px)`;
-
-  sound.paper();
-  photoSpread.classList.add('is-open');
-  photoSpread.setAttribute('aria-hidden', 'false');
-  photoSpread.scrollTop = 0;
-  if (!prefersReduced) {
-    photoSpread.animate(
-      [{ clipPath: inset }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }],
-      { duration: 780, easing: 'cubic-bezier(0.2, 0.78, 0.2, 1)' }
-    );
-  }
-  window.setTimeout(() => photo.play(), prefersReduced ? 80 : 640);
-}
-
-/* ───────────── ⑤ 封底 ───────────── */
-
-function openBackCover() {
-  if (state.step !== 3) return;
-  photo.stop();
-  photoSpread.classList.remove('is-open');
-  photoSpread.setAttribute('aria-hidden', 'true');
-  setStep(4);
-  sound.paper();
-  backCover.classList.add('is-open');
-  backCover.setAttribute('aria-hidden', 'false');
-  backCover.scrollTop = 0;
-  if (!prefersReduced) {
-    backCover.animate(
-      [
-        { opacity: 0, transform: 'translateY(18px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ],
-      { duration: 480, easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' }
-    );
-  }
-}
-
-/* ───────────── 重置 ───────────── */
-
-function resetAll() {
+async function resetBook() {
+  if (state.busy || state.view !== 'open') return;
+  state.busy = true;
   stopMic();
-  photo.stop();
-  photo.reset();
-  [photoSpread, backCover].forEach((el) => {
-    el.classList.remove('is-open');
-    el.setAttribute('aria-hidden', 'true');
-  });
-  svg.classList.remove('blowing', 'out');
-  candles.forEach((c) => c.classList.remove('lit'));
-  match.classList.remove('is-lit');
-  match.style.opacity = '0';
-  fx.innerHTML = '';
-  state.busy = false;
-  setStep(0);
-  window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   sound.paper();
+  const cur = spreads[state.spread];
+  cur.classList.remove('is-up');
+  cur.classList.add('is-collapsing');
+  await wait(prefersReduced ? 30 : 420);
+  cur.classList.remove('is-active', 'is-collapsing', 'is-stars');
+  if (state.spread === 2) {
+    photo.stop();
+    photo.reset();
+  }
+  spreads.forEach((s) => s.classList.remove('is-up', 'is-stars'));
+
+  // 封面合回去
+  cover.classList.remove('is-away');
+  state.view = 'opening';
+  book.dataset.state = 'opening';
+  await wait(prefersReduced ? 80 : 1800);
+  book.dataset.state = 'closed';
+  state.view = 'closed';
+  state.spread = 0;
+  book.dataset.spread = '0';
+
+  // 重置许愿这一页
+  cakeSvg.classList.remove('cake-lit', 'is-out', 'is-blowing');
+  flames.forEach((f) => {
+    f.style.transitionDelay = '';
+  });
+  setWish(0);
+  body.classList.remove('is-open');
+  state.busy = false;
 }
 
 /* ───────────── 麦克风吹气 ───────────── */
@@ -323,13 +272,13 @@ function stopMic() {
 }
 
 async function toggleMic() {
-  if (state.step !== 2) return;
+  if (state.spread !== 1 || state.wish !== 2) return;
   if (state.micStream) {
     stopMic();
     return;
   }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showMicMsg('这个浏览器不给麦克风，点一下屏幕也能吹。');
+    showMicMsg('这个浏览器不给麦克风，点「吹灭蜡烛」也一样。');
     return;
   }
   try {
@@ -337,7 +286,7 @@ async function toggleMic() {
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false },
     });
-    if (state.step !== 2) {
+    if (state.spread !== 1 || state.wish !== 2) {
       stream.getTracks().forEach((t) => t.stop());
       return;
     }
@@ -351,7 +300,7 @@ async function toggleMic() {
     src.connect(analyser);
     const buf = new Float32Array(analyser.fftSize);
     micBtn.textContent = '麦克风已开 · 吹吧';
-    showMicMsg('对着麦克风呼呼吹气，火苗就会灭。');
+    showMicMsg('对着麦克风呼呼吹气，纸火苗就会倒下去。');
     let base = 0.02;
     let blowFrames = 0;
     const loop = () => {
@@ -374,33 +323,35 @@ async function toggleMic() {
     loop();
   } catch (err) {
     micBtn.textContent = '用麦克风吹';
-    showMicMsg('没拿到麦克风，点一下屏幕也能吹。');
+    showMicMsg('没拿到麦克风，点「吹灭蜡烛」也一样。');
   }
 }
 
-/* ───────────── 事件绑定 ───────────── */
+/* ───────────── 事件 ───────────── */
 
 function primaryAction() {
-  switch (state.step) {
-    case 0:
-      strikeMatch();
-      break;
-    case 1:
-      confirmWish();
-      break;
-    case 2:
-      blowOut();
-      break;
-    case 3:
-      openPhoto();
-      break;
-    default:
-      break;
+  if (state.view === 'closed') {
+    openBook();
+    return;
   }
+  if (state.view !== 'open' || state.busy) return;
+  if (state.spread === 0) turnTo(1);
+  else if (state.spread === 1) {
+    if (state.wish === 0) strikeMatch();
+    else if (state.wish === 1) confirmWish();
+    else if (state.wish === 2) blowOut();
+    else turnTo(2);
+  } else if (state.spread === 2) turnTo(3);
 }
 
 function handleAction(action) {
   switch (action) {
+    case 'open':
+      openBook();
+      break;
+    case 'next':
+      nextAllowed();
+      break;
     case 'strike':
       strikeMatch();
       break;
@@ -410,18 +361,12 @@ function handleAction(action) {
     case 'blow':
       blowOut();
       break;
-    case 'extract':
-      openPhoto();
-      break;
-    case 'finale':
-      openBackCover();
-      break;
     case 'scatter':
       sound.paper();
-      photo.scatter(0.9);
+      if (state.spread === 2) photo.scatter(0.9);
       break;
     case 'reset':
-      resetAll();
+      resetBook();
       break;
     default:
       break;
@@ -432,40 +377,13 @@ $$('[data-action]').forEach((btn) => {
   btn.addEventListener('click', () => handleAction(btn.dataset.action));
 });
 
-markers.forEach((m) => {
-  m.addEventListener('click', () => {
-    if (Number(m.dataset.mark) === state.step + 1) primaryAction();
-  });
+ribbon.addEventListener('click', (e) => {
+  e.stopPropagation();
+  openBook();
 });
-
-function onHitKey(el, fn) {
-  el.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      fn();
-    }
-  });
-}
-
-matchbox.addEventListener('click', () => {
-  if (state.step === 0) strikeMatch();
+cover.addEventListener('click', () => {
+  if (state.view === 'closed') openBook();
 });
-onHitKey(matchbox, () => {
-  if (state.step === 0) strikeMatch();
-});
-
-postcard.addEventListener('click', () => {
-  if (state.step === 3) openPhoto();
-});
-onHitKey(postcard, () => {
-  if (state.step === 3) openPhoto();
-});
-
-$('#candles').addEventListener('click', () => {
-  if (state.step === 0) strikeMatch();
-  else if (state.step === 2) blowOut();
-});
-
 if (micBtn) micBtn.addEventListener('click', toggleMic);
 
 if (soundBtn) {
@@ -477,6 +395,7 @@ if (soundBtn) {
   });
 }
 
+/* 星尘照片：手放上去拨一拨 */
 canvas.addEventListener('pointermove', (e) => {
   const r = canvas.getBoundingClientRect();
   photo.setPointer(e.clientX - r.left, e.clientY - r.top);
@@ -491,20 +410,48 @@ canvas.addEventListener('pointerup', (e) => {
   if (e.pointerType !== 'mouse') photo.clearPointer();
 });
 
+/* 纸雕层随鼠标轻微错位 */
+function setParallax(e) {
+  if (prefersReduced || state.view === 'closed') return;
+  const r = scene.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const nx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1, 1);
+  const ny = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1, 1);
+  book.style.setProperty('--mx', nx.toFixed(3));
+  book.style.setProperty('--my', ny.toFixed(3));
+}
+window.addEventListener('pointermove', setParallax, { passive: true });
+document.addEventListener('pointerleave', () => {
+  book.style.setProperty('--mx', '0');
+  book.style.setProperty('--my', '0');
+});
+
+/* 键盘：空格 / 回车 = 主要动作，→ = 翻页 */
 window.addEventListener('keydown', (e) => {
-  if (e.key !== ' ' && e.key !== 'Enter') return;
+  const key = e.key;
+  if (key !== ' ' && key !== 'Enter' && key !== 'ArrowRight') return;
   const t = e.target;
   if (t && t.closest && t.closest('button, [role="button"], a, input, textarea')) return;
-  if (photoSpread.classList.contains('is-open') || backCover.classList.contains('is-open')) return;
-  if (state.step <= 3) {
+  if (state.view === 'closed') {
+    if (key === 'ArrowRight') return;
     e.preventDefault();
-    primaryAction();
+    openBook();
+    return;
   }
+  if (state.view !== 'open' || state.busy) return;
+  if (key === 'ArrowRight') {
+    e.preventDefault();
+    nextAllowed();
+    return;
+  }
+  e.preventDefault();
+  primaryAction();
 });
 
 /* ───────────── 启动 ───────────── */
 
-setStep(0);
+book.dataset.state = 'closed';
+setWish(0);
 
 photo.load().catch((err) => {
   console.warn('[InkPhoto]', err);
@@ -512,16 +459,16 @@ photo.load().catch((err) => {
   if (el) el.textContent = '—';
 });
 
-// Handy for debugging and automated checks.
-window.__btb = {
+window.__mpb = {
   state,
-  setStep,
+  openBook,
+  turnTo,
+  nextAllowed,
   strikeMatch,
   confirmWish,
   blowOut,
-  openPhoto,
-  openBackCover,
-  resetAll,
+  resetBook,
+  setWish,
   photo,
   sound,
 };
