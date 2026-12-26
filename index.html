@@ -3,258 +3,906 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#17233b" />
+    <meta name="theme-color" content="#f4efe4" />
     <meta
       name="description"
-      content="家琅的第三十一章：一本会发光的小故事书，有蛋糕，有星星，还有一张合照。"
+      content="《吹灭之前》Before the Blow — 家琅特辑 No. 31。一页图解静物专题：擦火柴、许愿、吹灭、翻开明信片。"
     />
-    <title>家琅的第三十一章 · 生日快乐</title>
+    <title>吹灭之前 · 家琅特辑 No. 31</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317233b'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6L16 4z' fill='%23ffd98a'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f4efe4'/%3E%3Crect x='6' y='15' width='20' height='11' fill='%23e2542f'/%3E%3Crect x='11' y='10' width='10' height='6' fill='%23f4efe4' stroke='%231b1b1b' stroke-width='1.6'/%3E%3Crect x='15' y='5' width='2' height='6' fill='%231b1b1b'/%3E%3Ccircle cx='16' cy='4' r='2.4' fill='%23e3b23c'/%3E%3C/svg%3E"
     />
-    <link rel="preload" href="/assets/ma-shan-zheng.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/lxgw-wenkai-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/noto-serif-sc-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/space-mono-400.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <div id="app" data-phase="landing">
-      <canvas id="webgl" aria-label="一本会发光的故事书：点着蜡烛的生日蛋糕，以及由光点组成的合照"></canvas>
+    <div class="grain" aria-hidden="true"></div>
 
-      <div class="confetti" aria-hidden="true">
-        <i class="cf cf--spark" style="--x:5%; --y:20%; --size:16px; --d:10.5s; --delay:-1.2s; --c:#ffd98a"></i>
-        <i class="cf cf--star5" style="--x:10%; --y:44%; --size:13px; --d:12s; --delay:-3.5s; --c:#f8eeda"></i>
-        <i class="cf cf--moon" style="--x:6%; --y:70%; --size:15px; --d:13s; --delay:-5s; --c:#ffe2a0"></i>
-        <i class="cf cf--dot" style="--x:13%; --y:84%; --size:7px; --d:11s; --delay:-2.4s; --c:#e08862"></i>
-        <i class="cf cf--leaf" style="--x:7%; --y:31%; --size:14px; --d:12.6s; --delay:-6.5s; --c:#a9c9a4"></i>
-        <i class="cf cf--spark" style="--x:16%; --y:11%; --size:12px; --d:10s; --delay:-4.1s; --c:#f8eeda"></i>
-        <i class="cf cf--star5" style="--x:19%; --y:91%; --size:11px; --d:11.8s; --delay:-7.2s; --c:#ffd98a"></i>
-        <i class="cf cf--dot" style="--x:15%; --y:62%; --size:6px; --d:10.8s; --delay:-1.8s; --c:#a9c9e6"></i>
-        <i class="cf cf--spark" style="--x:23%; --y:78%; --size:9px; --d:9.6s; --delay:-5.5s; --c:#ffd98a"></i>
-        <i class="cf cf--moon" style="--x:4%; --y:55%; --size:11px; --d:12.2s; --delay:-2.9s; --c:#f8eeda"></i>
-        <i class="cf cf--leaf" style="--x:86%; --y:15%; --size:13px; --d:11.4s; --delay:-6.1s; --c:#a9c9a4"></i>
-        <i class="cf cf--spark" style="--x:91%; --y:38%; --size:16px; --d:12.8s; --delay:-3.3s; --c:#ffd98a"></i>
-        <i class="cf cf--star5" style="--x:95%; --y:62%; --size:13px; --d:10.2s; --delay:-0.7s; --c:#f8eeda"></i>
-        <i class="cf cf--dot" style="--x:89%; --y:82%; --size:7px; --d:11.9s; --delay:-4.8s; --c:#e08862"></i>
-        <i class="cf cf--moon" style="--x:94%; --y:23%; --size:14px; --d:13.4s; --delay:-8.1s; --c:#ffe2a0"></i>
-        <i class="cf cf--spark" style="--x:85%; --y:91%; --size:11px; --d:9.4s; --delay:-2.2s; --c:#f8eeda"></i>
-        <i class="cf cf--star5" style="--x:87%; --y:54%; --size:9px; --d:10.6s; --delay:-6.7s; --c:#ffd98a"></i>
-        <i class="cf cf--dot" style="--x:30%; --y:7%; --size:6px; --d:11.6s; --delay:-1.6s; --c:#f8eeda"></i>
-        <i class="cf cf--spark" style="--x:68%; --y:8%; --size:12px; --d:10.9s; --delay:-5.2s; --c:#ffd98a"></i>
-        <i class="cf cf--star5" style="--x:78%; --y:6%; --size:10px; --d:9.8s; --delay:-7.7s; --c:#e08862"></i>
-        <i class="cf cf--leaf" style="--x:96%; --y:74%; --size:11px; --d:12.4s; --delay:-3.9s; --c:#a9c9a4"></i>
-        <i class="cf cf--dot" style="--x:3%; --y:10%; --size:5px; --d:10.1s; --delay:-6.3s; --c:#ffd98a"></i>
-      </div>
-
-      <div class="page-wash" aria-hidden="true"></div>
-      <div class="paper-grain" aria-hidden="true"></div>
-
-      <div class="page-frame" aria-hidden="true">
-        <svg class="corner corner--tl" viewBox="0 0 72 72" focusable="false">
-          <path d="M8 50 C8 26 26 8 50 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M14 52 C14 32 32 14 52 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
-          <path d="M50 8 C58 6 64 10 66 18 C58 18 52 14 50 8 Z" fill="currentColor" opacity=".85" />
-          <path d="M8 50 C6 58 10 64 18 66 C18 58 14 52 8 50 Z" fill="currentColor" opacity=".85" />
-          <path d="M22 31 c3-7 8-12 15-14 c-1 7-6 13-13 15 z" fill="currentColor" opacity=".65" />
-          <path d="M41 22 c1-4 4-7 8-8 c-.6 4-3 7-7 8.4 z" fill="currentColor" opacity=".55" />
-          <circle cx="42" cy="42" r="2" fill="currentColor" opacity=".8" />
-          <circle cx="31" cy="50" r="1.4" fill="currentColor" opacity=".6" />
-          <circle cx="50" cy="31" r="1.4" fill="currentColor" opacity=".6" />
-        </svg>
-        <svg class="corner corner--tr" viewBox="0 0 72 72" focusable="false">
-          <path d="M8 50 C8 26 26 8 50 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M14 52 C14 32 32 14 52 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
-          <path d="M50 8 C58 6 64 10 66 18 C58 18 52 14 50 8 Z" fill="currentColor" opacity=".85" />
-          <path d="M8 50 C6 58 10 64 18 66 C18 58 14 52 8 50 Z" fill="currentColor" opacity=".85" />
-          <path d="M22 31 c3-7 8-12 15-14 c-1 7-6 13-13 15 z" fill="currentColor" opacity=".65" />
-          <path d="M41 22 c1-4 4-7 8-8 c-.6 4-3 7-7 8.4 z" fill="currentColor" opacity=".55" />
-          <circle cx="42" cy="42" r="2" fill="currentColor" opacity=".8" />
-          <circle cx="31" cy="50" r="1.4" fill="currentColor" opacity=".6" />
-          <circle cx="50" cy="31" r="1.4" fill="currentColor" opacity=".6" />
-        </svg>
-        <svg class="corner corner--bl" viewBox="0 0 72 72" focusable="false">
-          <path d="M8 50 C8 26 26 8 50 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M14 52 C14 32 32 14 52 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
-          <path d="M50 8 C58 6 64 10 66 18 C58 18 52 14 50 8 Z" fill="currentColor" opacity=".85" />
-          <path d="M8 50 C6 58 10 64 18 66 C18 58 14 52 8 50 Z" fill="currentColor" opacity=".85" />
-          <path d="M22 31 c3-7 8-12 15-14 c-1 7-6 13-13 15 z" fill="currentColor" opacity=".65" />
-          <path d="M41 22 c1-4 4-7 8-8 c-.6 4-3 7-7 8.4 z" fill="currentColor" opacity=".55" />
-          <circle cx="42" cy="42" r="2" fill="currentColor" opacity=".8" />
-          <circle cx="31" cy="50" r="1.4" fill="currentColor" opacity=".6" />
-          <circle cx="50" cy="31" r="1.4" fill="currentColor" opacity=".6" />
-        </svg>
-        <svg class="corner corner--br" viewBox="0 0 72 72" focusable="false">
-          <path d="M8 50 C8 26 26 8 50 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-          <path d="M14 52 C14 32 32 14 52 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
-          <path d="M50 8 C58 6 64 10 66 18 C58 18 52 14 50 8 Z" fill="currentColor" opacity=".85" />
-          <path d="M8 50 C6 58 10 64 18 66 C18 58 14 52 8 50 Z" fill="currentColor" opacity=".85" />
-          <path d="M22 31 c3-7 8-12 15-14 c-1 7-6 13-13 15 z" fill="currentColor" opacity=".65" />
-          <path d="M41 22 c1-4 4-7 8-8 c-.6 4-3 7-7 8.4 z" fill="currentColor" opacity=".55" />
-          <circle cx="42" cy="42" r="2" fill="currentColor" opacity=".8" />
-          <circle cx="31" cy="50" r="1.4" fill="currentColor" opacity=".6" />
-          <circle cx="50" cy="31" r="1.4" fill="currentColor" opacity=".6" />
-        </svg>
-      </div>
-
-      <header class="hud" id="hud" aria-hidden="true">
-        <div class="brand">
-          <span class="brand__star" aria-hidden="true">✽</span>
-          <span class="brand__text">家琅的第三十一章</span>
+    <!-- ───────────── 主页面：一页图解静物专题 ───────────── -->
+    <main class="page" id="page" data-step="0">
+      <header class="masthead">
+        <div class="masthead__left">
+          <span class="masthead__brand">家琅特辑</span>
+          <span class="masthead__no">No.&nbsp;31</span>
         </div>
-        <button id="sound-toggle" class="icon-btn sound-toggle" type="button" aria-label="静音" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9.2v5.6h3.6L12.6 19V5L7.6 9.2H4z" fill="currentColor" />
-            <path class="sound-wave" d="M15.4 9.1c1.2 1.4 1.2 4.4 0 5.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-            <path class="sound-wave" d="M18.1 6.6c2.5 2.7 2.5 8.1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-            <path class="sound-mute" d="M15.6 9.4l4.6 5.2M20.2 9.4l-4.6 5.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-          </svg>
-        </button>
+        <div class="masthead__center">BEFORE THE BLOW</div>
+        <div class="masthead__right">
+          <span class="masthead__date">2026 · 冬</span>
+          <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true">声音 ON</button>
+        </div>
       </header>
 
-      <aside class="chapters" id="chapters" aria-hidden="true">
-        <span data-act="0"><b>Ⅰ</b><i></i></span>
-        <span data-act="1"><b>Ⅱ</b><i></i></span>
-        <span data-act="2"><b>Ⅲ</b><i></i></span>
-        <span data-act="3"><b>Ⅳ</b><i></i></span>
-      </aside>
+      <section class="feature">
+        <div class="lead">
+          <div class="lead__kicker">
+            <span class="kicker__cn">图解专题</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span class="kicker__en">Illustrated Feature</span>
+            <span class="kicker__by">图解 · 家琅特辑编辑部</span>
+          </div>
+          <div class="lead__title">
+            <h1>吹灭之前</h1>
+            <p class="lead__en">Before the Blow</p>
+          </div>
+          <p class="lead__dek">一张桌子上的三十一岁，图解 5 件小事。</p>
+        </div>
 
-      <section class="landing" id="landing" aria-labelledby="landing-title">
-        <div class="landing__flash" aria-hidden="true"></div>
-        <div class="landing__inner">
-          <svg class="vignette" viewBox="0 0 168 120" aria-hidden="true" focusable="false">
-            <defs>
-              <g id="v-spark">
-                <path d="M0 -7 C0.9 -2 2 -0.9 7 0 C2 0.9 0.9 2 0 7 C-0.9 2 -2 0.9 -7 0 C-2 -0.9 -0.9 -2 0 -7 Z" />
-              </g>
-            </defs>
-            <!-- dust trail rising from the gutter -->
-            <path d="M84 88 C74 76 98 70 90 58 C84 48 98 44 102 36" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6.5" opacity="0.85" />
-            <!-- crescent moon -->
-            <path d="M112 8 A14 14 0 1 0 124 30 A11 11 0 1 1 112 8 Z" fill="#ffe2a0" stroke="#f6ead2" stroke-width="1.6" stroke-linejoin="round" />
-            <!-- little stars -->
-            <use href="#v-spark" transform="translate(62 64) scale(0.95)" fill="#ffd98a" class="v-tw v-tw--1" />
-            <use href="#v-spark" transform="translate(100 50) scale(0.66)" fill="#f8eeda" class="v-tw v-tw--2" />
-            <use href="#v-spark" transform="translate(50 46) scale(0.56)" fill="#ffd98a" class="v-tw v-tw--3" />
-            <use href="#v-spark" transform="translate(122 62) scale(0.6)" fill="#ffd98a" class="v-tw v-tw--4" />
-            <use href="#v-spark" transform="translate(74 30) scale(0.5)" fill="#f8eeda" class="v-tw v-tw--2" />
-            <circle cx="44" cy="70" r="1.6" fill="#f8eeda" opacity="0.8" />
-            <circle cx="132" cy="46" r="1.4" fill="#ffd98a" opacity="0.85" />
-            <circle cx="90" cy="22" r="1.3" fill="#f8eeda" opacity="0.7" />
-            <circle cx="136" cy="78" r="1.5" fill="#e08862" opacity="0.85" />
-            <circle cx="34" cy="56" r="1.2" fill="#ffd98a" opacity="0.8" />
-            <!-- open book: cover, pages, spine, ink lines -->
-            <path d="M20 96 C46 100 66 103 84 106 C102 103 122 100 148 96 L148 101 C122 105 102 108 84 111 C66 108 46 105 20 101 Z" fill="#d9704a" stroke="#f6ead2" stroke-width="2" stroke-linejoin="round" />
-            <path d="M27 88 C47 84 67 86 84 94 L84 104 C68 98 48 95 27 97 Z" fill="#f6ead2" stroke="#f6ead2" stroke-width="2" stroke-linejoin="round" />
-            <path d="M141 88 C121 84 101 86 84 94 L84 104 C100 98 120 95 141 97 Z" fill="#f6ead2" stroke="#f6ead2" stroke-width="2" stroke-linejoin="round" />
-            <path d="M84 94 L84 104" fill="none" stroke="#2b2233" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M38 91 C48 89 60 90 72 95" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M42 95 C52 94 62 95 70 98" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-            <path d="M130 91 C120 89 108 90 96 95" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round" />
-            <path d="M126 95 C116 94 106 95 98 98" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-          </svg>
-          <p class="title__kicker" aria-hidden="true"><span>Once upon a time…</span></p>
-          <h1 class="title" id="landing-title">
-            <span class="title__en">
-              <span class="sr-only">生日快乐呀，家琅!</span>
-              <span class="title__word" aria-hidden="true">
-                <span class="title__ch" style="--i: 0; --r: -3deg; --y: 0.02em">生</span><span class="title__ch" style="--i: 1; --r: 2deg; --y: -0.03em">日</span><span class="title__ch" style="--i: 2; --r: -1.5deg; --y: 0.02em">快</span><span class="title__ch" style="--i: 3; --r: 3deg; --y: -0.02em">乐</span><span class="title__ch" style="--i: 4; --r: -2deg; --y: 0.03em">呀</span>
-              </span>
-            </span>
-            <em class="title__name"><span class="title__name-text" id="landing-name">家琅!</span></em>
-          </h1>
-          <button id="begin-btn" class="portal" type="button" disabled aria-label="翻开下一页，去吃蛋糕">
-            <span class="portal__halo" aria-hidden="true"></span>
-            <svg class="portal__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <div class="feature__body">
+          <figure class="still" id="still">
+            <svg
+              id="stillSvg"
+              class="still__svg"
+              viewBox="0 0 900 620"
+              role="img"
+              aria-label="手绘餐桌静物：桌上有插着六支蜡烛的生日蛋糕、火柴盒、玻璃杯和一张威尼斯明信片，窗外是一轮月亮"
+            >
               <defs>
-                <g id="p-spark">
-                  <path d="M0 -7 C0.9 -2 2 -0.9 7 0 C2 0.9 0.9 2 0 7 C-0.9 2 -2 0.9 -7 0 C-2 -0.9 -0.9 -2 0 -7 Z" />
-                </g>
-                <radialGradient id="portal-paper" cx="48%" cy="36%" r="70%">
-                  <stop offset="0%" stop-color="#fdf6e6" />
-                  <stop offset="58%" stop-color="#f5e7ca" />
-                  <stop offset="100%" stop-color="#e2cda2" />
+                <pattern id="stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+                  <rect width="9" height="9" fill="var(--i-paper)" />
+                  <rect width="3.6" height="9" fill="var(--i-tomato)" />
+                </pattern>
+                <radialGradient id="poolGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="var(--i-butter)" stop-opacity="0.55" />
+                  <stop offset="0.55" stop-color="var(--i-butter)" stop-opacity="0.16" />
+                  <stop offset="1" stop-color="var(--i-butter)" stop-opacity="0" />
                 </radialGradient>
-                <linearGradient id="portal-flow-a" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ffe7b8" stop-opacity="0" />
-                  <stop offset="28%" stop-color="#e8b55a" stop-opacity="0.9" />
-                  <stop offset="52%" stop-color="#fff3d6" stop-opacity="1" />
-                  <stop offset="80%" stop-color="#d9704a" stop-opacity="0.82" />
-                  <stop offset="100%" stop-color="#e8b55a" stop-opacity="0" />
-                </linearGradient>
-                <linearGradient id="portal-flow-b" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#fff1d4" stop-opacity="0" />
-                  <stop offset="50%" stop-color="#ffd98a" stop-opacity="0.9" />
-                  <stop offset="100%" stop-color="#d9704a" stop-opacity="0" />
-                </linearGradient>
+                <radialGradient id="moonGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="var(--i-butter)" stop-opacity="0.6" />
+                  <stop offset="1" stop-color="var(--i-butter)" stop-opacity="0" />
+                </radialGradient>
               </defs>
-              <circle class="portal__disc" cx="100" cy="100" r="84" />
-              <circle class="portal__ink" cx="100" cy="100" r="76" />
-              <circle class="portal__ticks" cx="100" cy="100" r="94" />
-              <circle class="portal__track" cx="100" cy="100" r="87" />
-              <circle class="portal__flow portal__flow--a" cx="100" cy="100" r="87" />
-              <circle class="portal__flow portal__flow--b" cx="100" cy="100" r="87" />
-              <path class="portal__moon" d="M103 34 A10.5 10.5 0 1 0 112 50 A8.2 8.2 0 1 1 103 34 Z" />
-              <use href="#p-spark" transform="translate(57 66) scale(0.72)" fill="#d9704a" />
-              <use href="#p-spark" transform="translate(146 68) scale(0.56)" fill="#c98f3c" />
-              <use href="#p-spark" transform="translate(130 138) scale(0.44)" fill="#d9704a" opacity="0.8" />
-              <use href="#p-spark" transform="translate(68 134) scale(0.34)" fill="#c98f3c" opacity="0.8" />
-              <circle cx="76" cy="132" r="2" fill="#c98f3c" opacity="0.8" />
-              <circle cx="137" cy="120" r="1.8" fill="#c98f3c" opacity="0.7" />
-              <circle cx="64" cy="122" r="1.6" fill="#d9704a" opacity="0.7" />
+
+              <rect width="900" height="620" fill="var(--i-wall)" />
+
+              <!-- 窗与月亮 -->
+              <g id="window">
+                <path
+                  d="M600 336 V160 A134 134 0 0 1 868 160 V336 Z"
+                  fill="var(--i-sky)"
+                  stroke="var(--i-line)"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M611 336 V160 A123 123 0 0 1 857 160 V336"
+                  fill="none"
+                  stroke="var(--i-line)"
+                  stroke-width="2.5"
+                  opacity="0.32"
+                />
+                <line x1="734" y1="42" x2="734" y2="336" stroke="var(--i-line)" stroke-width="5" />
+                <line x1="611" y1="216" x2="857" y2="216" stroke="var(--i-line)" stroke-width="5" />
+                <circle class="moon-glow" cx="790" cy="112" r="96" fill="url(#moonGrad)" />
+                <circle cx="790" cy="112" r="40" fill="var(--i-moon)" stroke="var(--i-moon-ink)" stroke-width="5" />
+                <circle cx="777" cy="100" r="7" fill="var(--i-moon-crater)" />
+                <circle cx="804" cy="124" r="5" fill="var(--i-moon-crater)" />
+                <circle cx="788" cy="130" r="3.5" fill="var(--i-moon-crater)" />
+                <g fill="var(--i-star)">
+                  <path class="star" d="M644 86 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5 Z" />
+                  <path class="star s2" d="M688 148 l2.8 7 7 2.8 -7 2.8 -2.8 7 -2.8 -7 -7 -2.8 7 -2.8 Z" />
+                  <path class="star s3" d="M838 70 l2.6 6.5 6.5 2.6 -6.5 2.6 -2.6 6.5 -2.6 -6.5 -6.5 -2.6 6.5 -2.6 Z" />
+                  <circle class="star s2" cx="648" cy="262" r="3" />
+                  <circle class="star s3" cx="700" cy="58" r="2.5" />
+                  <circle class="star" cx="850" cy="270" r="3" />
+                </g>
+                <rect
+                  x="582"
+                  y="330"
+                  width="304"
+                  height="16"
+                  rx="4"
+                  fill="var(--i-table-dark)"
+                  stroke="var(--i-line)"
+                  stroke-width="5"
+                />
+              </g>
+
+              <!-- 桌面 -->
+              <g id="table">
+                <path d="M0 424 C220 414 560 410 900 400 L900 620 L0 620 Z" fill="var(--i-table)" />
+                <path
+                  d="M0 424 C220 414 560 410 900 400"
+                  fill="none"
+                  stroke="var(--i-line)"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+                <g stroke="var(--i-table-dark)" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+                  <path d="M36 556 C104 548 176 552 244 544" />
+                  <path d="M622 590 C692 582 762 586 842 576" />
+                  <path d="M676 436 C734 430 800 430 862 424" />
+                  <path d="M26 468 C56 464 90 464 118 460" />
+                </g>
+              </g>
+
+              <!-- 桌旗 -->
+              <g id="runner">
+                <path
+                  d="M300 436 C356 428 484 428 544 436 L602 620 L238 620 Z"
+                  fill="var(--i-paper)"
+                  stroke="var(--i-line)"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+                <path d="M318 452 L262 618" fill="none" stroke="var(--i-tomato)" stroke-width="4" opacity="0.85" />
+                <path d="M526 452 L578 618" fill="none" stroke="var(--i-tomato)" stroke-width="4" opacity="0.85" />
+              </g>
+
+              <!-- 桌面投影 -->
+              <g fill="var(--i-shadow)">
+                <ellipse cx="420" cy="556" rx="88" ry="11" />
+                <ellipse cx="634" cy="460" rx="36" ry="8" />
+                <ellipse cx="157" cy="530" rx="72" ry="9" />
+                <ellipse cx="772" cy="572" rx="100" ry="10" />
+                <ellipse cx="134" cy="434" rx="46" ry="8" />
+              </g>
+
+              <!-- 花瓶与枝叶 -->
+              <g id="vase">
+                <path
+                  d="M134 362 C130 318 112 282 118 236 C122 206 140 190 152 174"
+                  fill="none"
+                  stroke="var(--i-olive)"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+                <g fill="var(--i-olive)">
+                  <ellipse cx="112" cy="286" rx="20" ry="8" transform="rotate(-28 112 286)" />
+                  <ellipse cx="144" cy="258" rx="20" ry="8" transform="rotate(26 144 258)" />
+                  <ellipse cx="112" cy="222" rx="18" ry="7" transform="rotate(-30 112 222)" />
+                  <ellipse cx="160" cy="204" rx="17" ry="7" transform="rotate(24 160 204)" />
+                  <ellipse cx="150" cy="164" rx="16" ry="6.5" transform="rotate(-38 150 164)" />
+                </g>
+                <g fill="var(--i-tomato)">
+                  <circle cx="176" cy="242" r="7" />
+                  <circle cx="98" cy="252" r="6" />
+                  <circle cx="172" cy="180" r="5.5" />
+                </g>
+                <path
+                  d="M108 432 C98 406 102 374 122 360 L148 360 C168 374 172 406 162 432 Z"
+                  fill="var(--i-paper)"
+                  stroke="var(--i-line)"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+                <path d="M103 394 C120 400 150 400 167 394" fill="none" stroke="var(--i-olive)" stroke-width="4" />
+                <path
+                  d="M106 410 C122 416 148 416 164 410"
+                  fill="none"
+                  stroke="var(--i-tomato)"
+                  stroke-width="3.5"
+                  opacity="0.9"
+                />
+              </g>
+
+              <!-- 火柴盒 -->
+              <g
+                id="matchbox"
+                class="hit"
+                role="button"
+                tabindex="0"
+                aria-label="火柴盒：擦一根火柴"
+                transform="rotate(-4 157 498)"
+              >
+                <rect
+                  x="96"
+                  y="468"
+                  width="122"
+                  height="58"
+                  rx="5"
+                  fill="var(--i-olive)"
+                  stroke="var(--i-line)"
+                  stroke-width="5"
+                />
+                <rect x="96" y="468" width="14" height="58" rx="4" fill="var(--i-ink-soft)" />
+                <path
+                  d="M100 478 H106 M100 488 H106 M100 498 H106 M100 508 H106 M100 518 H106"
+                  stroke="var(--i-paper)"
+                  stroke-width="2.5"
+                  opacity="0.7"
+                />
+                <rect
+                  x="122"
+                  y="478"
+                  width="84"
+                  height="38"
+                  rx="3"
+                  fill="var(--i-paper)"
+                  stroke="var(--i-detail)"
+                  stroke-width="3"
+                />
+                <text
+                  x="158"
+                  y="506"
+                  text-anchor="middle"
+                  font-family="Georgia, 'Times New Roman', serif"
+                  font-weight="700"
+                  font-size="24"
+                  fill="var(--i-tomato)"
+                >
+                  31
+                </text>
+                <path d="M182 492 H200 M182 500 H194" stroke="var(--i-detail)" stroke-width="2" opacity="0.55" />
+              </g>
+
+              <!-- 桌上散落的一根火柴 -->
+              <g id="looseMatch" transform="rotate(12 110 548)">
+                <rect
+                  x="74"
+                  y="544"
+                  width="70"
+                  height="8"
+                  rx="4"
+                  fill="var(--i-butter)"
+                  stroke="var(--i-line)"
+                  stroke-width="3"
+                />
+                <circle cx="146" cy="548" r="6.5" fill="var(--i-tomato)" stroke="var(--i-line)" stroke-width="3" />
+              </g>
+
+              <!-- 桌卡 -->
+              <g id="placeCard" transform="rotate(-3 322 566)">
+                <rect
+                  x="290"
+                  y="548"
+                  width="64"
+                  height="36"
+                  rx="3"
+                  fill="var(--i-paper)"
+                  stroke="var(--i-line)"
+                  stroke-width="4"
+                />
+                <text
+                  x="322"
+                  y="575"
+                  text-anchor="middle"
+                  font-family="Georgia, 'Times New Roman', serif"
+                  font-weight="700"
+                  font-size="22"
+                  fill="var(--i-tomato)"
+                >
+                  31
+                </text>
+              </g>
+
+              <!-- 蛋糕 -->
+              <g id="cake">
+                <ellipse cx="420" cy="554" rx="76" ry="12" fill="var(--i-stand)" stroke="var(--i-line)" stroke-width="5" />
+                <path
+                  d="M405 514 C407 530 408 542 398 550 L442 550 C432 542 433 530 435 514 Z"
+                  fill="var(--i-stand)"
+                  stroke="var(--i-line)"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+                <ellipse cx="420" cy="508" rx="164" ry="24" fill="var(--i-stand)" stroke="var(--i-line)" stroke-width="6" />
+                <ellipse
+                  cx="420"
+                  cy="508"
+                  rx="146"
+                  ry="17"
+                  fill="none"
+                  stroke="var(--i-soft)"
+                  stroke-width="2.5"
+                  opacity="0.7"
+                />
+
+                <!-- 下层：番茄红 -->
+                <path
+                  d="M312 382 L312 478 C312 502 528 502 528 478 L528 382 Z"
+                  fill="var(--i-tomato)"
+                  stroke="var(--i-line)"
+                  stroke-width="6"
+                  stroke-linejoin="round"
+                />
+                <ellipse cx="420" cy="382" rx="108" ry="22" fill="var(--i-tomato-hi)" stroke="var(--i-line)" stroke-width="5" />
+                <path
+                  d="M312 384 C340 374 500 374 528 384 L528 402 C522 420 508 420 504 406 C499 395 487 395 483 407 C479 425 463 425 459 407 C455 395 443 395 439 409 C435 429 417 429 413 409 C409 395 397 395 393 407 C389 425 373 425 369 407 C365 395 353 395 349 405 C343 420 329 420 322 403 L312 399 Z"
+                  fill="var(--i-paper)"
+                  stroke="var(--i-detail)"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <g fill="var(--i-butter)">
+                  <circle cx="348" cy="462" r="5" />
+                  <circle cx="392" cy="472" r="4" />
+                  <circle cx="450" cy="470" r="5" />
+                  <circle cx="494" cy="458" r="4" />
+                </g>
+                <g fill="var(--i-paper)">
+                  <circle cx="370" cy="448" r="3.5" />
+                  <circle cx="424" cy="458" r="3.5" />
+                  <circle cx="470" cy="448" r="3.5" />
+                </g>
+
+                <!-- 上层：奶油 -->
+                <path
+                  d="M352 304 L352 372 C352 392 488 392 488 372 L488 304 Z"
+                  fill="var(--i-paper)"
+                  stroke="var(--i-detail)"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+                <ellipse cx="420" cy="304" rx="68" ry="14" fill="var(--i-paper)" stroke="var(--i-detail)" stroke-width="4" />
+                <g fill="var(--i-tomato)">
+                  <circle cx="369" cy="338" r="4.2" />
+                  <circle cx="390" cy="338" r="4.2" />
+                  <circle cx="411" cy="338" r="4.2" />
+                  <circle cx="432" cy="338" r="4.2" />
+                  <circle cx="453" cy="338" r="4.2" />
+                  <circle cx="474" cy="338" r="4.2" />
+                </g>
+                <path
+                  d="M357 358 C371 366 385 350 399 358 C413 366 427 350 441 358 C455 366 469 350 483 358"
+                  fill="none"
+                  stroke="var(--i-olive)"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                />
+              </g>
+
+              <!-- 六支蜡烛：金色 3、1 + 四支条纹细烛 -->
+              <g id="candles">
+                <g class="candle" data-candle="0" data-tip="399,254">
+                  <line x1="399" y1="266" x2="399" y2="254" stroke="var(--i-wick)" stroke-width="3" stroke-linecap="round" />
+                  <text
+                    x="399"
+                    y="300"
+                    text-anchor="middle"
+                    font-family="Georgia, 'Times New Roman', serif"
+                    font-weight="700"
+                    font-size="52"
+                    fill="var(--i-butter)"
+                    stroke="var(--i-detail)"
+                    stroke-width="5"
+                    paint-order="stroke"
+                    stroke-linejoin="round"
+                  >
+                    3
+                  </text>
+                  <g class="flame" transform="translate(399 254) scale(1.12)">
+                    <circle class="flame__glow" r="30" fill="var(--i-butter)" />
+                    <g class="flame__body">
+                      <path d="M0 2 C-10 -8 -8 -22 0 -36 C8 -22 10 -8 0 2 Z" fill="var(--i-flame)" />
+                      <path d="M0 0 C-5 -5 -4 -13 0 -20 C4 -13 5 -5 0 0 Z" fill="var(--i-flame-core)" />
+                    </g>
+                  </g>
+                  <g class="smoke" transform="translate(399 250)">
+                    <path
+                      class="smoke__p"
+                      pathLength="100"
+                      d="M0 0 C-6 -14 6 -26 0 -40 C-6 -54 4 -62 0 -78"
+                      fill="none"
+                      stroke="var(--i-smoke)"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+
+                <g class="candle" data-candle="1" data-tip="441,254">
+                  <line x1="441" y1="266" x2="441" y2="254" stroke="var(--i-wick)" stroke-width="3" stroke-linecap="round" />
+                  <text
+                    x="441"
+                    y="300"
+                    text-anchor="middle"
+                    font-family="Georgia, 'Times New Roman', serif"
+                    font-weight="700"
+                    font-size="52"
+                    fill="var(--i-butter)"
+                    stroke="var(--i-detail)"
+                    stroke-width="5"
+                    paint-order="stroke"
+                    stroke-linejoin="round"
+                  >
+                    1
+                  </text>
+                  <g class="flame" transform="translate(441 254) scale(1.12)">
+                    <circle class="flame__glow" r="30" fill="var(--i-butter)" />
+                    <g class="flame__body">
+                      <path d="M0 2 C-10 -8 -8 -22 0 -36 C8 -22 10 -8 0 2 Z" fill="var(--i-flame)" />
+                      <path d="M0 0 C-5 -5 -4 -13 0 -20 C4 -13 5 -5 0 0 Z" fill="var(--i-flame-core)" />
+                    </g>
+                  </g>
+                  <g class="smoke" transform="translate(441 250)">
+                    <path
+                      class="smoke__p"
+                      pathLength="100"
+                      d="M0 0 C-6 -14 6 -26 0 -40 C-6 -54 4 -62 0 -78"
+                      fill="none"
+                      stroke="var(--i-smoke)"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+
+                <g class="candle" data-candle="2" data-tip="360,249">
+                  <rect
+                    x="356.5"
+                    y="256"
+                    width="7"
+                    height="44"
+                    rx="3.5"
+                    fill="url(#stripe)"
+                    stroke="var(--i-detail)"
+                    stroke-width="3"
+                  />
+                  <line x1="360" y1="256" x2="360" y2="249" stroke="var(--i-wick)" stroke-width="3" stroke-linecap="round" />
+                  <g class="flame" transform="translate(360 249)">
+                    <circle class="flame__glow" r="26" fill="var(--i-butter)" />
+                    <g class="flame__body">
+                      <path d="M0 2 C-9 -7 -7 -20 0 -32 C7 -20 9 -7 0 2 Z" fill="var(--i-flame)" />
+                      <path d="M0 0 C-4.5 -4.5 -3.5 -11 0 -17 C3.5 -11 4.5 -4.5 0 0 Z" fill="var(--i-flame-core)" />
+                    </g>
+                  </g>
+                  <g class="smoke" transform="translate(360 245)">
+                    <path
+                      class="smoke__p"
+                      pathLength="100"
+                      d="M0 0 C-6 -14 6 -26 0 -40 C-6 -54 4 -62 0 -76"
+                      fill="none"
+                      stroke="var(--i-smoke)"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+
+                <g class="candle" data-candle="3" data-tip="373,244">
+                  <rect
+                    x="369.5"
+                    y="251"
+                    width="7"
+                    height="49"
+                    rx="3.5"
+                    fill="url(#stripe)"
+                    stroke="var(--i-detail)"
+                    stroke-width="3"
+                  />
+                  <line x1="373" y1="251" x2="373" y2="244" stroke="var(--i-wick)" stroke-width="3" stroke-linecap="round" />
+                  <g class="flame" transform="translate(373 244)">
+                    <circle class="flame__glow" r="26" fill="var(--i-butter)" />
+                    <g class="flame__body">
+                      <path d="M0 2 C-9 -7 -7 -20 0 -32 C7 -20 9 -7 0 2 Z" fill="var(--i-flame)" />
+                      <path d="M0 0 C-4.5 -4.5 -3.5 -11 0 -17 C3.5 -11 4.5 -4.5 0 0 Z" fill="var(--i-flame-core)" />
+                    </g>
+                  </g>
+                  <g class="smoke" transform="translate(373 240)">
+                    <path
+                      class="smoke__p"
+                      pathLength="100"
+                      d="M0 0 C-6 -14 6 -26 0 -40 C-6 -54 4 -62 0 -76"
+                      fill="none"
+                      stroke="var(--i-smoke)"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+
+                <g class="candle" data-candle="4" data-tip="466,246">
+                  <rect
+                    x="462.5"
+                    y="253"
+                    width="7"
+                    height="47"
+                    rx="3.5"
+                    fill="url(#stripe)"
+                    stroke="var(--i-detail)"
+                    stroke-width="3"
+                  />
+                  <line x1="466" y1="253" x2="466" y2="246" stroke="var(--i-wick)" stroke-width="3" stroke-linecap="round" />
+                  <g class="flame" transform="translate(466 246)">
+                    <circle class="flame__glow" r="26" fill="var(--i-butter)" />
+                    <g class="flame__body">
+                      <path d="M0 2 C-9 -7 -7 -20 0 -32 C7 -20 9 -7 0 2 Z" fill="var(--i-flame)" />
+                      <path d="M0 0 C-4.5 -4.5 -3.5 -11 0 -17 C3.5 -11 4.5 -4.5 0 0 Z" fill="var(--i-flame-core)" />
+                    </g>
+                  </g>
+                  <g class="smoke" transform="translate(466 242)">
+                    <path
+                      class="smoke__p"
+                      pathLength="100"
+                      d="M0 0 C-6 -14 6 -26 0 -40 C-6 -54 4 -62 0 -76"
+                      fill="none"
+                      stroke="var(--i-smoke)"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+
+                <g class="candle" data-candle="5" data-tip="478,251">
+                  <rect
+                    x="474.5"
+                    y="258"
+                    width="7"
+                    height="42"
+                    rx="3.5"
+                    fill="url(#stripe)"
+                    stroke="var(--i-detail)"
+                    stroke-width="3"
+                  />
+                  <line x1="478" y1="258" x2="478" y2="251" stroke="var(--i-wick)" stroke-width="3" stroke-linecap="round" />
+                  <g class="flame" transform="translate(478 251)">
+                    <circle class="flame__glow" r="26" fill="var(--i-butter)" />
+                    <g class="flame__body">
+                      <path d="M0 2 C-9 -7 -7 -20 0 -32 C7 -20 9 -7 0 2 Z" fill="var(--i-flame)" />
+                      <path d="M0 0 C-4.5 -4.5 -3.5 -11 0 -17 C3.5 -11 4.5 -4.5 0 0 Z" fill="var(--i-flame-core)" />
+                    </g>
+                  </g>
+                  <g class="smoke" transform="translate(478 247)">
+                    <path
+                      class="smoke__p"
+                      pathLength="100"
+                      d="M0 0 C-6 -14 6 -26 0 -40 C-6 -54 4 -62 0 -76"
+                      fill="none"
+                      stroke="var(--i-smoke)"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+              </g>
+
+              <!-- 玻璃杯 -->
+              <g id="glass">
+                <path
+                  d="M606 382 L662 382 L653 450 C652 458 616 458 615 450 Z"
+                  fill="var(--i-glass)"
+                  stroke="var(--i-line)"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                />
+                <path d="M612 408 L656 408 L651 448 C650 453 618 453 617 448 Z" fill="var(--i-butter)" />
+                <ellipse cx="634" cy="382" rx="28" ry="7" fill="var(--i-paper)" stroke="var(--i-line)" stroke-width="4" />
+                <path
+                  d="M620 394 C618 410 620 424 624 436"
+                  fill="none"
+                  stroke="var(--i-paper)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+              </g>
+
+              <!-- 威尼斯明信片 -->
+              <g
+                id="postcard"
+                class="hit"
+                role="button"
+                tabindex="0"
+                aria-label="威尼斯明信片：抽出来看看"
+                transform="rotate(-6 770 514)"
+              >
+                <rect
+                  x="676"
+                  y="452"
+                  width="190"
+                  height="124"
+                  rx="4"
+                  fill="var(--i-paper)"
+                  stroke="var(--i-line)"
+                  stroke-width="5"
+                />
+                <g transform="translate(686 462)">
+                  <rect width="112" height="104" rx="2" fill="var(--i-sky)" />
+                  <circle cx="86" cy="26" r="14" fill="var(--i-tomato)" />
+                  <rect y="64" width="112" height="40" fill="var(--i-olive)" />
+                  <path d="M0 64 H112" stroke="var(--i-line)" stroke-width="3" />
+                  <path d="M22 64 C30 34 62 34 70 64" fill="none" stroke="var(--i-line)" stroke-width="5" />
+                  <path d="M34 64 C40 46 52 46 58 64" fill="none" stroke="var(--i-line)" stroke-width="3" />
+                  <path d="M14 84 C30 92 46 92 62 84 L58 78 C46 84 30 84 18 78 Z" fill="var(--i-line)" />
+                  <line x1="48" y1="84" x2="56" y2="62" stroke="var(--i-line)" stroke-width="2.5" />
+                  <g stroke="var(--i-paper)" stroke-width="2" opacity="0.7" fill="none">
+                    <path d="M72 78 H100 M72 86 H96 M72 94 H102" />
+                  </g>
+                  <text x="8" y="100" font-family="'Space Mono', monospace" font-size="11" fill="var(--i-paper)">
+                    VENEZIA
+                  </text>
+                </g>
+                <rect x="814" y="462" width="38" height="44" fill="var(--i-tomato)" stroke="var(--i-line)" stroke-width="2.5" />
+                <path
+                  d="M833 470 l3 7 7.5 1 -5.5 5 1.5 7.5 -6.5 -3.6 -6.5 3.6 1.5 -7.5 -5.5 -5 7.5 -1 Z"
+                  fill="var(--i-paper)"
+                />
+                <circle cx="826" cy="484" r="17" fill="none" stroke="var(--i-line)" stroke-width="2" opacity="0.5" />
+                <circle cx="826" cy="484" r="11" fill="none" stroke="var(--i-line)" stroke-width="2" opacity="0.5" />
+                <g stroke="var(--i-line)" stroke-width="2.5" opacity="0.55" stroke-linecap="round">
+                  <path d="M812 520 H860 M812 532 H846 M812 544 H856" />
+                </g>
+              </g>
+
+              <!-- 印刷规矩线与图注 -->
+              <g stroke="var(--i-line)" stroke-width="2.5" opacity="0.4" stroke-linecap="round">
+                <path d="M26 18 V34 M18 26 H34" />
+                <path d="M874 18 V34 M866 26 H882" />
+                <path d="M26 586 V602 M18 594 H34" />
+                <path d="M874 586 V602 M866 594 H882" />
+              </g>
+              <text x="46" y="601" font-family="'Space Mono', monospace" font-size="12" fill="var(--i-soft)" letter-spacing="1">
+                FIG. 01 — 一张桌子上的三十一岁
+              </text>
+
+              <!-- 夜间暖光 -->
+              <ellipse class="pool" cx="420" cy="440" rx="380" ry="160" fill="url(#poolGrad)" />
+
+              <!-- 擦火柴时移动的火柴 -->
+              <g id="match" aria-hidden="true" opacity="0">
+                <rect
+                  x="-42"
+                  y="-3.5"
+                  width="42"
+                  height="7"
+                  rx="3.5"
+                  fill="var(--i-butter)"
+                  stroke="var(--i-line)"
+                  stroke-width="2.5"
+                />
+                <circle cx="0" cy="0" r="5.5" fill="var(--i-tomato)" stroke="var(--i-line)" stroke-width="2.5" />
+                <g class="match__flame">
+                  <path d="M0 -5 C-7 -12 -6 -22 0 -32 C6 -22 7 -12 0 -5 Z" fill="var(--i-flame)" />
+                  <path d="M0 -8 C-3 -12 -2 -17 0 -21 C2 -17 3 -12 0 -8 Z" fill="var(--i-flame-core)" />
+                </g>
+              </g>
             </svg>
-            <span class="portal__content">
-              <span class="portal__label">翻开下一页</span>
-              <svg class="portal__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 4.5v14M6.2 12.8 12 18.6l5.8-5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+            <div class="still__fx" id="stillFx" aria-hidden="true"></div>
+
+            <div class="wish-note" id="wishNote" aria-hidden="true">
+              <span class="wish-note__text">好了吗？</span>
+              <span class="wish-note__sub">在心里说就好</span>
+              <svg class="wish-note__arrow" viewBox="0 0 120 84" fill="none" aria-hidden="true">
+                <path
+                  d="M6 4 C30 22 62 40 98 66"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-dasharray="1 7"
+                />
+                <path
+                  d="M83 63 L100 67 L91 52"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
               </svg>
-            </span>
-          </button>
+            </div>
+
+            <button class="marker" type="button" data-mark="1" style="--x: 13.3%; --y: 73.9%" aria-label="注释 1：火柴">
+              1
+            </button>
+            <button class="marker" type="button" data-mark="2" style="--x: 33.3%; --y: 53.2%" aria-label="注释 2：许愿">
+              2
+            </button>
+            <button class="marker" type="button" data-mark="3" style="--x: 46.7%; --y: 32.3%" aria-label="注释 3：吹灭">
+              3
+            </button>
+            <button class="marker" type="button" data-mark="4" style="--x: 93.1%; --y: 69.4%" aria-label="注释 4：明信片">
+              4
+            </button>
+            <button class="marker" type="button" data-mark="5" style="--x: 70%; --y: 92%" aria-label="注释 5：尾注">
+              5
+            </button>
+          </figure>
+
+          <aside class="notes" aria-label="图解注释">
+            <div class="notes__head">
+              <span class="notes__label">图解</span>
+              <span class="notes__rule" aria-hidden="true"></span>
+              <span class="notes__en">Legend</span>
+            </div>
+
+            <ol class="notes__list">
+              <li class="note" data-note="1">
+                <div class="note__row">
+                  <span class="note__no">01</span>
+                  <h3 class="note__title">火柴 <em>Match</em></h3>
+                  <span class="note__state" aria-hidden="true"></span>
+                </div>
+                <div class="note__body">
+                  <p>先擦一根火柴。桌上六支蜡烛：金色的 <b>3</b> 和 <b>1</b>，再加四支细的。</p>
+                  <div class="note__actions">
+                    <button class="btn" type="button" data-action="strike">擦火柴 <span class="btn__arrow">→</span></button>
+                  </div>
+                </div>
+              </li>
+
+              <li class="note" data-note="2">
+                <div class="note__row">
+                  <span class="note__no">02</span>
+                  <h3 class="note__title">许愿 <em>Make a wish</em></h3>
+                  <span class="note__state" aria-hidden="true"></span>
+                </div>
+                <div class="note__body">
+                  <p>对着烛火许个愿。不用说出来，星星听得见。</p>
+                  <div class="note__actions">
+                    <button class="btn" type="button" data-action="wish">许好了 <span class="btn__arrow">→</span></button>
+                  </div>
+                </div>
+              </li>
+
+              <li class="note" data-note="3">
+                <div class="note__row">
+                  <span class="note__no">03</span>
+                  <h3 class="note__title">吹灭 <em>Blow out</em></h3>
+                  <span class="note__state" aria-hidden="true"></span>
+                </div>
+                <div class="note__body">
+                  <p>深吸一口气，呼呼——吹灭它们。或者点一下屏幕，也可以直接吹。</p>
+                  <div class="note__actions">
+                    <button class="btn" type="button" data-action="blow">点这里吹灭 <span class="btn__arrow">→</span></button>
+                    <button class="btn btn--text" type="button" id="micBtn">用麦克风吹</button>
+                  </div>
+                  <p class="note__msg" id="micMsg" hidden></p>
+                </div>
+              </li>
+
+              <li class="note" data-note="4">
+                <div class="note__row">
+                  <span class="note__no">04</span>
+                  <h3 class="note__title">明信片 <em>Postcard</em></h3>
+                  <span class="note__state" aria-hidden="true"></span>
+                </div>
+                <div class="note__body">
+                  <p>桌上那张威尼斯来的明信片，翻过来看看。</p>
+                  <div class="note__actions">
+                    <button class="btn" type="button" data-action="extract">抽出来看看 <span class="btn__arrow">→</span></button>
+                  </div>
+                </div>
+              </li>
+
+              <li class="note" data-note="5">
+                <div class="note__row">
+                  <span class="note__no">05</span>
+                  <h3 class="note__title">尾注 <em>Colophon</em></h3>
+                  <span class="note__state" aria-hidden="true"></span>
+                </div>
+                <div class="note__body">
+                  <p>最后，是写给你的几句话。</p>
+                  <div class="note__actions">
+                    <button class="btn" type="button" data-action="finale">翻到封底 <span class="btn__arrow">→</span></button>
+                  </div>
+                </div>
+              </li>
+            </ol>
+
+            <p class="notes__foot">按编号依次完成五件小事。<br />也可以直接点画面里的物件。</p>
+          </aside>
         </div>
       </section>
 
-      <div class="loader" id="loader" role="status" aria-live="polite">
-        <div class="loader__inner">
-          <div class="loader__star" aria-hidden="true"></div>
-          <p>正在翻开故事书…</p>
-        </div>
-      </div>
+      <footer class="folio">
+        <span class="folio__left">家琅特辑 · No. 31 — 吹灭之前</span>
+        <span class="folio__center">P. <span id="pageNo">01</span> — <span id="stepLabel">点火</span></span>
+        <span class="folio__right">2026 · 冬</span>
+      </footer>
+    </main>
 
-      <div class="bottom-ui is-hidden" id="bottom-ui">
-        <div class="hint" id="hint" aria-live="polite"></div>
-        <div class="mic" id="mic" aria-hidden="true">
-          <span class="mic__label">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 0 0 3.2-3.2V6.2a3.2 3.2 0 0 0-6.4 0V12a3.2 3.2 0 0 0 3.2 3.2zM6.2 11.6a5.8 5.8 0 0 0 11.6 0M12 17.4V21M8.8 21h6.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" /></svg>
-            呼呼吹气
-          </span>
-          <span class="mic__track"><i id="mic-fill"></i></span>
+    <!-- ───────────── 彩蛋：明信片展开成照片专题 ───────────── -->
+    <section class="spread spread--photo" id="photoSpread" aria-hidden="true" aria-label="彩蛋：威尼斯明信片">
+      <header class="masthead masthead--spread">
+        <div class="masthead__left">
+          <span class="masthead__brand">彩蛋</span>
+          <span class="masthead__no">Postcard from Venice</span>
         </div>
-        <div class="act" id="act">
-          <span class="act__num" id="act-num">Ⅰ</span>
-          <span class="act__rule"></span>
-          <span class="act__name" id="act-name">许个愿</span>
-          <span class="act__total">/ Ⅳ</span>
-        </div>
-      </div>
+        <div class="masthead__right"><span class="masthead__no">04 / 05</span></div>
+      </header>
 
-      <section class="finale" id="finale" aria-hidden="true">
-        <div class="finale__plate">
-          <p class="finale__kicker" aria-hidden="true">The End</p>
-          <p class="finale__quote">
-            <span>故事翻到第三十一章，生日快乐呀。</span>
-            <em>愿你往后的每一页，都有光、有糖、有好梦。</em>
+      <div class="photo-spread">
+        <div class="photo-spread__text">
+          <div class="lead__kicker">
+            <span class="kicker__cn">彩蛋</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span class="kicker__en">The Postcard</span>
+          </div>
+          <h2 class="photo-spread__title">翻过来，<br />是威尼斯。</h2>
+          <p class="photo-spread__lede">
+            桌上那张明信片，其实是我们。把手放上去拨一拨——油墨点会散开，再自己慢慢走回来。
           </p>
-          <div class="finale__meta">
-            <i></i>
-            <span>未完待续 · 每年都为你写新的一章</span>
-            <i></i>
+          <div class="photo-spread__caption">
+            <span class="cap__label">Venice, Italy</span>
+            <p>我们一年见不了几次，所以每次见面，都值得印成跨页。</p>
+          </div>
+          <div class="photo-spread__actions">
+            <button class="btn" type="button" data-action="finale">看完了，翻到封底 <span class="btn__arrow">→</span></button>
+            <button class="btn btn--text" type="button" data-action="scatter">再散一次</button>
           </div>
         </div>
-        <div class="finale__actions">
-          <button id="replay-btn" class="btn btn--ghost finale__replay" type="button">再读一遍</button>
-        </div>
-      </section>
 
-      <div class="toast" id="toast" role="status"></div>
-    </div>
+        <figure class="photo">
+          <div class="photo__paper">
+            <canvas id="photoCanvas" aria-label="由油墨点组成的威尼斯合照"></canvas>
+            <div class="photo__grain" aria-hidden="true"></div>
+            <span class="photo__crop photo__crop--tl" aria-hidden="true"></span>
+            <span class="photo__crop photo__crop--tr" aria-hidden="true"></span>
+            <span class="photo__crop photo__crop--bl" aria-hidden="true"></span>
+            <span class="photo__crop photo__crop--br" aria-hidden="true"></span>
+          </div>
+          <figcaption class="photo__meta">
+            <span>FIG. 02 — VENEZIA, 2026</span>
+            <span>INK DOTS × <span id="dotCount">—</span></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <footer class="folio folio--spread">
+        <span class="folio__left">家琅特辑 · No. 31 — 吹灭之前</span>
+        <span class="folio__right">用手拨一拨那些墨点</span>
+      </footer>
+    </section>
+
+    <!-- ───────────── 封底：编者按与版权页 ───────────── -->
+    <section class="spread spread--back" id="backCover" aria-hidden="true" aria-label="封底：生日快乐，家琅">
+      <header class="masthead masthead--spread">
+        <div class="masthead__left">
+          <span class="masthead__brand">封底</span>
+          <span class="masthead__no">Back Cover</span>
+        </div>
+        <div class="masthead__right"><span class="masthead__no">05 / 05</span></div>
+      </header>
+
+      <div class="back">
+        <div class="back__main">
+          <div class="lead__kicker">
+            <span class="kicker__cn">编者按</span>
+            <span class="kicker__rule" aria-hidden="true"></span>
+            <span class="kicker__en">A Note from the Editor</span>
+          </div>
+          <h2 class="back__title">生日快乐，<br />家琅。</h2>
+          <div class="back__blessing">
+            <p>三十一岁，愿你：</p>
+            <p>想吃的都吃得上，想见的都见得着；</p>
+            <p>许的愿不用太大声，也能实现。</p>
+            <p class="back__extra">还有——下一次见面，别隔太久。</p>
+          </div>
+          <div class="back__actions">
+            <button class="btn" type="button" data-action="reset">再看一遍 <span class="btn__arrow">↺</span></button>
+          </div>
+        </div>
+
+        <aside class="colophon">
+          <div class="colophon__num" aria-hidden="true">31</div>
+          <dl class="colophon__list">
+            <div><dt>刊名</dt><dd>《吹灭之前》Before the Blow</dd></div>
+            <div><dt>期号</dt><dd>家琅特辑 · No. 31 · 2026 年 12 月</dd></div>
+            <div><dt>印数</dt><dd>仅印一册 · 非卖品</dd></div>
+            <div><dt>油墨</dt><dd>番茄红 / 橄榄绿 / 黄油 / 墨</dd></div>
+            <div><dt>纸张</dt><dd>奶油纸，加一点点星光</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <footer class="folio folio--spread">
+        <span class="folio__left">© 2026 家琅特辑</span>
+        <span class="folio__right">完</span>
+      </footer>
+    </section>
 
     <script type="module" src="/src/main.js"></script>
   </body>
