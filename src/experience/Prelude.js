@@ -146,10 +146,10 @@ export class Prelude {
             float cloud = smoothstep(0.18, 0.7, n);
             float r = length((vUv - vec2(0.5, 0.52)) * vec2(1.3, 1.0));
             float mask = smoothstep(0.8, 0.08, r);
-            vec3 deep = vec3(0.12, 0.28, 0.5);
-            vec3 hot = vec3(0.55, 0.82, 1.0);
+            vec3 deep = vec3(0.10, 0.16, 0.34);
+            vec3 hot = vec3(0.50, 0.62, 0.84);
             vec3 col = mix(deep, hot, smoothstep(0.3, 0.88, n));
-            col += vec3(0.3, 0.24, 0.14) * smoothstep(0.66, 0.95, n);
+            col += vec3(0.34, 0.25, 0.13) * smoothstep(0.66, 0.95, n);
             float a = cloud * mask * uBase * uOpacity;
             gl_FragColor = vec4(col * a * 1.15, a);
           }
@@ -204,7 +204,7 @@ export class Prelude {
             float body = smoothstep(0.0, 0.5, y) * (1.0 - smoothstep(0.6, 1.0, y));
             float edge = pow(max(0.0, 1.0 - abs(x)), 2.4);
             float a = body * edge * rays * uBase * uOpacity;
-            gl_FragColor = vec4(vec3(1.0, 0.7, 0.36) * a * 1.5, a);
+            gl_FragColor = vec4(vec3(1.0, 0.78, 0.46) * a * 1.5, a);
           }
         `,
         transparent: true,
@@ -264,8 +264,8 @@ export class Prelude {
 
           float base = (halo * 0.4 * pulse + core * (0.5 + 0.28 * pulse)) * uBase * uOpacity;
           float anam = (streak * 1.15 + ghosts) * uBase * uOpacity * flareAmt;
-          vec3 col = mix(vec3(0.5, 0.8, 1.0), vec3(1.0, 0.9, 0.68), clamp(core * 1.3 + streak * 0.45 * flareAmt, 0.0, 1.0));
-          vec3 flareCol = mix(vec3(0.58, 0.84, 1.0), vec3(1.0, 0.92, 0.8), clamp(ghosts * 1.6, 0.0, 1.0));
+          vec3 col = mix(vec3(0.62, 0.74, 0.98), vec3(1.0, 0.88, 0.62), clamp(core * 1.3 + streak * 0.45 * flareAmt, 0.0, 1.0));
+          vec3 flareCol = mix(vec3(0.68, 0.78, 0.98), vec3(1.0, 0.93, 0.8), clamp(ghosts * 1.6, 0.0, 1.0));
           vec3 outc = col * base + flareCol * anam;
           gl_FragColor = vec4(outc * 2.2, base + anam);
         }
@@ -353,7 +353,7 @@ export class Prelude {
           float soft = smoothstep(1.0, 0.0, d);
           float core = smoothstep(0.42, 0.0, d);
           float a = (pow(soft, 1.7) * 0.62 + core * 0.55) * vAlpha;
-          vec3 col = mix(vec3(0.45, 0.78, 1.0), vec3(1.0, 0.86, 0.52), vTone);
+          vec3 col = mix(vec3(0.62, 0.74, 1.0), vec3(1.0, 0.84, 0.55), vTone);
           gl_FragColor = vec4(col * a * 1.85, a);
         }
       `,
@@ -454,7 +454,7 @@ export class Prelude {
             // Only luminous fragments should render; hide the rectangular plane's
             // transparent corners so they cannot appear as a dark polygon.
             if (a < 0.012) discard;
-            vec3 col = mix(vec3(0.58, 0.85, 1.0), vec3(1.0, 0.95, 0.85), clamp(head + core * trail * 0.4, 0.0, 1.0));
+            vec3 col = mix(vec3(0.72, 0.8, 1.0), vec3(1.0, 0.93, 0.8), clamp(head + core * trail * 0.4, 0.0, 1.0));
             gl_FragColor = vec4(col * a * 1.3, a);
           }
         `,
@@ -514,7 +514,7 @@ export class Prelude {
           float sx = (1.0 - x) * 9.0;
           float head = exp(-sx * sx);
           float a = ((core * 0.9 + glow) * trail + head * (core * 0.9 + glow * 1.6)) * uAlpha;
-          vec3 col = mix(vec3(0.6, 0.86, 1.0), vec3(1.0, 0.95, 0.86), clamp(head + core * trail, 0.0, 1.0));
+          vec3 col = mix(vec3(0.72, 0.8, 1.0), vec3(1.0, 0.94, 0.82), clamp(head + core * trail, 0.0, 1.0));
           gl_FragColor = vec4(col * a * 1.25, a);
         }
       `,
@@ -624,10 +624,10 @@ export class Prelude {
           vAlpha = uOpacity * smoothstep(0.0, 0.12, t) * (0.52 + 0.36 * settle)
                  * (0.3 + 0.72 * tw + 0.95 * glint) * (1.0 + 0.9 * exciteBoost);
           vHero = aHero;
-          // Rich candle-gold to amber variation across the glyph, flashing champagne on glints.
-          vec3 goldA = vec3(0.4, 0.78, 1.0);
-          vec3 goldB = vec3(1.0, 0.78, 0.36);
-          vec3 goldC = vec3(1.0, 0.96, 0.9);
+          // Storybook gold: amber to butter-gold across the glyph, flashing cream on glints.
+          vec3 goldA = vec3(1.0, 0.64, 0.4);
+          vec3 goldB = vec3(1.0, 0.84, 0.5);
+          vec3 goldC = vec3(1.0, 0.96, 0.86);
           float mixSeed = fract(aSeed * 7.31 + aTone * 0.35);
           vec3 starGold = mix(goldA, goldB, smoothstep(0.0, 0.85, mixSeed));
           vColor = mix(starGold, goldC, clamp(glint * 0.8 + aHero * 0.22 + exciteBoost * 0.35, 0.0, 1.0));
@@ -648,7 +648,7 @@ export class Prelude {
           float halo = exp(-r2 * 3.2) * (0.05 + 0.1 * vHero);
           float a = (core + rays + halo) * vAlpha;
           if (a < 0.004) discard;
-          gl_FragColor = vec4(vColor * a * 0.95, a);
+          gl_FragColor = vec4(vColor * a * 1.06, a);
         }
       `,
       transparent: true,
@@ -818,7 +818,7 @@ export class Prelude {
           float tw = 0.55 + 0.45 * sin(uTime * (1.1 + aSeed * 2.0) + aSeed * 50.0);
           gl_PointSize = clamp(aSize * uPxScale * (0.75 + 0.35 * tw), 1.0, 16.0);
           vAlpha = uOpacity * (0.35 + 0.65 * tw);
-          vColor = mix(vec3(0.5, 0.82, 1.0), vec3(1.0, 0.86, 0.6), aTone);
+          vColor = mix(vec3(0.72, 0.8, 1.0), vec3(1.0, 0.84, 0.56), aTone);
         }
       `,
       fragmentShader: /* glsl */ `
@@ -877,7 +877,7 @@ export class Prelude {
           float inner = smoothstep(uRadius, uRadius * 0.1, r) * 0.2;
           float flash = exp(-r * r * 2.4) * uFlash;
           float a = (ring * 0.95 + inner * step(0.001, uRadius)) * uAlpha + flash;
-          vec3 col = mix(vec3(0.55, 0.84, 1.0), vec3(1.0, 0.94, 0.86), clamp(ring + flash, 0.0, 1.0));
+          vec3 col = mix(vec3(0.72, 0.8, 1.0), vec3(1.0, 0.93, 0.82), clamp(ring + flash, 0.0, 1.0));
           gl_FragColor = vec4(col * a, a);
         }
       `,
@@ -918,7 +918,7 @@ export class Prelude {
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     ctx.clearRect(0, 0, W, H);
     const fontPx = H;
-    ctx.font = `400 ${fontPx}px "ZCOOL KuaiLe", "Noto Sans SC", sans-serif`;
+    ctx.font = `400 ${fontPx}px "Ma Shan Zheng", "LXGW WenKai", serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     // Keep in sync with .title__name { letter-spacing: 0.08em }.

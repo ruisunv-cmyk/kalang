@@ -94,7 +94,7 @@ export class UI {
   }
 
   setAct(index, name) {
-    this.actNum.textContent = String(index + 1).padStart(2, '0');
+    this.actNum.textContent = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'][index] || String(index + 1);
     this.actName.textContent = name;
     this.chapterItems.forEach((item, i) => {
       item.classList.toggle('is-active', i === index);

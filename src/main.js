@@ -9,9 +9,10 @@ async function waitForFonts() {
     const load = (spec, text) => document.fonts.load(spec, text).catch(() => null);
     await Promise.race([
       Promise.all([
-        load('400 100px "ZCOOL KuaiLe"', '家琅!生日快乐呀'),
-        load('400 24px "ZCOOL KuaiLe"', '吃蛋糕去再玩一次'),
-        load('500 16px "Noto Sans SC"', '正在撒星星糖'),
+        load('400 100px "Ma Shan Zheng"', '家琅!生日快乐呀'),
+        load('500 24px "LXGW WenKai"', '翻开下一页再读一遍未完待续'),
+        load('400 16px "LXGW WenKai"', '正在翻开故事书'),
+        load('italic 400 24px "Fraunces"', 'Once upon a time… The End'),
         document.fonts.ready,
       ]),
       new Promise((resolve) => window.setTimeout(resolve, 2400)),
@@ -63,7 +64,7 @@ async function boot() {
     }
   } catch (err) {
     console.error('[Boot] failed to gather starlight', err);
-    if (loaderText) loaderText.textContent = '星星糖撒了一地…刷新一下再试试';
+    if (loaderText) loaderText.textContent = '故事书被风吹乱了…刷新一下再试试';
   }
 
   // Handy for debugging and for automated visual checks.

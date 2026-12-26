@@ -11,9 +11,9 @@ const FilmShader = {
     tDiffuse: { value: null },
     uTime: { value: 0 },
     uFade: { value: 1 },
-    uGrain: { value: 0.02 },
+    uGrain: { value: 0.024 },
     uVignette: { value: 1.0 },
-    uWarmth: { value: 0.55 },
+    uWarmth: { value: 0.5 },
   },
   vertexShader: /* glsl */ `
     varying vec2 vUv;
@@ -46,10 +46,10 @@ const FilmShader = {
       if (col.r != col.r || col.g != col.g || col.b != col.b || abs(col.r) > 1e4 || abs(col.g) > 1e4 || abs(col.b) > 1e4) col = vec3(0.0);
       col = clamp(col, vec3(0.0), vec3(64.0));
 
-      // Warm cinematic grade: amber in the shadows, cream in the highlights.
+      // Storybook grade: indigo in the shadows, warm cream in the highlights.
       float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
-      vec3 shadowTint = vec3(0.034, 0.014, 0.004);
-      vec3 highlightTint = vec3(1.0, 0.975, 0.93);
+      vec3 shadowTint = vec3(0.014, 0.02, 0.045);
+      vec3 highlightTint = vec3(1.0, 0.975, 0.91);
       col += shadowTint * (1.0 - smoothstep(0.0, 0.35, luma)) * uWarmth * 0.5;
       col *= mix(vec3(1.0), highlightTint, smoothstep(0.35, 1.2, luma) * uWarmth);
 

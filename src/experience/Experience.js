@@ -38,7 +38,7 @@ export class Experience {
       stencil: false,
       depth: true,
     });
-    this.renderer.setClearColor(0x0b1526, 1);
+    this.renderer.setClearColor(0x17233b, 1);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
@@ -269,7 +269,7 @@ export class Experience {
       this.memoryTime = 0;
       this.ui.setAct(mode === 'memory' ? 2 : 3, mode === 'memory' ? '彩蛋来啦' : '生日快乐');
       if (mode === 'memory') {
-        this.ui.setHint('铛铛！请你看照片');
+        this.ui.setHint('铛铛！翻到彩蛋这一页啦');
         this.memoryHintShown = true;
         this._setMood({ glow: 0.7, warmth: 0.62, mode: 1, bloom: 0.55 });
       } else {
@@ -442,7 +442,7 @@ export class Experience {
           }
         } else {
           if (this.ui && this.phase !== 'landing') {
-            this.ui.showToast('麦克风请假啦～点一下屏幕就能吹蜡烛！', 4600);
+            this.ui.showToast('麦克风请假啦～点一下屏幕也能吹蜡烛', 4600);
           }
           if (this.phase === 'blow' && this.extinguishT < 0) {
             this._refreshBlowHint();
@@ -459,11 +459,11 @@ export class Experience {
     if (!this.ui) return;
     if (this.micAvailable) {
       this.ui.setHint(
-        '深吸一口气，呼呼吹蜡烛～<small>或者点一下屏幕，也能吹灭哦</small>',
+        '深吸一口气，呼呼——吹灭蜡烛<small>或者点一下屏幕，也能吹灭哦</small>',
       );
     } else {
       this.ui.setHint(
-        '点一下屏幕，蜡烛就灭啦<small>不开麦克风也可以玩</small>',
+        '点一下屏幕，吹灭蜡烛吧<small>不开麦克风也可以玩</small>',
       );
     }
   }
@@ -568,7 +568,7 @@ export class Experience {
       this.ui.setBottomVisible(true);
       this.ui.setAct(2, '彩蛋来啦');
       this.ui.showMic(false);
-      this.ui.setHint('铛铛！请你看照片', { delay: 1900 });
+      this.ui.setHint('铛铛！翻到彩蛋这一页啦', { delay: 1900 });
     }
     this._setMood({ glow: 0.7, warmth: 0.62, mode: 1, bloom: 0.55 });
   }
@@ -765,7 +765,7 @@ export class Experience {
         if (!this.wishHintShown && this.stateTime >= WISH_HINT_AT) {
           this.wishHintShown = true;
           if (this.ui) {
-            this.ui.setHint('快许愿！不灵不要钱～');
+            this.ui.setHint('快许个愿，星星都在偷听');
           }
         }
         if (this.wishHintShown && this.stateTime >= WISH_HINT_UNTIL && this.ui) {

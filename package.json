@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Happy Birthday 家琅 — a cinematic black-and-gold birthday card for kalang.space",
+  "description": "Happy Birthday 家琅 — a whimsical storybook birthday card for kalang.space",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

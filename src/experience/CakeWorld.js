@@ -611,7 +611,7 @@ export class CakeWorld {
     this.haloTexture = makeHaloTexture();
     this.candleTexture = makeCandleTexture({ spacing: 54, width: 3.2 });
     this.champagneCandleTexture = makeCandleTexture({
-      stops: ['#5aaae8', '#e3f4ff', '#b8e1ff', '#4b95d6'],
+      stops: ['#d9704a', '#fbe9d6', '#f3c3a4', '#c25c3c'],
       spacing: 38,
       width: 3.4,
     });
@@ -632,23 +632,23 @@ export class CakeWorld {
   /* --------------------------- lights --------------------------- */
 
   _buildLights() {
-    this.hemi = new THREE.HemisphereLight(0xffd7a8, 0x120803, 0.24);
+    this.hemi = new THREE.HemisphereLight(0xffe2c0, 0x1a1426, 0.26);
     this.group.add(this.hemi);
 
-    // Warm key from front-right, orange rim from behind-left, amber kicker from behind-right.
-    this.keyLight = new THREE.PointLight(0xffd3a4, 25, 32, 2);
+    // Warm cream key from front-right, terracotta rim from behind-left, amber kicker from behind-right.
+    this.keyLight = new THREE.PointLight(0xffe0b8, 25, 32, 2);
     this.keyLight.position.set(4.8, 4.8, 6.0);
     this.group.add(this.keyLight);
 
-    this.rimLight = new THREE.PointLight(0xff7a2c, 24, 26, 2);
+    this.rimLight = new THREE.PointLight(0xe8743c, 22, 26, 2);
     this.rimLight.position.set(-4.8, 2.4, -4.6);
     this.group.add(this.rimLight);
 
-    this.rimLight2 = new THREE.PointLight(0xffab5e, 18, 26, 2);
+    this.rimLight2 = new THREE.PointLight(0xffb066, 16, 26, 2);
     this.rimLight2.position.set(4.6, 1.9, -4.8);
     this.group.add(this.rimLight2);
 
-    this.fillLight = new THREE.PointLight(0xffe2c4, 13, 22, 2);
+    this.fillLight = new THREE.PointLight(0xfff0dc, 12, 22, 2);
     this.fillLight.position.set(-3.6, 0.9, 5.2);
     this.group.add(this.fillLight);
 
@@ -665,9 +665,9 @@ export class CakeWorld {
 
   _buildMaterials() {
     const darkMap = makeSurfaceTexture({
-      base: '#a9d7f5',
-      light: '#dcf0ff',
-      dark: '#6ea8d4',
+      base: '#e2a27c',
+      light: '#f8d2b0',
+      dark: '#bf7a55',
       seed: 11,
       count: 11000,
       repeat: [3, 2],

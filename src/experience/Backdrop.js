@@ -12,10 +12,10 @@ export function createStudioEnvironment(renderer) {
   const ctx = canvas.getContext('2d');
 
   const bg = ctx.createLinearGradient(0, 0, 0, 256);
-  bg.addColorStop(0, '#0a1422');
-  bg.addColorStop(0.45, '#132c4a');
-  bg.addColorStop(0.62, '#1d4063');
-  bg.addColorStop(1, '#0c1728');
+  bg.addColorStop(0, '#101b30');
+  bg.addColorStop(0.45, '#182a47');
+  bg.addColorStop(0.62, '#243a5a');
+  bg.addColorStop(1, '#111c30');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 512, 256);
 
@@ -26,31 +26,31 @@ export function createStudioEnvironment(renderer) {
     ctx.fillRect(0, 0, 512, 256);
   };
 
-  // Big softbox on the left, a hotter strip light on the right, and two small rim lights.
+  // Big softbox on the left (cream), a hotter gold strip on the right, and two small rim lights.
   blob(125, 105, 130, [
-    [0, 'rgba(210, 235, 255, 0.95)'],
-    [0.25, 'rgba(115, 192, 255, 0.6)'],
-    [1, 'rgba(80, 165, 255, 0)'],
+    [0, 'rgba(255, 242, 214, 0.95)'],
+    [0.25, 'rgba(255, 214, 150, 0.58)'],
+    [1, 'rgba(232, 181, 90, 0)'],
   ]);
   blob(380, 75, 95, [
-    [0, 'rgba(255, 240, 214, 1)'],
-    [0.2, 'rgba(255, 214, 120, 0.65)'],
-    [1, 'rgba(80, 165, 255, 0)'],
+    [0, 'rgba(255, 247, 228, 1)'],
+    [0.2, 'rgba(232, 181, 90, 0.66)'],
+    [1, 'rgba(232, 181, 90, 0)'],
   ]);
   blob(255, 170, 60, [
-    [0, 'rgba(255, 206, 102, 0.65)'],
-    [1, 'rgba(255, 180, 70, 0)'],
+    [0, 'rgba(226, 140, 96, 0.5)'],
+    [1, 'rgba(217, 112, 74, 0)'],
   ]);
   blob(460, 190, 80, [
-    [0, 'rgba(120, 195, 255, 0.5)'],
-    [1, 'rgba(90, 170, 255, 0)'],
+    [0, 'rgba(170, 200, 222, 0.42)'],
+    [1, 'rgba(140, 175, 205, 0)'],
   ]);
 
   // A thin warm horizon streak adds a long highlight to metal.
   const streak = ctx.createLinearGradient(0, 128, 0, 150);
-  streak.addColorStop(0, 'rgba(255, 180, 90, 0)');
-  streak.addColorStop(0.5, 'rgba(255, 190, 110, 0.35)');
-  streak.addColorStop(1, 'rgba(255, 180, 90, 0)');
+  streak.addColorStop(0, 'rgba(255, 196, 120, 0)');
+  streak.addColorStop(0.5, 'rgba(255, 204, 130, 0.34)');
+  streak.addColorStop(1, 'rgba(255, 196, 120, 0)');
   ctx.fillStyle = streak;
   ctx.fillRect(0, 128, 512, 22);
 
@@ -100,8 +100,8 @@ export class Backdrop {
           vec3 dir = normalize(vDir);
           float y = dir.y;
 
-          // Deep charcoal base with a touch of warm brown near the horizon.
-          vec3 base = mix(vec3(0.006, 0.014, 0.028), vec3(0.012, 0.026, 0.048), smoothstep(-0.7, 0.8, y));
+          // Storybook indigo gouache base, a touch deeper toward the horizon.
+          vec3 base = mix(vec3(0.012, 0.020, 0.042), vec3(0.024, 0.038, 0.070), smoothstep(-0.7, 0.8, y));
 
           // The glow sits behind the subject, centered on the camera's view axis.
           vec2 c = dir.xy;
@@ -114,11 +114,12 @@ export class Backdrop {
           float n2 = fbm3(vec3(dir.xy * 5.2 + 3.7, uTime * 0.012 + 8.0));
           float nebula = smoothstep(-0.25, 0.75, n1) * 0.7 + smoothstep(0.05, 0.8, n2) * 0.3;
 
-          vec3 amber = mix(vec3(0.03, 0.075, 0.14), vec3(0.042, 0.09, 0.16), uMode);
+          // Blue-violet wash around the edges, a pool of candle-gold behind the subject.
+          vec3 amber = mix(vec3(0.055, 0.075, 0.135), vec3(0.085, 0.085, 0.125), uMode);
           vec3 col = base;
           col += amber * halo * (0.34 + 0.46 * nebula) * uWarmth;
-          col += vec3(0.08, 0.14, 0.21) * core * (0.2 + 0.14 * nebula) * uWarmth;
-          col += vec3(0.012, 0.024, 0.048) * smoothstep(0.05, -0.85, y) * uWarmth;
+          col += vec3(0.16, 0.125, 0.08) * core * (0.2 + 0.14 * nebula) * uWarmth;
+          col += vec3(0.02, 0.034, 0.062) * smoothstep(0.05, -0.85, y) * uWarmth;
 
           // Faint vignette baked into the dome.
           col *= 1.0 - 0.34 * smoothstep(0.4, 1.0, r);

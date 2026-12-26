@@ -3,50 +3,102 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b1526" />
+    <meta name="theme-color" content="#17233b" />
     <meta
       name="description"
-      content="家琅的 31 岁生日小宇宙：有蛋糕，有星星，还有一张合照！"
+      content="家琅的第三十一章：一本会发光的小故事书，有蛋糕，有星星，还有一张合照。"
     />
-    <title>家琅生日快乐！</title>
+    <title>家琅的第三十一章 · 生日快乐</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1526'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6L16 4z' fill='%237cc8ff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317233b'/%3E%3Cpath d='M16 4l2.6 9.4L28 16l-9.4 2.6L16 28l-2.6-9.4L4 16l9.4-2.6L16 4z' fill='%23ffd98a'/%3E%3C/svg%3E"
     />
-    <link rel="preload" href="/assets/zcool-kuaile.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/noto-sans-sc-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/ma-shan-zheng.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/lxgw-wenkai-500.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="app" data-phase="landing">
-      <canvas id="webgl" aria-label="草莓奶油生日蛋糕、数字蜡烛，以及由光点组成的合照"></canvas>
+      <canvas id="webgl" aria-label="一本会发光的故事书：点着蜡烛的生日蛋糕，以及由光点组成的合照"></canvas>
 
       <div class="confetti" aria-hidden="true">
-        <i class="cf cf--heart" style="--x:4%; --y:18%; --size:15px; --d:9.5s; --delay:-1.2s; --c:#7cc8ff"></i>
-        <i class="cf cf--star" style="--x:9%; --y:42%; --size:13px; --d:11s; --delay:-3.5s; --c:#ffe08a"></i>
-        <i class="cf cf--bar" style="--x:7%; --y:68%; --size:8px; --d:8.5s; --delay:-5s; --c:#ffc07a"></i>
-        <i class="cf cf--dot" style="--x:12%; --y:82%; --size:10px; --d:10.5s; --delay:-2.4s; --c:#a8e6cf"></i>
-        <i class="cf cf--heart" style="--x:6%; --y:24%; --size:18px; --d:12s; --delay:-6.5s; --c:#ffc07a"></i>
-        <i class="cf cf--star" style="--x:15%; --y:11%; --size:12px; --d:9.8s; --delay:-4.1s; --c:#7cc8ff"></i>
-        <i class="cf cf--bar" style="--x:18%; --y:91%; --size:7px; --d:11.2s; --delay:-7.2s; --c:#a8e6cf"></i>
-        <i class="cf cf--heart" style="--x:14%; --y:63%; --size:12px; --d:10.4s; --delay:-1.8s; --c:#ffe08a"></i>
-        <i class="cf cf--star" style="--x:22%; --y:78%; --size:10px; --d:9.2s; --delay:-5.5s; --c:#fff0dc"></i>
-        <i class="cf cf--dot" style="--x:5%; --y:54%; --size:9px; --d:8.8s; --delay:-2.9s; --c:#7cc8ff"></i>
-        <i class="cf cf--bar" style="--x:86%; --y:15%; --size:8px; --d:10.8s; --delay:-6.1s; --c:#ffe08a"></i>
-        <i class="cf cf--heart" style="--x:91%; --y:38%; --size:16px; --d:12.2s; --delay:-3.3s; --c:#7cc8ff"></i>
-        <i class="cf cf--star" style="--x:95%; --y:62%; --size:14px; --d:9.6s; --delay:-0.7s; --c:#ffe08a"></i>
-        <i class="cf cf--dot" style="--x:89%; --y:81%; --size:10px; --d:11.5s; --delay:-4.8s; --c:#ffc07a"></i>
-        <i class="cf cf--heart" style="--x:94%; --y:22%; --size:13px; --d:10.1s; --delay:-8.1s; --c:#ffc07a"></i>
-        <i class="cf cf--star" style="--x:85%; --y:90%; --size:11px; --d:8.7s; --delay:-2.2s; --c:#a8e6cf"></i>
-        <i class="cf cf--bar" style="--x:87%; --y:54%; --size:7px; --d:9.9s; --delay:-6.7s; --c:#7cc8ff"></i>
-        <i class="cf cf--star" style="--x:30%; --y:7%; --size:11px; --d:11.8s; --delay:-1.6s; --c:#7cc8ff"></i>
-        <i class="cf cf--dot" style="--x:68%; --y:8%; --size:9px; --d:10.3s; --delay:-5.2s; --c:#ffe08a"></i>
-        <i class="cf cf--heart" style="--x:78%; --y:6%; --size:11px; --d:9.1s; --delay:-7.7s; --c:#7cc8ff"></i>
+        <i class="cf cf--spark" style="--x:5%; --y:20%; --size:16px; --d:10.5s; --delay:-1.2s; --c:#ffd98a"></i>
+        <i class="cf cf--star5" style="--x:10%; --y:44%; --size:13px; --d:12s; --delay:-3.5s; --c:#f8eeda"></i>
+        <i class="cf cf--moon" style="--x:6%; --y:70%; --size:15px; --d:13s; --delay:-5s; --c:#ffe2a0"></i>
+        <i class="cf cf--dot" style="--x:13%; --y:84%; --size:7px; --d:11s; --delay:-2.4s; --c:#e08862"></i>
+        <i class="cf cf--leaf" style="--x:7%; --y:31%; --size:14px; --d:12.6s; --delay:-6.5s; --c:#a9c9a4"></i>
+        <i class="cf cf--spark" style="--x:16%; --y:11%; --size:12px; --d:10s; --delay:-4.1s; --c:#f8eeda"></i>
+        <i class="cf cf--star5" style="--x:19%; --y:91%; --size:11px; --d:11.8s; --delay:-7.2s; --c:#ffd98a"></i>
+        <i class="cf cf--dot" style="--x:15%; --y:62%; --size:6px; --d:10.8s; --delay:-1.8s; --c:#a9c9e6"></i>
+        <i class="cf cf--spark" style="--x:23%; --y:78%; --size:9px; --d:9.6s; --delay:-5.5s; --c:#ffd98a"></i>
+        <i class="cf cf--moon" style="--x:4%; --y:55%; --size:11px; --d:12.2s; --delay:-2.9s; --c:#f8eeda"></i>
+        <i class="cf cf--leaf" style="--x:86%; --y:15%; --size:13px; --d:11.4s; --delay:-6.1s; --c:#a9c9a4"></i>
+        <i class="cf cf--spark" style="--x:91%; --y:38%; --size:16px; --d:12.8s; --delay:-3.3s; --c:#ffd98a"></i>
+        <i class="cf cf--star5" style="--x:95%; --y:62%; --size:13px; --d:10.2s; --delay:-0.7s; --c:#f8eeda"></i>
+        <i class="cf cf--dot" style="--x:89%; --y:82%; --size:7px; --d:11.9s; --delay:-4.8s; --c:#e08862"></i>
+        <i class="cf cf--moon" style="--x:94%; --y:23%; --size:14px; --d:13.4s; --delay:-8.1s; --c:#ffe2a0"></i>
+        <i class="cf cf--spark" style="--x:85%; --y:91%; --size:11px; --d:9.4s; --delay:-2.2s; --c:#f8eeda"></i>
+        <i class="cf cf--star5" style="--x:87%; --y:54%; --size:9px; --d:10.6s; --delay:-6.7s; --c:#ffd98a"></i>
+        <i class="cf cf--dot" style="--x:30%; --y:7%; --size:6px; --d:11.6s; --delay:-1.6s; --c:#f8eeda"></i>
+        <i class="cf cf--spark" style="--x:68%; --y:8%; --size:12px; --d:10.9s; --delay:-5.2s; --c:#ffd98a"></i>
+        <i class="cf cf--star5" style="--x:78%; --y:6%; --size:10px; --d:9.8s; --delay:-7.7s; --c:#e08862"></i>
+        <i class="cf cf--leaf" style="--x:96%; --y:74%; --size:11px; --d:12.4s; --delay:-3.9s; --c:#a9c9a4"></i>
+        <i class="cf cf--dot" style="--x:3%; --y:10%; --size:5px; --d:10.1s; --delay:-6.3s; --c:#ffd98a"></i>
+      </div>
+
+      <div class="page-wash" aria-hidden="true"></div>
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <div class="page-frame" aria-hidden="true">
+        <svg class="corner corner--tl" viewBox="0 0 72 72" focusable="false">
+          <path d="M8 50 C8 26 26 8 50 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M14 52 C14 32 32 14 52 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
+          <path d="M50 8 C58 6 64 10 66 18 C58 18 52 14 50 8 Z" fill="currentColor" opacity=".85" />
+          <path d="M8 50 C6 58 10 64 18 66 C18 58 14 52 8 50 Z" fill="currentColor" opacity=".85" />
+          <path d="M22 31 c3-7 8-12 15-14 c-1 7-6 13-13 15 z" fill="currentColor" opacity=".65" />
+          <path d="M41 22 c1-4 4-7 8-8 c-.6 4-3 7-7 8.4 z" fill="currentColor" opacity=".55" />
+          <circle cx="42" cy="42" r="2" fill="currentColor" opacity=".8" />
+          <circle cx="31" cy="50" r="1.4" fill="currentColor" opacity=".6" />
+          <circle cx="50" cy="31" r="1.4" fill="currentColor" opacity=".6" />
+        </svg>
+        <svg class="corner corner--tr" viewBox="0 0 72 72" focusable="false">
+          <path d="M8 50 C8 26 26 8 50 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M14 52 C14 32 32 14 52 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
+          <path d="M50 8 C58 6 64 10 66 18 C58 18 52 14 50 8 Z" fill="currentColor" opacity=".85" />
+          <path d="M8 50 C6 58 10 64 18 66 C18 58 14 52 8 50 Z" fill="currentColor" opacity=".85" />
+          <path d="M22 31 c3-7 8-12 15-14 c-1 7-6 13-13 15 z" fill="currentColor" opacity=".65" />
+          <path d="M41 22 c1-4 4-7 8-8 c-.6 4-3 7-7 8.4 z" fill="currentColor" opacity=".55" />
+          <circle cx="42" cy="42" r="2" fill="currentColor" opacity=".8" />
+          <circle cx="31" cy="50" r="1.4" fill="currentColor" opacity=".6" />
+          <circle cx="50" cy="31" r="1.4" fill="currentColor" opacity=".6" />
+        </svg>
+        <svg class="corner corner--bl" viewBox="0 0 72 72" focusable="false">
+          <path d="M8 50 C8 26 26 8 50 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M14 52 C14 32 32 14 52 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
+          <path d="M50 8 C58 6 64 10 66 18 C58 18 52 14 50 8 Z" fill="currentColor" opacity=".85" />
+          <path d="M8 50 C6 58 10 64 18 66 C18 58 14 52 8 50 Z" fill="currentColor" opacity=".85" />
+          <path d="M22 31 c3-7 8-12 15-14 c-1 7-6 13-13 15 z" fill="currentColor" opacity=".65" />
+          <path d="M41 22 c1-4 4-7 8-8 c-.6 4-3 7-7 8.4 z" fill="currentColor" opacity=".55" />
+          <circle cx="42" cy="42" r="2" fill="currentColor" opacity=".8" />
+          <circle cx="31" cy="50" r="1.4" fill="currentColor" opacity=".6" />
+          <circle cx="50" cy="31" r="1.4" fill="currentColor" opacity=".6" />
+        </svg>
+        <svg class="corner corner--br" viewBox="0 0 72 72" focusable="false">
+          <path d="M8 50 C8 26 26 8 50 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M14 52 C14 32 32 14 52 14" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".45" />
+          <path d="M50 8 C58 6 64 10 66 18 C58 18 52 14 50 8 Z" fill="currentColor" opacity=".85" />
+          <path d="M8 50 C6 58 10 64 18 66 C18 58 14 52 8 50 Z" fill="currentColor" opacity=".85" />
+          <path d="M22 31 c3-7 8-12 15-14 c-1 7-6 13-13 15 z" fill="currentColor" opacity=".65" />
+          <path d="M41 22 c1-4 4-7 8-8 c-.6 4-3 7-7 8.4 z" fill="currentColor" opacity=".55" />
+          <circle cx="42" cy="42" r="2" fill="currentColor" opacity=".8" />
+          <circle cx="31" cy="50" r="1.4" fill="currentColor" opacity=".6" />
+          <circle cx="50" cy="31" r="1.4" fill="currentColor" opacity=".6" />
+        </svg>
       </div>
 
       <header class="hud" id="hud" aria-hidden="true">
         <div class="brand">
-          <span class="brand__star" aria-hidden="true">✦</span>
-          <span class="brand__text">家琅今天最大</span>
+          <span class="brand__star" aria-hidden="true">✽</span>
+          <span class="brand__text">家琅的第三十一章</span>
         </div>
         <button id="sound-toggle" class="icon-btn sound-toggle" type="button" aria-label="静音" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -59,75 +111,100 @@
       </header>
 
       <aside class="chapters" id="chapters" aria-hidden="true">
-        <span data-act="0"><b>01</b><i></i></span>
-        <span data-act="1"><b>02</b><i></i></span>
-        <span data-act="2"><b>03</b><i></i></span>
-        <span data-act="3"><b>04</b><i></i></span>
+        <span data-act="0"><b>Ⅰ</b><i></i></span>
+        <span data-act="1"><b>Ⅱ</b><i></i></span>
+        <span data-act="2"><b>Ⅲ</b><i></i></span>
+        <span data-act="3"><b>Ⅳ</b><i></i></span>
       </aside>
 
       <section class="landing" id="landing" aria-labelledby="landing-title">
         <div class="landing__flash" aria-hidden="true"></div>
         <div class="landing__inner">
-          <h1 class="title" id="landing-title">
-            <svg class="party-hat" viewBox="0 0 100 96" aria-hidden="true" focusable="false">
-              <defs>
-                <clipPath id="hat-cone-clip">
-                  <path d="M50 12 L87 80 Q50 92 13 80 Z" />
-                </clipPath>
-              </defs>
-              <g clip-path="url(#hat-cone-clip)">
-                <rect x="0" y="0" width="100" height="96" fill="#7cc8ff" />
-                <circle cx="36" cy="38" r="4.5" fill="#fff5ea" opacity="0.9" />
-                <circle cx="62" cy="32" r="3.6" fill="#ffe08a" />
-                <circle cx="52" cy="56" r="4.5" fill="#fff5ea" opacity="0.9" />
-                <circle cx="29" cy="63" r="3.8" fill="#ffe08a" />
-                <circle cx="72" cy="62" r="4.4" fill="#fff5ea" opacity="0.9" />
-                <circle cx="44" cy="77" r="3.2" fill="#ffe08a" />
+          <svg class="vignette" viewBox="0 0 168 120" aria-hidden="true" focusable="false">
+            <defs>
+              <g id="v-spark">
+                <path d="M0 -7 C0.9 -2 2 -0.9 7 0 C2 0.9 0.9 2 0 7 C-0.9 2 -2 0.9 -7 0 C-2 -0.9 -0.9 -2 0 -7 Z" />
               </g>
-              <path d="M50 12 L87 80 Q50 92 13 80 Z" fill="none" stroke="#cfeaff" stroke-width="2" stroke-linejoin="round" />
-              <ellipse cx="50" cy="81" rx="38" ry="8.5" fill="#fff4e6" />
-              <circle cx="50" cy="10" r="10.5" fill="#ffe08a" stroke="#fff4e6" stroke-width="2.5" />
-            </svg>
+            </defs>
+            <!-- dust trail rising from the gutter -->
+            <path d="M84 88 C74 76 98 70 90 58 C84 48 98 44 102 36" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 6.5" opacity="0.85" />
+            <!-- crescent moon -->
+            <path d="M112 8 A14 14 0 1 0 124 30 A11 11 0 1 1 112 8 Z" fill="#ffe2a0" stroke="#f6ead2" stroke-width="1.6" stroke-linejoin="round" />
+            <!-- little stars -->
+            <use href="#v-spark" transform="translate(62 64) scale(0.95)" fill="#ffd98a" class="v-tw v-tw--1" />
+            <use href="#v-spark" transform="translate(100 50) scale(0.66)" fill="#f8eeda" class="v-tw v-tw--2" />
+            <use href="#v-spark" transform="translate(50 46) scale(0.56)" fill="#ffd98a" class="v-tw v-tw--3" />
+            <use href="#v-spark" transform="translate(122 62) scale(0.6)" fill="#ffd98a" class="v-tw v-tw--4" />
+            <use href="#v-spark" transform="translate(74 30) scale(0.5)" fill="#f8eeda" class="v-tw v-tw--2" />
+            <circle cx="44" cy="70" r="1.6" fill="#f8eeda" opacity="0.8" />
+            <circle cx="132" cy="46" r="1.4" fill="#ffd98a" opacity="0.85" />
+            <circle cx="90" cy="22" r="1.3" fill="#f8eeda" opacity="0.7" />
+            <circle cx="136" cy="78" r="1.5" fill="#e08862" opacity="0.85" />
+            <circle cx="34" cy="56" r="1.2" fill="#ffd98a" opacity="0.8" />
+            <!-- open book: cover, pages, spine, ink lines -->
+            <path d="M20 96 C46 100 66 103 84 106 C102 103 122 100 148 96 L148 101 C122 105 102 108 84 111 C66 108 46 105 20 101 Z" fill="#d9704a" stroke="#f6ead2" stroke-width="2" stroke-linejoin="round" />
+            <path d="M27 88 C47 84 67 86 84 94 L84 104 C68 98 48 95 27 97 Z" fill="#f6ead2" stroke="#f6ead2" stroke-width="2" stroke-linejoin="round" />
+            <path d="M141 88 C121 84 101 86 84 94 L84 104 C100 98 120 95 141 97 Z" fill="#f6ead2" stroke="#f6ead2" stroke-width="2" stroke-linejoin="round" />
+            <path d="M84 94 L84 104" fill="none" stroke="#2b2233" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M38 91 C48 89 60 90 72 95" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M42 95 C52 94 62 95 70 98" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+            <path d="M130 91 C120 89 108 90 96 95" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M126 95 C116 94 106 95 98 98" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
+          </svg>
+          <p class="title__kicker" aria-hidden="true"><span>Once upon a time…</span></p>
+          <h1 class="title" id="landing-title">
             <span class="title__en">
               <span class="sr-only">生日快乐呀，家琅!</span>
               <span class="title__word" aria-hidden="true">
-                <span class="title__ch" style="--i: 0">生</span><span class="title__ch" style="--i: 1">日</span><span class="title__ch" style="--i: 2">快</span><span class="title__ch" style="--i: 3">乐</span><span class="title__ch" style="--i: 4">呀</span>
+                <span class="title__ch" style="--i: 0; --r: -3deg; --y: 0.02em">生</span><span class="title__ch" style="--i: 1; --r: 2deg; --y: -0.03em">日</span><span class="title__ch" style="--i: 2; --r: -1.5deg; --y: 0.02em">快</span><span class="title__ch" style="--i: 3; --r: 3deg; --y: -0.02em">乐</span><span class="title__ch" style="--i: 4; --r: -2deg; --y: 0.03em">呀</span>
               </span>
             </span>
             <em class="title__name"><span class="title__name-text" id="landing-name">家琅!</span></em>
           </h1>
-          <button id="begin-btn" class="portal" type="button" disabled aria-label="吃蛋糕去">
+          <button id="begin-btn" class="portal" type="button" disabled aria-label="翻开下一页，去吃蛋糕">
             <span class="portal__halo" aria-hidden="true"></span>
             <svg class="portal__ring" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
               <defs>
-                <radialGradient id="portal-disc" cx="50%" cy="42%" r="62%">
-                  <stop offset="0%" stop-color="#cfeaff" stop-opacity="0.34" />
-                  <stop offset="46%" stop-color="#5cb8ff" stop-opacity="0.2" />
-                  <stop offset="100%" stop-color="#0f1d33" stop-opacity="0.55" />
+                <g id="p-spark">
+                  <path d="M0 -7 C0.9 -2 2 -0.9 7 0 C2 0.9 0.9 2 0 7 C-0.9 2 -2 0.9 -7 0 C-2 -0.9 -0.9 -2 0 -7 Z" />
+                </g>
+                <radialGradient id="portal-paper" cx="48%" cy="36%" r="70%">
+                  <stop offset="0%" stop-color="#fdf6e6" />
+                  <stop offset="58%" stop-color="#f5e7ca" />
+                  <stop offset="100%" stop-color="#e2cda2" />
                 </radialGradient>
                 <linearGradient id="portal-flow-a" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ffe9c2" stop-opacity="0" />
-                  <stop offset="28%" stop-color="#8fd3ff" stop-opacity="0.88" />
-                  <stop offset="52%" stop-color="#fff7e6" stop-opacity="1" />
-                  <stop offset="80%" stop-color="#7cc8ff" stop-opacity="0.78" />
-                  <stop offset="100%" stop-color="#ffb27a" stop-opacity="0" />
+                  <stop offset="0%" stop-color="#ffe7b8" stop-opacity="0" />
+                  <stop offset="28%" stop-color="#e8b55a" stop-opacity="0.9" />
+                  <stop offset="52%" stop-color="#fff3d6" stop-opacity="1" />
+                  <stop offset="80%" stop-color="#d9704a" stop-opacity="0.82" />
+                  <stop offset="100%" stop-color="#e8b55a" stop-opacity="0" />
                 </linearGradient>
                 <linearGradient id="portal-flow-b" x1="100%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#fff1d4" stop-opacity="0" />
-                  <stop offset="50%" stop-color="#ffe08a" stop-opacity="0.9" />
-                  <stop offset="100%" stop-color="#5cb8ff" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#ffd98a" stop-opacity="0.9" />
+                  <stop offset="100%" stop-color="#d9704a" stop-opacity="0" />
                 </linearGradient>
               </defs>
               <circle class="portal__disc" cx="100" cy="100" r="84" />
+              <circle class="portal__ink" cx="100" cy="100" r="76" />
               <circle class="portal__ticks" cx="100" cy="100" r="94" />
               <circle class="portal__track" cx="100" cy="100" r="87" />
               <circle class="portal__flow portal__flow--a" cx="100" cy="100" r="87" />
               <circle class="portal__flow portal__flow--b" cx="100" cy="100" r="87" />
+              <path class="portal__moon" d="M103 34 A10.5 10.5 0 1 0 112 50 A8.2 8.2 0 1 1 103 34 Z" />
+              <use href="#p-spark" transform="translate(57 66) scale(0.72)" fill="#d9704a" />
+              <use href="#p-spark" transform="translate(146 68) scale(0.56)" fill="#c98f3c" />
+              <use href="#p-spark" transform="translate(130 138) scale(0.44)" fill="#d9704a" opacity="0.8" />
+              <use href="#p-spark" transform="translate(68 134) scale(0.34)" fill="#c98f3c" opacity="0.8" />
+              <circle cx="76" cy="132" r="2" fill="#c98f3c" opacity="0.8" />
+              <circle cx="137" cy="120" r="1.8" fill="#c98f3c" opacity="0.7" />
+              <circle cx="64" cy="122" r="1.6" fill="#d9704a" opacity="0.7" />
             </svg>
             <span class="portal__content">
-              <span class="portal__label">吃蛋糕去</span>
+              <span class="portal__label">翻开下一页</span>
               <svg class="portal__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 4.5v14M6.2 12.8 12 18.6l5.8-5.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 4.5v14M6.2 12.8 12 18.6l5.8-5.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
           </button>
@@ -137,7 +214,7 @@
       <div class="loader" id="loader" role="status" aria-live="polite">
         <div class="loader__inner">
           <div class="loader__star" aria-hidden="true"></div>
-          <p>正在撒星星糖</p>
+          <p>正在翻开故事书…</p>
         </div>
       </div>
 
@@ -151,25 +228,28 @@
           <span class="mic__track"><i id="mic-fill"></i></span>
         </div>
         <div class="act" id="act">
-          <span class="act__num" id="act-num">01</span>
+          <span class="act__num" id="act-num">Ⅰ</span>
           <span class="act__rule"></span>
-          <span class="act__name" id="act-name">许愿</span>
-          <span class="act__total">/ 04</span>
+          <span class="act__name" id="act-name">许个愿</span>
+          <span class="act__total">/ Ⅳ</span>
         </div>
       </div>
 
       <section class="finale" id="finale" aria-hidden="true">
-        <p class="finale__quote">
-          <span>恭喜你，成功升级到 31 岁！</span>
-          <em>愿你多吃不胖，头发茂密，钱包鼓鼓。</em>
-        </p>
-        <div class="finale__meta">
-          <i></i>
-          <span>生日快乐呀 · 继续一起吃好喝好</span>
-          <i></i>
+        <div class="finale__plate">
+          <p class="finale__kicker" aria-hidden="true">The End</p>
+          <p class="finale__quote">
+            <span>故事翻到第三十一章，生日快乐呀。</span>
+            <em>愿你往后的每一页，都有光、有糖、有好梦。</em>
+          </p>
+          <div class="finale__meta">
+            <i></i>
+            <span>未完待续 · 每年都为你写新的一章</span>
+            <i></i>
+          </div>
         </div>
         <div class="finale__actions">
-          <button id="replay-btn" class="btn btn--ghost finale__replay" type="button">再玩一次</button>
+          <button id="replay-btn" class="btn btn--ghost finale__replay" type="button">再读一遍</button>
         </div>
       </section>
 
