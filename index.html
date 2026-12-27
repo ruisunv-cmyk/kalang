@@ -2,718 +2,94 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101a33" />
-    <meta name="description" content="月亮立体书 The Moonlit Pop-up —— 一本会自己站起来的立体书，献给家琅的三十一岁。" />
-    <title>月亮立体书 · 家琅特辑 No. 31</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e3f92" />
+    <meta name="description" content="今晚，你有一颗星。给家琅的三十一岁生日。" />
+    <title>今晚，你有一颗星 · 家琅 31 岁</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b2a4a'/%3E%3Cpath d='M42 10 A24 24 0 1 0 42 54 A25 25 0 0 1 42 10 Z' fill='%23f0b64a'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e3f92'/%3E%3Cpath d='M16 4l2.4 9.6L28 16l-9.6 2.4L16 28l-2.4-9.6L4 16l9.6-2.4L16 4z' fill='%23ffe9bd'/%3E%3C/svg%3E"
     />
-    <link rel="preload" href="/assets/ma-shan-zheng.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/lxgw-wenkai-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/lxgw-wenkai-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/lxgw-wenkai-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <!-- 全局 SVG 定义：烫金渐变、月面渐变、四角星 / 五角星 / 月牙 -->
-    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#fbe3a8" />
-          <stop offset="0.35" stop-color="#f0b64a" />
-          <stop offset="0.62" stop-color="#d99a35" />
-          <stop offset="0.82" stop-color="#f6cf7a" />
-          <stop offset="1" stop-color="#e3a53f" />
-        </linearGradient>
-        <linearGradient id="moonG" x1="0.15" y1="0" x2="0.85" y2="1">
-          <stop offset="0" stop-color="#fdf1d2" />
-          <stop offset="0.55" stop-color="#f6d58f" />
-          <stop offset="1" stop-color="#eeb04b" />
-        </linearGradient>
-        <radialGradient id="haloG" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0.55" stop-color="#f6d58f" stop-opacity="0.5" />
-          <stop offset="1" stop-color="#f6d58f" stop-opacity="0" />
-        </radialGradient>
-        <pattern id="stripe" width="12" height="12" patternUnits="userSpaceOnUse">
-          <rect width="12" height="12" fill="#f8efdc" />
-          <rect y="6" width="12" height="6" fill="#d9553f" />
-        </pattern>
-        <symbol id="star4" viewBox="-12 -12 24 24">
-          <path
-            d="M0 -11 C1.7 -3.5 3.5 -1.7 11 0 C3.5 1.7 1.7 3.5 0 11 C-1.7 3.5 -3.5 1.7 -11 0 C-3.5 -1.7 -1.7 -3.5 0 -11 Z"
-            fill="currentColor"
-          />
-        </symbol>
-        <symbol id="star5" viewBox="-12 -12 24 24">
-          <path
-            d="M0 -11 L3.2 -3.4 L11.4 -3.2 L5 2.2 L7.1 10.4 L0 5.8 L-7.1 10.4 L-5 2.2 L-11.4 -3.2 L-3.2 -3.4 Z"
-            fill="currentColor"
-          />
-        </symbol>
-        <symbol id="crescentMoon" viewBox="0 0 100 100">
-          <path d="M70 10 A42 42 0 1 0 70 90 A44 44 0 0 1 70 10 Z" fill="url(#moonG)" />
-          <circle cx="33" cy="44" r="4.6" fill="#e2a53c" opacity="0.55" />
-          <circle cx="29" cy="62" r="3.2" fill="#e2a53c" opacity="0.5" />
-          <circle cx="40" cy="74" r="2.4" fill="#e2a53c" opacity="0.45" />
-        </symbol>
-        <symbol id="crescentFlat" viewBox="0 0 100 100">
-          <path d="M70 10 A42 42 0 1 0 70 90 A44 44 0 0 1 70 10 Z" fill="currentColor" />
-        </symbol>
-      </defs>
-    </svg>
+    <div id="app" data-phase="sky">
+      <canvas id="webgl" aria-label="一只黑金色的生日蛋糕，烛光熄灭后，金色星尘拼成威尼斯的合照"></canvas>
 
-    <div class="desk" id="desk">
-      <div class="desk__glow" aria-hidden="true"></div>
-      <div class="desk__stars" id="deskStars" aria-hidden="true"></div>
-      <div class="grain" aria-hidden="true"></div>
+      <div class="sky" id="sky">
+        <div class="sky__bg" aria-hidden="true"></div>
+        <canvas id="sky-canvas" aria-hidden="true"></canvas>
+        <div class="sky__grain" aria-hidden="true"></div>
 
-      <header class="topbar">
-        <div class="topbar__brand">
-          <span class="topbar__cn">月亮立体书</span>
-          <span class="topbar__en">The Moonlit Pop-up</span>
+        <div class="sky__title" id="sky-title">
+          <p class="sky__eyebrow">Tonight, you have a star</p>
+          <h1 class="sky__h1">今晚，你有一颗星</h1>
+          <p class="sky__sub">给 家琅 · 31 岁</p>
         </div>
-        <button class="topbar__sound" id="soundBtn" type="button" aria-pressed="true">声音 ON</button>
+
+        <p class="sky__caption" id="sky-caption">三十一岁，一颗星变成三十一颗。</p>
+
+        <p class="sky__hint" id="sky-hint">
+          <span class="sky__hint-main only-fine">移动鼠标，星星会跟着你</span>
+          <span class="sky__hint-main only-coarse">手指划过，星星会跟着你</span>
+          <span class="sky__hint-sub">点一下，让它亮起来</span>
+        </p>
+
+        <div class="sky__finale" id="sky-finale">
+          <p class="sky__bless">今晚的星星，<br />都记得你许的愿。</p>
+          <button id="again-btn" class="sky__again" type="button">再点一次 ↺</button>
+        </div>
+      </div>
+
+      <div class="flash" id="flash" aria-hidden="true"></div>
+
+      <header class="topbar" id="topbar">
+        <span class="topbar__brand"><i aria-hidden="true">✦</i><span>to KALANG</span></span>
+        <button id="sound-toggle" class="sound-btn" type="button" aria-pressed="false">声音 ON</button>
       </header>
 
-      <main class="stage" id="stage" aria-label="月亮立体书">
-        <div class="scene" id="scene">
-          <div class="book" id="book" data-state="closed" data-spread="0">
-            <div class="book__shadow" aria-hidden="true"></div>
-            <div class="book__inner" id="bookInner">
-              <!-- 书芯：布面书壳 + 纸页边 -->
-              <div class="book__case" aria-hidden="true"></div>
-              <div class="book__block" aria-hidden="true"></div>
-
-              <!-- 跨页 -->
-              <div class="pages" id="pages">
-                <!-- ① 环衬 + 扉页 -->
-                <section class="spread spread--title" data-spread="0" aria-label="环衬与扉页">
-                  <div class="page page--left page--plain"></div>
-                  <div class="page page--right page--titlepage">
-                    <div class="pop pop--titlemoon" style="--depth: 10">
-                      <div class="pop__art" style="--d: 0.08s">
-                        <svg viewBox="0 0 240 250" aria-hidden="true">
-                          <g stroke="#e8c27a" stroke-width="1.2" opacity="0.75">
-                            <path d="M36 0 V62" />
-                            <path d="M66 0 V34" />
-                            <path d="M206 0 V52" />
-                            <path d="M182 0 V86" />
-                          </g>
-                          <use href="#star5" x="26" y="60" width="20" height="20" style="color: #f0b64a" />
-                          <use href="#star5" x="58" y="32" width="15" height="15" style="color: #d9553f" />
-                          <use href="#star5" x="197" y="50" width="18" height="18" style="color: #f0b64a" />
-                          <use href="#star5" x="174" y="84" width="14" height="14" style="color: #f0b64a" />
-                          <use href="#crescentMoon" x="56" y="56" width="146" height="146" />
-                          <use href="#star4" x="118" y="196" width="16" height="16" style="color: #f0b64a" />
-                          <use href="#star4" x="60" y="176" width="11" height="11" style="color: #f0b64a" />
-                          <use href="#star4" x="186" y="182" width="12" height="12" style="color: #d9553f" />
-                        </svg>
-                      </div>
-                    </div>
-
-                    <div class="title-block">
-                      <p class="kicker">环衬 · 扉页</p>
-                      <h2 class="titlepage__h">月亮立体书</h2>
-                      <p class="titlepage__en">The Moonlit Pop-up</p>
-                      <p class="titlepage__sub">献给 家琅 · 三十一岁</p>
-                      <div class="titlepage__actions">
-                        <button class="btn" type="button" data-action="next">翻开第一页 <span class="btn__ico" aria-hidden="true">→</span></button>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                <!-- ② 第一跨页：许愿 -->
-                <section class="spread spread--wish" data-spread="1" aria-label="第一跨页：许愿">
-                  <div class="page page--left page--wish-left">
-                    <div class="chapter">
-                      <p class="kicker">第一跨页 · Chapter One</p>
-                      <h2 class="chapter__h">许愿</h2>
-                      <p class="chapter__en">Make a Wish</p>
-                      <p class="chapter__copy">
-                        纸雕的小山和月亮，从书脊里站起来。<br class="br-wide" />先点蜡烛，再许个愿。
-                      </p>
-                    </div>
-                  </div>
-
-                  <div class="page page--right page--wish-right">
-                    <div class="slip" id="wishSlip">
-                      <span class="slip__tape" aria-hidden="true"></span>
-                      <p class="slip__text" data-wish-text="0">先擦一根火柴，把六支纸蜡烛点亮。</p>
-                      <p class="slip__text" data-wish-text="1" hidden>闭上眼睛许个愿——不用说出来，月亮听得见。</p>
-                      <p class="slip__text" data-wish-text="2" hidden>好啦，深吸一口气，吹灭它们吧。</p>
-                      <p class="slip__text" data-wish-text="3" hidden>吹灭啦。纸星星会替你记着。</p>
-                      <div class="slip__actions" data-wish-actions="0">
-                        <button class="btn" type="button" data-action="strike">擦一根火柴 <span class="btn__ico" aria-hidden="true">✦</span></button>
-                      </div>
-                      <div class="slip__actions" data-wish-actions="1" hidden>
-                        <button class="btn" type="button" data-action="wish">许好了 <span class="btn__ico" aria-hidden="true">✦</span></button>
-                      </div>
-                      <div class="slip__actions" data-wish-actions="2" hidden>
-                        <button class="btn" type="button" data-action="blow">吹灭蜡烛 <span class="btn__ico" aria-hidden="true">➜</span></button>
-                        <button class="btn btn--text" type="button" id="micBtn">用麦克风吹</button>
-                      </div>
-                      <div class="slip__actions" data-wish-actions="3" hidden>
-                        <button class="btn" type="button" data-action="next">翻到下一页 <span class="btn__ico" aria-hidden="true">→</span></button>
-                      </div>
-                      <p class="slip__msg" id="micMsg" hidden></p>
-                    </div>
-                  </div>
-
-                  <!-- 纸雕：月亮、三层小山、柏树、纸星星 -->
-                  <div class="pop pop--moon" style="--depth: 4">
-                    <div class="pop__art" style="--d: 0.1s">
-                      <svg viewBox="0 0 280 340" aria-hidden="true">
-                        <circle cx="146" cy="152" r="128" fill="url(#haloG)" />
-                        <circle cx="146" cy="152" r="116" fill="none" stroke="#f0b64a" stroke-width="1.6" stroke-dasharray="2 9" opacity="0.65" />
-                        <circle cx="146" cy="152" r="98" fill="url(#moonG)" />
-                        <circle cx="118" cy="118" r="15" fill="#e6ab45" opacity="0.55" />
-                        <circle cx="164" cy="100" r="9" fill="#e6ab45" opacity="0.5" />
-                        <circle cx="178" cy="164" r="17" fill="#e6ab45" opacity="0.45" />
-                        <circle cx="132" cy="186" r="10" fill="#e6ab45" opacity="0.5" />
-                        <circle cx="106" cy="152" r="5" fill="#e6ab45" opacity="0.5" />
-                        <use href="#star4" x="18" y="52" width="18" height="18" style="color: #f0b64a" />
-                        <use href="#star4" x="236" y="34" width="14" height="14" style="color: #d9553f" />
-                        <use href="#star4" x="248" y="150" width="16" height="16" style="color: #f0b64a" />
-                        <use href="#star4" x="8" y="170" width="12" height="12" style="color: #f0b64a" />
-                      </svg>
-                    </div>
-                  </div>
-
-                  <div class="pop pop--hills-back" style="--depth: 7">
-                    <div class="pop__art" style="--d: 0.16s">
-                      <svg viewBox="0 0 466 330" preserveAspectRatio="none" aria-hidden="true">
-                        <path
-                          d="M0 78 C56 52 104 66 152 84 C210 106 254 70 306 58 C358 46 418 70 466 54 L466 330 L0 330 Z"
-                          fill="#b7cbb0"
-                        />
-                        <path
-                          d="M0 78 C56 52 104 66 152 84 C210 106 254 70 306 58 C358 46 418 70 466 54"
-                          fill="none"
-                          stroke="#9dba97"
-                          stroke-width="3"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-
-                  <div class="pop pop--hills-mid" style="--depth: 12">
-                    <div class="pop__art" style="--d: 0.22s">
-                      <svg viewBox="0 0 466 270" preserveAspectRatio="none" aria-hidden="true">
-                        <!-- 柏树 -->
-                        <path d="M96 108 C82 84 84 40 96 16 C108 40 110 84 96 108 Z" fill="#4f6f58" />
-                        <path d="M96 104 V124" stroke="#4f6f58" stroke-width="5" stroke-linecap="round" />
-                        <path d="M122 122 C114 104 115 76 122 58 C129 76 130 104 122 122 Z" fill="#5f8266" />
-                        <path
-                          d="M0 116 C48 96 92 108 138 126 C196 148 248 118 298 110 C348 102 420 126 466 108 L466 270 L0 270 Z"
-                          fill="#7f9f7d"
-                        />
-                        <path
-                          d="M0 116 C48 96 92 108 138 126 C196 148 248 118 298 110 C348 102 420 126 466 108"
-                          fill="none"
-                          stroke="#6a8c6b"
-                          stroke-width="3"
-                        />
-                        <g fill="#f6e7c4" opacity="0.85">
-                          <circle cx="186" cy="150" r="2.6" />
-                          <circle cx="214" cy="162" r="2" />
-                          <circle cx="262" cy="146" r="2.4" />
-                          <circle cx="342" cy="138" r="2.2" />
-                          <circle cx="380" cy="150" r="2.6" />
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-
-                  <div class="pop pop--hills-front" style="--depth: 18">
-                    <div class="pop__art" style="--d: 0.28s">
-                      <svg viewBox="0 0 466 190" preserveAspectRatio="none" aria-hidden="true">
-                        <path
-                          d="M0 84 C64 62 122 78 190 94 C258 110 320 84 388 72 C420 66 446 70 466 74 L466 190 L0 190 Z"
-                          fill="#22345a"
-                        />
-                        <path
-                          d="M0 84 C64 62 122 78 190 94 C258 110 320 84 388 72 C420 66 446 70 466 74"
-                          fill="none"
-                          stroke="#2f4470"
-                          stroke-width="3"
-                        />
-                        <g fill="#f0b64a" opacity="0.9">
-                          <circle cx="44" cy="104" r="2.4" />
-                          <circle cx="90" cy="96" r="2" />
-                          <circle cx="252" cy="118" r="2.4" />
-                          <circle cx="336" cy="100" r="2" />
-                          <circle cx="424" cy="92" r="2.4" />
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-
-                  <!-- 蛋糕纸雕 -->
-                  <div class="pop pop--cake" style="--depth: 16">
-                    <div class="pop__art" style="--d: 0.34s">
-                      <svg id="cakeSvg" viewBox="0 0 320 400" aria-hidden="true">
-                        <ellipse cx="160" cy="374" rx="134" ry="13" fill="#1b2a4a" opacity="0.16" />
-                        <!-- 蕾丝纸垫 -->
-                        <ellipse cx="160" cy="358" rx="130" ry="20" fill="#fbf4e4" stroke="#dfd0af" stroke-width="2" />
-                        <ellipse cx="160" cy="358" rx="112" ry="15" fill="none" stroke="#e8d9b8" stroke-width="1.5" stroke-dasharray="2 6" />
-                        <!-- 下层：朱红 -->
-                        <path d="M50 238 L50 330 C50 348 270 348 270 330 L270 238 Z" fill="#d9553f" />
-                        <path d="M50 322 C50 340 270 340 270 322 L270 334 C270 352 50 352 50 334 Z" fill="#c04835" opacity="0.55" />
-                        <ellipse cx="160" cy="238" rx="110" ry="19" fill="#e2674f" />
-                        <!-- 奶油糖霜（带滴落） -->
-                        <path
-                          d="M50 238 C52 256 64 258 68 244 C70 268 88 268 90 246 C92 274 110 274 112 248 C114 276 132 276 134 248 C136 276 154 276 156 248 C158 278 176 278 178 248 C180 274 198 274 200 248 C202 272 220 272 222 246 C224 266 240 266 242 244 C246 260 262 256 270 238 C270 250 250 262 160 262 C70 262 50 250 50 238 Z"
-                          fill="#f8efdc"
-                        />
-                        <g fill="#f0b64a">
-                          <circle cx="84" cy="300" r="4.2" />
-                          <circle cx="122" cy="308" r="3.4" />
-                          <circle cx="160" cy="300" r="4.2" />
-                          <circle cx="200" cy="308" r="3.4" />
-                          <circle cx="238" cy="300" r="4.2" />
-                        </g>
-                        <path
-                          d="M72 322 C88 314 102 330 118 322 C134 314 148 330 164 322 C180 314 194 330 210 322 C226 314 240 328 254 320"
-                          fill="none"
-                          stroke="#f8efdc"
-                          stroke-width="3"
-                          stroke-linecap="round"
-                          opacity="0.8"
-                        />
-                        <!-- 上层：奶油 -->
-                        <path d="M96 170 L96 216 C96 230 224 230 224 216 L224 170 Z" fill="#f8efdc" />
-                        <path d="M196 170 L224 170 L224 216 C224 224 210 227 196 227 Z" fill="#eadfc4" opacity="0.9" />
-                        <ellipse cx="160" cy="170" rx="64" ry="12" fill="#fdf7e9" stroke="#e6d6b4" stroke-width="1.5" />
-                        <g fill="#d9553f">
-                          <circle cx="112" cy="196" r="3.6" />
-                          <circle cx="134" cy="200" r="3.2" />
-                          <circle cx="158" cy="197" r="3.6" />
-                          <circle cx="180" cy="201" r="3.2" />
-                          <circle cx="206" cy="196" r="3.6" />
-                        </g>
-                        <path
-                          d="M104 214 L114 207 L124 214 L134 207 L144 214 L154 207 L164 214 L174 207 L184 214 L194 207 L204 214 L214 207 L220 212"
-                          fill="none"
-                          stroke="#8fae8b"
-                          stroke-width="3"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                        <!-- 四支细蜡烛 -->
-                        <g>
-                          <rect x="96" y="126" width="11" height="46" rx="2" fill="url(#stripe)" stroke="#c9482f" stroke-width="1.4" />
-                          <rect x="110" y="126" width="11" height="46" rx="2" fill="url(#stripe)" stroke="#c9482f" stroke-width="1.4" />
-                          <rect x="200" y="126" width="11" height="46" rx="2" fill="url(#stripe)" stroke="#c9482f" stroke-width="1.4" />
-                          <rect x="214" y="126" width="11" height="46" rx="2" fill="url(#stripe)" stroke="#c9482f" stroke-width="1.4" />
-                          <g stroke="#3a2a20" stroke-width="2" stroke-linecap="round">
-                            <path d="M101.5 126 V118" />
-                            <path d="M115.5 126 V118" />
-                            <path d="M205.5 126 V118" />
-                            <path d="M219.5 126 V118" />
-                          </g>
-                        </g>
-                        <!-- 数字蜡烛 3 和 1 -->
-                        <text x="140" y="168" text-anchor="middle" font-family="'Ma Shan Zheng', 'KaiTi', serif" font-size="66" fill="url(#foil)" stroke="#c98f2e" stroke-width="1.2">3</text>
-                        <text x="182" y="168" text-anchor="middle" font-family="'Ma Shan Zheng', 'KaiTi', serif" font-size="66" fill="url(#foil)" stroke="#c98f2e" stroke-width="1.2">1</text>
-                        <g stroke="#3a2a20" stroke-width="2" stroke-linecap="round">
-                          <path d="M141 112 V104" />
-                          <path d="M180 112 V104" />
-                        </g>
-
-                        <!-- 烟（吹灭后出现） -->
-                        <g fill="none" stroke="#8d93ad" stroke-width="2.6" stroke-linecap="round" opacity="0.85">
-                          <path class="smoke" pathLength="100" d="M101.5 116 C96 102 106 90 100 74 C95 60 105 48 101 32" />
-                          <path class="smoke" pathLength="100" d="M115.5 116 C121 102 111 90 117 74 C122 60 112 48 116 32" />
-                          <path class="smoke" pathLength="100" d="M141 102 C135 88 147 74 140 58 C134 44 146 32 141 14" />
-                          <path class="smoke" pathLength="100" d="M180 102 C186 88 174 74 181 58 C187 44 175 32 180 14" />
-                          <path class="smoke" pathLength="100" d="M205.5 116 C200 102 210 90 204 74 C199 60 209 48 205 32" />
-                          <path class="smoke" pathLength="100" d="M219.5 116 C225 102 215 90 221 74 C226 60 216 48 220 32" />
-                        </g>
-
-                        <!-- 火苗 -->
-                        <g class="flame" transform="translate(101.5 118)">
-                          <circle class="flame__glow" r="15" fill="#f6c35a" opacity="0.35" />
-                          <g class="flame__body">
-                            <path d="M0 0 C-7 -9 -6 -20 0 -30 C6 -20 7 -9 0 0 Z" fill="#f0b64a" />
-                            <path d="M0 -4 C-3 -9 -2.5 -16 0 -22 C2.5 -16 3 -9 0 -4 Z" fill="#fff3cf" />
-                          </g>
-                        </g>
-                        <g class="flame" transform="translate(115.5 118)">
-                          <circle class="flame__glow" r="15" fill="#f6c35a" opacity="0.35" />
-                          <g class="flame__body">
-                            <path d="M0 0 C-7 -9 -6 -20 0 -30 C6 -20 7 -9 0 0 Z" fill="#f0b64a" />
-                            <path d="M0 -4 C-3 -9 -2.5 -16 0 -22 C2.5 -16 3 -9 0 -4 Z" fill="#fff3cf" />
-                          </g>
-                        </g>
-                        <g class="flame" transform="translate(141 104)">
-                          <circle class="flame__glow" r="19" fill="#f6c35a" opacity="0.4" />
-                          <g class="flame__body">
-                            <path d="M0 0 C-9 -11 -8 -25 0 -38 C8 -25 9 -11 0 0 Z" fill="#f0b64a" />
-                            <path d="M0 -5 C-4 -11 -3 -20 0 -28 C3 -20 4 -11 0 -5 Z" fill="#fff3cf" />
-                          </g>
-                        </g>
-                        <g class="flame" transform="translate(180 104)">
-                          <circle class="flame__glow" r="19" fill="#f6c35a" opacity="0.4" />
-                          <g class="flame__body">
-                            <path d="M0 0 C-9 -11 -8 -25 0 -38 C8 -25 9 -11 0 0 Z" fill="#f0b64a" />
-                            <path d="M0 -5 C-4 -11 -3 -20 0 -28 C3 -20 4 -11 0 -5 Z" fill="#fff3cf" />
-                          </g>
-                        </g>
-                        <g class="flame" transform="translate(205.5 118)">
-                          <circle class="flame__glow" r="15" fill="#f6c35a" opacity="0.35" />
-                          <g class="flame__body">
-                            <path d="M0 0 C-7 -9 -6 -20 0 -30 C6 -20 7 -9 0 0 Z" fill="#f0b64a" />
-                            <path d="M0 -4 C-3 -9 -2.5 -16 0 -22 C2.5 -16 3 -9 0 -4 Z" fill="#fff3cf" />
-                          </g>
-                        </g>
-                        <g class="flame" transform="translate(219.5 118)">
-                          <circle class="flame__glow" r="15" fill="#f6c35a" opacity="0.35" />
-                          <g class="flame__body">
-                            <path d="M0 0 C-7 -9 -6 -20 0 -30 C6 -20 7 -9 0 0 Z" fill="#f0b64a" />
-                            <path d="M0 -4 C-3 -9 -2.5 -16 0 -22 C2.5 -16 3 -9 0 -4 Z" fill="#fff3cf" />
-                          </g>
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-
-                  <!-- 吹灭后页顶弹出一串纸星星 -->
-                  <div class="garland-clip" aria-hidden="true">
-                    <div class="garland" id="garland">
-                      <svg viewBox="0 0 932 120" preserveAspectRatio="none">
-                        <path d="M40 14 C200 44 360 40 466 30 C580 40 740 46 892 12" fill="none" stroke="#c98f2e" stroke-width="2.2" stroke-dasharray="1 7" stroke-linecap="round" />
-                      </svg>
-                      <span class="garland__star" style="--x: 11%; --y: 30%; --s: calc(var(--ph) * 0.06); --c: #f0b64a; --r: -8deg"><svg viewBox="-12 -12 24 24"><use href="#star5" /></svg></span>
-                      <span class="garland__star" style="--x: 22%; --y: 42%; --s: calc(var(--ph) * 0.042); --c: #d9553f; --r: 10deg"><svg viewBox="-12 -12 24 24"><use href="#star4" /></svg></span>
-                      <span class="garland__star" style="--x: 33%; --y: 38%; --s: calc(var(--ph) * 0.064); --c: #f0b64a; --r: 6deg"><svg viewBox="-12 -12 24 24"><use href="#star5" /></svg></span>
-                      <span class="garland__star" style="--x: 44%; --y: 27%; --s: calc(var(--ph) * 0.044); --c: #f8efdc; --r: -12deg"><svg viewBox="-12 -12 24 24"><use href="#star4" /></svg></span>
-                      <span class="garland__star" style="--x: 55%; --y: 32%; --s: calc(var(--ph) * 0.06); --c: #f0b64a; --r: 8deg"><svg viewBox="-12 -12 24 24"><use href="#star5" /></svg></span>
-                      <span class="garland__star" style="--x: 66%; --y: 41%; --s: calc(var(--ph) * 0.042); --c: #d9553f; --r: -6deg"><svg viewBox="-12 -12 24 24"><use href="#star4" /></svg></span>
-                      <span class="garland__star" style="--x: 77%; --y: 39%; --s: calc(var(--ph) * 0.064); --c: #f0b64a; --r: 10deg"><svg viewBox="-12 -12 24 24"><use href="#star5" /></svg></span>
-                      <span class="garland__star" style="--x: 88%; --y: 27%; --s: calc(var(--ph) * 0.044); --c: #f8efdc; --r: -10deg"><svg viewBox="-12 -12 24 24"><use href="#star4" /></svg></span>
-                    </div>
-                  </div>
-                </section>
-
-                <!-- ③ 第二跨页：彩蛋 · 纸窗 -->
-                <section class="spread spread--window" data-spread="2" aria-label="第二跨页：彩蛋，纸窗">
-                  <div class="page page--left page--window-left">
-                    <div class="chapter">
-                      <p class="kicker">第二跨页 · Chapter Two</p>
-                      <h2 class="chapter__h">彩蛋</h2>
-                      <p class="chapter__en">The Window</p>
-                      <p class="chapter__copy">
-                        推开这扇纸窗，窗洞里的星尘会自己慢慢拼成那张照片。<br class="br-wide" />
-                        手放上去拨一拨——它们散开，又落回原位。
-                      </p>
-                      <div class="chapter__actions">
-                        <button class="btn btn--text" type="button" data-action="scatter">再散一次</button>
-                        <button class="btn" type="button" data-action="next">翻到最后一页 <span class="btn__ico" aria-hidden="true">→</span></button>
-                      </div>
-                      <p class="chapter__meta">Venezia · 2026 · 星尘 × <span id="dotCount">—</span></p>
-                    </div>
-                  </div>
-
-                  <div class="page page--right page--window-right">
-                    <div class="window" id="window">
-                      <div class="window__sky">
-                        <span class="wstar" style="--x: 14%; --y: 22%; --s: 4px; --d: 0s"></span>
-                        <span class="wstar" style="--x: 78%; --y: 14%; --s: 3px; --d: 0.8s"></span>
-                        <span class="wstar" style="--x: 30%; --y: 10%; --s: 3px; --d: 1.6s"></span>
-                        <span class="wstar" style="--x: 88%; --y: 46%; --s: 4px; --d: 0.4s"></span>
-                        <span class="wstar" style="--x: 8%; --y: 58%; --s: 3px; --d: 1.1s"></span>
-                        <span class="wstar" style="--x: 52%; --y: 8%; --s: 3px; --d: 2s"></span>
-                        <svg class="window__moon" viewBox="0 0 100 100" aria-hidden="true"><use href="#crescentFlat" style="color: #f6d58f" /></svg>
-                        <canvas id="photoCanvas" aria-label="由星尘组成的威尼斯合照"></canvas>
-                      </div>
-                      <div class="shutter shutter--l" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
-                      <div class="shutter shutter--r" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
-                      <div class="window__frame" aria-hidden="true">
-                        <svg viewBox="0 0 340 500" preserveAspectRatio="none">
-                          <path
-                            fill-rule="evenodd"
-                            d="M0 500 L0 158 A170 158 0 0 1 340 158 L340 500 Z M28 500 L28 162 A142 130 0 0 1 312 162 L312 500 Z"
-                            fill="#f4e9d3"
-                          />
-                          <path d="M28 500 L28 162 A142 130 0 0 1 312 162 L312 500" fill="none" stroke="#d6c5a2" stroke-width="5" />
-                          <path d="M0 158 A170 158 0 0 1 340 158" fill="none" stroke="#d6c5a2" stroke-width="2" opacity="0.7" />
-                          <path d="M14 500 L14 160 A156 146 0 0 1 326 160 L326 500" fill="none" stroke="#c98f2e" stroke-width="1.6" stroke-dasharray="3 7" opacity="0.8" />
-                          <use href="#crescentFlat" x="152" y="30" width="36" height="36" style="color: #f0b64a" />
-                          <use href="#star4" x="122" y="58" width="12" height="12" style="color: #f0b64a" />
-                          <use href="#star4" x="204" y="58" width="12" height="12" style="color: #f0b64a" />
-                        </svg>
-                      </div>
-                      <div class="window__sill" aria-hidden="true">
-                        <svg viewBox="0 0 400 120" preserveAspectRatio="none">
-                          <rect x="0" y="0" width="400" height="16" rx="3" fill="#fbf4e4" stroke="#d6c5a2" stroke-width="2" />
-                          <rect x="0" y="16" width="400" height="8" fill="#1b2a4a" opacity="0.12" />
-                          <!-- 花箱 -->
-                          <path d="M52 26 L348 26 L336 92 L64 92 Z" fill="#8fae8b" stroke="#6f9070" stroke-width="2" />
-                          <path d="M52 26 L348 26 L346 38 L54 38 Z" fill="#a3bf9f" />
-                          <path d="M64 92 L336 92 L338 100 L62 100 Z" fill="#6f9070" />
-                          <!-- 叶子 -->
-                          <g fill="#6f9070">
-                            <ellipse cx="96" cy="18" rx="22" ry="8" transform="rotate(-32 96 18)" />
-                            <ellipse cx="150" cy="14" rx="24" ry="8" transform="rotate(18 150 14)" />
-                            <ellipse cx="252" cy="14" rx="24" ry="8" transform="rotate(-14 252 14)" />
-                            <ellipse cx="310" cy="20" rx="22" ry="8" transform="rotate(34 310 20)" />
-                          </g>
-                          <!-- 纸花 -->
-                          <g>
-                            <circle cx="120" cy="6" r="13" fill="#d9553f" />
-                            <circle cx="120" cy="6" r="5" fill="#f0b64a" />
-                            <circle cx="178" cy="0" r="15" fill="#f0b64a" />
-                            <circle cx="178" cy="0" r="5.5" fill="#d9553f" />
-                            <circle cx="232" cy="4" r="13" fill="#f8efdc" stroke="#e2d2ae" stroke-width="1.5" />
-                            <circle cx="232" cy="4" r="5" fill="#f0b64a" />
-                            <circle cx="284" cy="8" r="12" fill="#d9553f" />
-                            <circle cx="284" cy="8" r="4.5" fill="#f8efdc" />
-                          </g>
-                        </svg>
-                      </div>
-                    </div>
-                  </div>
-                </section>
-
-                <!-- ④ 第三跨页：终章 · 花环 -->
-                <section class="spread spread--finale" data-spread="3" aria-label="终章：生日快乐">
-                  <div class="page page--left page--finale-left">
-                    <p class="finale__side finale__side--l">三十一岁 · 二〇二六</p>
-                  </div>
-                  <div class="page page--right page--finale-right">
-                    <p class="finale__side finale__side--r">月亮立体书 · 完</p>
-                  </div>
-
-                  <div class="pop pop--wreath" style="--depth: 18">
-                    <div class="pop__art" style="--d: 0.1s">
-                      <svg viewBox="0 0 420 420" aria-hidden="true">
-                        <defs>
-                          <g id="w-leaf">
-                            <path d="M0 0 C14 -12 34 -12 46 0 C34 12 14 12 0 0 Z" />
-                          </g>
-                          <g id="w-berry">
-                            <circle cx="0" cy="0" r="7" fill="#d9553f" />
-                            <circle cx="12" cy="5" r="6" fill="#c9482f" />
-                            <circle cx="5" cy="12" r="5.5" fill="#e2674f" />
-                          </g>
-                        </defs>
-                        <circle cx="210" cy="210" r="196" fill="url(#haloG)" opacity="0.55" />
-                        <!-- 外圈叶 -->
-                        <g fill="#8fae8b" transform="translate(210 210)">
-                          <use href="#w-leaf" transform="rotate(0) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(24) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(48) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(72) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(96) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(120) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(144) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(168) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(192) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(216) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(240) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(264) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(288) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(312) translate(150 -6)" />
-                          <use href="#w-leaf" transform="rotate(336) translate(150 -6)" />
-                        </g>
-                        <!-- 内圈叶（深一档，反向错位） -->
-                        <g fill="#6f9070" transform="translate(210 210)">
-                          <use href="#w-leaf" transform="rotate(12) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(36) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(60) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(84) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(108) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(132) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(156) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(180) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(204) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(228) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(252) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(276) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(300) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(324) translate(118 -5) scale(0.82)" />
-                          <use href="#w-leaf" transform="rotate(348) translate(118 -5) scale(0.82)" />
-                        </g>
-                        <!-- 浆果 -->
-                        <g transform="translate(210 210)">
-                          <use href="#w-berry" transform="rotate(30) translate(162 0) rotate(90)" />
-                          <use href="#w-berry" transform="rotate(100) translate(162 0) rotate(90)" />
-                          <use href="#w-berry" transform="rotate(170) translate(162 0) rotate(90)" />
-                          <use href="#w-berry" transform="rotate(240) translate(162 0) rotate(90)" />
-                          <use href="#w-berry" transform="rotate(310) translate(162 0) rotate(90)" />
-                        </g>
-                        <!-- 金色小星 -->
-                        <g style="color: #f0b64a">
-                          <use href="#star4" x="196" y="14" width="22" height="22" />
-                          <use href="#star4" x="352" y="150" width="18" height="18" />
-                          <use href="#star4" x="46" y="252" width="18" height="18" />
-                          <use href="#star4" x="286" y="366" width="20" height="20" style="color: #d9553f" />
-                        </g>
-                        <!-- 中心奶油圆卡 -->
-                        <circle cx="210" cy="210" r="128" fill="#1b2a4a" opacity="0.14" transform="translate(4 6)" />
-                        <circle cx="210" cy="210" r="128" fill="#fbf4e4" stroke="#e2d2ae" stroke-width="2.5" />
-                        <circle cx="210" cy="210" r="118" fill="none" stroke="#c98f2e" stroke-width="1.6" stroke-dasharray="3 7" opacity="0.8" />
-                        <!-- 蝴蝶结 -->
-                        <g transform="translate(210 336)">
-                          <path d="M0 0 C-26 -26 -66 -30 -72 -6 C-66 16 -28 14 0 0 Z" fill="#d9553f" />
-                          <path d="M0 0 C26 -26 66 -30 72 -6 C66 16 28 14 0 0 Z" fill="#d9553f" />
-                          <path d="M0 0 C-10 26 -22 44 -34 58" fill="none" stroke="#c9482f" stroke-width="9" stroke-linecap="round" />
-                          <path d="M0 0 C10 26 22 44 34 58" fill="none" stroke="#c9482f" stroke-width="9" stroke-linecap="round" />
-                          <circle cx="0" cy="0" r="10" fill="#c9482f" />
-                        </g>
-                      </svg>
-
-                      <div class="wreath-card">
-                        <h2 class="wreath-card__h">生日快乐，<br />家琅。</h2>
-                        <p class="wreath-card__bless copy-long">
-                          三十一岁，愿你：<br />想吃的都吃得上，想见的都见得着；<br />许的愿不用太大声，也能实现。
-                        </p>
-                        <p class="wreath-card__extra copy-long">还有——新的一岁，<br />继续被偏爱，继续当主角。</p>
-                        <p class="wreath-card__bless copy-short">愿你吃好睡好，<br />继续被偏爱。</p>
-                        <button class="btn btn--sm" type="button" data-action="reset">再翻一遍 <span class="btn__ico" aria-hidden="true">↺</span></button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="pop pop--fin-stars" style="--depth: 10">
-                    <div class="pop__art" style="--d: 0.22s">
-                      <svg viewBox="0 0 932 630" preserveAspectRatio="none" aria-hidden="true">
-                        <g style="color: #f0b64a">
-                          <use href="#star4" x="70" y="120" width="26" height="26" />
-                          <use href="#star4" x="128" y="64" width="14" height="14" />
-                          <use href="#star4" x="40" y="210" width="14" height="14" style="color: #d9553f" />
-                          <use href="#star4" x="826" y="96" width="24" height="24" />
-                          <use href="#star4" x="884" y="176" width="14" height="14" />
-                          <use href="#star4" x="770" y="52" width="13" height="13" style="color: #d9553f" />
-                        </g>
-                        <g style="color: #8fae8b">
-                          <use href="#star5" x="90" y="470" width="20" height="20" />
-                          <use href="#star5" x="830" y="500" width="20" height="20" />
-                        </g>
-                      </svg>
-                    </div>
-                  </div>
-                </section>
-              </div>
-
-              <!-- 翻页纸（绕书脊卷起） -->
-              <div class="turner" id="turner" aria-hidden="true">
-                <div class="turner__face turner__face--front">
-                  <span class="turner__mark">✦</span>
-                </div>
-                <div class="turner__face turner__face--back">
-                  <span class="turner__mark">✦</span>
-                </div>
-              </div>
-
-              <!-- 封面：绕书脊旋转 -->
-              <div class="cover" id="cover">
-                <div class="cover__front">
-                  <div class="cover__spine" aria-hidden="true">
-                    <svg class="spine__moon" viewBox="0 0 100 100"><use href="#crescentFlat" style="color: #f0b64a" /></svg>
-                    <span class="spine__no">31</span>
-                    <svg class="spine__star" viewBox="-12 -12 24 24"><use href="#star4" style="color: #f0b64a" /></svg>
-                  </div>
-                  <div class="cover__frame" aria-hidden="true"></div>
-                  <div class="cover__plate">
-                    <p class="cover__kicker">家琅特辑 · No. 31</p>
-                    <h1 class="cover__title">月亮立体书</h1>
-                    <p class="cover__en">The Moonlit Pop-up</p>
-                    <div class="cover__rule" aria-hidden="true"><span></span><svg viewBox="-12 -12 24 24"><use href="#star4" style="color: #f0b64a" /></svg><span></span></div>
-                    <p class="cover__sub">献给 家琅 · 三十一岁</p>
-                  </div>
-                  <div class="cover__moon" aria-hidden="true">
-                    <svg viewBox="0 0 240 200">
-                      <circle cx="128" cy="100" r="92" fill="url(#haloG)" />
-                      <use href="#crescentMoon" x="52" y="26" width="150" height="150" />
-                      <use href="#star4" x="24" y="34" width="22" height="22" style="color: #f0b64a" />
-                      <use href="#star4" x="198" y="52" width="16" height="16" style="color: #f0b64a" />
-                      <use href="#star4" x="176" y="150" width="20" height="20" style="color: #f0b64a" />
-                      <use href="#star4" x="34" y="140" width="13" height="13" style="color: #d9553f" />
-                    </svg>
-                  </div>
-                  <button class="ribbon" id="ribbon" type="button" aria-label="点书签，翻开这本书">
-                    <span class="ribbon__band" aria-hidden="true"></span>
-                    <span class="ribbon__tail" aria-hidden="true"></span>
-                  </button>
-                </div>
-                <div class="cover__back">
-                  <div class="endpaper">
-                    <svg viewBox="0 0 400 544" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                      <rect width="400" height="544" fill="#1b2a4a" />
-                      <rect width="400" height="544" fill="url(#haloG)" opacity="0.5" />
-                      <!-- 星图环 -->
-                      <g fill="none" stroke="#f0b64a" opacity="0.5">
-                        <circle cx="200" cy="236" r="150" stroke-width="1.4" />
-                        <circle cx="200" cy="236" r="140" stroke-width="1" stroke-dasharray="2 9" />
-                        <circle cx="200" cy="236" r="96" stroke-width="0.8" stroke-dasharray="1 8" opacity="0.7" />
-                        <path d="M200 80 V392 M44 236 H356" stroke-width="0.8" opacity="0.45" />
-                      </g>
-                      <!-- 星点 -->
-                      <g fill="#f4e9d3">
-                        <circle cx="38" cy="52" r="1.6" /><circle cx="92" cy="30" r="1.1" /><circle cx="150" cy="66" r="1.8" />
-                        <circle cx="232" cy="40" r="1.2" /><circle cx="300" cy="74" r="2" /><circle cx="356" cy="36" r="1.3" />
-                        <circle cx="62" cy="132" r="1.1" /><circle cx="330" cy="128" r="1.4" /><circle cx="20" cy="248" r="1.5" />
-                        <circle cx="382" cy="230" r="1.6" /><circle cx="58" cy="330" r="1.2" /><circle cx="344" cy="318" r="1.3" />
-                        <circle cx="118" cy="392" r="1.5" /><circle cx="282" cy="386" r="1.1" /><circle cx="196" cy="70" r="1.3" />
-                        <circle cx="96" cy="206" r="1" opacity="0.8" /><circle cx="312" cy="196" r="1.1" opacity="0.8" />
-                        <circle cx="140" cy="306" r="1" opacity="0.8" /><circle cx="268" cy="300" r="1" opacity="0.8" />
-                      </g>
-                      <!-- 家琅座连线 -->
-                      <g fill="none" stroke="#f0b64a" stroke-width="1.2" opacity="0.7">
-                        <path d="M84 158 L128 176 L120 232 L76 246 Z" />
-                        <path d="M128 176 L164 146 L196 120" />
-                        <path d="M196 120 L244 134 L286 164" />
-                        <path d="M286 164 L316 216 L300 268 L262 300" />
-                        <path d="M84 158 L60 206 L76 246" />
-                        <path d="M262 300 L214 328 L160 316 L120 286 L120 232" />
-                      </g>
-                      <g style="color: #f0b64a">
-                        <use href="#star4" x="70" y="144" width="28" height="28" />
-                        <use href="#star4" x="114" y="162" width="26" height="26" />
-                        <use href="#star4" x="152" y="132" width="22" height="22" />
-                        <use href="#star4" x="184" y="106" width="24" height="24" />
-                        <use href="#star4" x="232" y="120" width="24" height="24" />
-                        <use href="#star4" x="274" y="150" width="26" height="26" />
-                        <use href="#star4" x="304" y="202" width="24" height="24" />
-                        <use href="#star4" x="288" y="254" width="24" height="24" />
-                        <use href="#star4" x="250" y="288" width="24" height="24" />
-                        <use href="#star4" x="202" y="316" width="24" height="24" />
-                        <use href="#star4" x="148" y="304" width="24" height="24" />
-                        <use href="#star4" x="106" y="272" width="26" height="26" />
-                        <use href="#star4" x="108" y="220" width="24" height="24" />
-                        <use href="#star4" x="64" y="194" width="24" height="24" />
-                      </g>
-                      <!-- 星群「家琅!」 -->
-                      <rect x="66" y="310" width="268" height="50" rx="25" fill="#16233d" opacity="0.82" />
-                      <rect x="66" y="310" width="268" height="50" rx="25" fill="none" stroke="#f0b64a" stroke-width="1" opacity="0.45" />
-                      <text x="200" y="270" text-anchor="middle" font-family="'Ma Shan Zheng', 'KaiTi', serif" font-size="96" fill="#f8d68c">家琅!</text>
-                      <text x="200" y="330" text-anchor="middle" font-family="'LXGW WenKai', 'KaiTi', serif" font-size="16" fill="#f4e9d3" letter-spacing="3">家琅座 · 新发现</text>
-                      <text x="200" y="354" text-anchor="middle" font-family="'Fraunces', Georgia, serif" font-style="italic" font-size="13" fill="#f0b64a">Constellation Kalang, discovered 2026</text>
-                      <!-- 藏书票 -->
-                      <text x="200" y="66" text-anchor="middle" font-family="'Space Mono', monospace" font-size="13" fill="#f0b64a" letter-spacing="7">EX LIBRIS</text>
-                      <g fill="none" stroke="#f0b64a" opacity="0.75">
-                        <rect x="44" y="404" width="312" height="100" stroke-width="1.6" />
-                        <rect x="52" y="412" width="296" height="84" stroke-width="1" stroke-dasharray="3 6" />
-                      </g>
-                      <text x="200" y="448" text-anchor="middle" font-family="'LXGW WenKai', 'KaiTi', serif" font-size="19" fill="#f4e9d3" letter-spacing="2">家琅特辑 · No. 31</text>
-                      <text x="200" y="478" text-anchor="middle" font-family="'LXGW WenKai', 'KaiTi', serif" font-size="13" fill="#f0b64a" letter-spacing="2">三十一岁 · 二〇二六年 冬</text>
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="bottom-ui is-hidden" id="bottom-ui">
+        <div class="hint" id="hint" aria-live="polite"></div>
+        <div class="mic" id="mic" aria-hidden="true">
+          <span class="mic__label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 0 0 3.2-3.2V6.2a3.2 3.2 0 0 0-6.4 0V12a3.2 3.2 0 0 0 3.2 3.2zM6.2 11.6a5.8 5.8 0 0 0 11.6 0M12 17.4V21M8.8 21h6.4" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" /></svg>
+            你的呼吸
+          </span>
+          <span class="mic__track"><i id="mic-fill"></i></span>
         </div>
-        <p class="hint" id="hint">点书签，翻开这本书</p>
-      </main>
+        <div class="act" id="act">
+          <span class="act__num" id="act-num">01</span>
+          <span class="act__rule"></span>
+          <span class="act__name" id="act-name">许愿</span>
+          <span class="act__total">/ 04</span>
+        </div>
+      </div>
 
-      <footer class="desk__foot">
-        <span>家琅特辑 · No. 31</span>
-        <span>2026 · 冬</span>
-      </footer>
+      <section class="finale" id="finale" aria-hidden="true">
+        <p class="finale__quote">
+          <span>三十一岁，</span>
+          <em>愿你走到哪儿，哪儿就亮一颗星。</em>
+        </p>
+        <div class="finale__meta">
+          <i></i>
+          <span>Happy Birthday, Kalang</span>
+          <i></i>
+        </div>
+        <div class="finale__actions">
+          <button id="return-btn" class="btn btn--ghost finale__return" type="button">把星星放回夜空 ↺</button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status"></div>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__inner">
+          <div class="loader__star" aria-hidden="true"></div>
+          <p>正在收集星光</p>
+        </div>
+      </div>
     </div>
 
     <script type="module" src="/src/main.js"></script>
