@@ -254,7 +254,7 @@ export class Experience {
       this.phase = mode === 'memory' ? 'memory' : 'forever';
       this.cakeWorld.setVisible(false);
       this.memory.setVisible(true);
-      this.stateTime = 0;
+      this.stateTime = mode === 'forever' ? 4 : 0;
       this.memoryTime = 0;
       this.ui.setAct(mode === 'memory' ? 2 : 3, mode === 'memory' ? '回忆' : '永远');
       if (mode === 'memory') {
@@ -599,21 +599,34 @@ export class Experience {
       this.camera.position.set(x, y, z);
       this.camera.lookAt(targetX, targetY, 0);
     } else {
-      // Memory / Forever: frame the photo with room for the final line underneath.
+      // Memory / Forever: frame the photo with room for the blessing underneath.
+      // As the finale arrives the photo lifts and shrinks a little, so the whole
+      // seven-line verse fits below it without crowding the frame.
       const tanHalf = Math.tan(THREE.MathUtils.degToRad(fov * 0.5));
-      const visibleH = Math.max(PHOTO_H / 0.62, PHOTO_W / 0.88 / aspect);
+      const narrow = aspect < 0.85;
+      const landscape = window.innerHeight < 560 && aspect > 1.5;
+      const toForever = this.phase === 'forever' ? smoothstep(0, 2.6, this.stateTime) : 0;
+      // Shorter windows give the photo slightly less height, so the verse never touches it.
+      const roomy = clamp((window.innerHeight - 620) / 280, 0, 1);
+      const restH = lerp(narrow ? 0.5 : 0.46, narrow ? 0.56 : 0.54, roomy);
+      const restC = lerp(narrow ? 0.325 : 0.318, narrow ? 0.345 : 0.348, roomy);
+      const photoH = landscape ? 0.78 : lerp(0.62, restH, toForever);
+      const photoW = landscape ? 0.46 : lerp(0.88, narrow ? 0.88 : 0.82, toForever);
+      const centerFrac = landscape ? 0.515 : lerp(0.402, restC, toForever);
+      const visibleH = Math.max(PHOTO_H / photoH, PHOTO_W / photoW / aspect);
       const dist = visibleH / (2 * tanHalf);
-      const centerFrac = 0.385;
       const lookY = PHOTO_CENTER_Y - (0.5 - centerFrac) * visibleH;
+      // In short landscape windows the finale sits on the right, so the photo moves left.
+      const sideShift = landscape ? 0.24 * visibleH * aspect : 0;
 
       const introT = easeOutCubic(clamp(this.memoryTime / 7.2));
       const par = smoothstep(6.1, 8.2, this.memoryTime);
       const z = dist + (1 - introT) * 0.9;
-      const camX = px * 0.42 * par;
+      const parX = px * 0.42 * par;
       const camY = lookY + py * 0.24 * par;
 
-      this.camera.position.set(camX, camY, z);
-      this.camera.lookAt(camX * 0.28, camY * 0.28 + lookY * 0.72, 0.12);
+      this.camera.position.set(sideShift + parX, camY, z);
+      this.camera.lookAt(sideShift + parX * 0.28, camY * 0.28 + lookY * 0.72, 0.12);
     }
 
     if (Math.abs(this.camera.fov - fov) > 0.01) {
