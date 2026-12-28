@@ -21,8 +21,6 @@ export class UI {
     this.hint = document.getElementById('hint');
     this.mic = document.getElementById('mic');
     this.micFill = document.getElementById('mic-fill');
-    this.actNum = document.getElementById('act-num');
-    this.actName = document.getElementById('act-name');
 
     this.finale = document.getElementById('finale');
     this.returnBtn = document.getElementById('return-btn');
@@ -84,11 +82,6 @@ export class UI {
 
   setBottomVisible(visible) {
     this.bottomUI.classList.toggle('is-hidden', !visible);
-  }
-
-  setAct(index, name) {
-    this.actNum.textContent = String(index + 1).padStart(2, '0');
-    this.actName.textContent = name;
   }
 
   setHint(html, { delay = 0 } = {}) {

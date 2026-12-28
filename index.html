@@ -59,23 +59,17 @@
           </span>
           <span class="mic__track"><i id="mic-fill"></i></span>
         </div>
-        <div class="act" id="act">
-          <span class="act__num" id="act-num">01</span>
-          <span class="act__rule"></span>
-          <span class="act__name" id="act-name">许愿</span>
-          <span class="act__total">/ 04</span>
-        </div>
       </div>
 
       <section class="finale" id="finale" aria-hidden="true">
         <p class="finale__quote">
-          <span class="finale__lead" style="--i: 0">三十一岁，</span>
-          <span class="finale__verse" style="--i: 1">愿往后的每一年，</span>
-          <span class="finale__verse" style="--i: 2">你都比昨天</span>
-          <span class="finale__verse" style="--i: 3">更自由，更快乐。</span>
-          <span class="finale__turn" style="--i: 4">而我，</span>
-          <em class="finale__vow" style="--i: 5">还想和你一起，</em>
-          <em class="finale__vow finale__vow--peak" style="--i: 6">把这个世界慢慢看遍。</em>
+          <span class="finale__lead" data-text="三十一岁，" style="--i: 0">三十一岁，</span>
+          <span class="finale__verse" data-text="愿往后的每一年，" style="--i: 1">愿往后的每一年，</span>
+          <span class="finale__verse" data-text="你都比昨天" style="--i: 2">你都比昨天</span>
+          <span class="finale__verse" data-text="更自由，更快乐。" style="--i: 3">更自由，更快乐。</span>
+          <span class="finale__turn" data-text="而我，" style="--i: 4">而我，</span>
+          <em class="finale__vow" data-text="还想和你一起，" style="--i: 5">还想和你一起，</em>
+          <em class="finale__vow finale__vow--peak" data-text="把这个世界慢慢看遍。" style="--i: 6">把这个世界慢慢看遍。</em>
         </p>
         <div class="finale__meta">
           <i></i>
@@ -83,7 +77,12 @@
           <i></i>
         </div>
         <div class="finale__actions">
-          <button id="return-btn" class="btn btn--ghost finale__return" type="button">把星星放回夜空 ↺</button>
+          <button id="return-btn" class="btn btn--ghost finale__return" type="button" aria-label="把星星放回夜空，再看一遍" title="再看一遍">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4.2 5.4v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M4.6 9.3a8 8 0 1 1-0.5 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
         </div>
       </section>
 

@@ -187,7 +187,6 @@ export class Experience {
 
     if (this.ui) {
       this.ui.setPhase('wish');
-      this.ui.setAct(0, '许愿');
       this.ui.setHint('');
       this.ui.showMic(false);
     }
@@ -243,7 +242,6 @@ export class Experience {
       this.stateTime = mode === 'wish' ? 0.7 : 9.2;
       this.cakeWorld.wishTime = mode === 'wish' ? 0.7 : mode === 'lit' ? 8.95 : 9.8;
       this.debugHold = mode === 'lit';
-      this.ui.setAct(0, '许愿');
       this._setMood({ glow: 0.8, warmth: 0.86, mode: 0, bloom: 0.62 });
       this.mood = { ...this.moodTarget };
       this.backdrop.setMood(this.mood);
@@ -256,7 +254,6 @@ export class Experience {
       this.memory.setVisible(true);
       this.stateTime = mode === 'forever' ? 4 : 0;
       this.memoryTime = 0;
-      this.ui.setAct(mode === 'memory' ? 2 : 3, mode === 'memory' ? '回忆' : '永远');
       if (mode === 'memory') {
         this.ui.setHint('想对你说');
         this.memoryHintShown = true;
@@ -423,7 +420,6 @@ export class Experience {
     this._whooshed = false;
 
     if (this.ui) {
-      this.ui.setAct(1, '此刻');
       this._refreshBlowHint();
       this.ui.showMic(this.micAvailable);
       if (this.micRequested && !this.micAvailable) {
@@ -510,7 +506,6 @@ export class Experience {
 
     if (this.ui) {
       this.ui.setBottomVisible(true);
-      this.ui.setAct(2, '回忆');
       this.ui.showMic(false);
       this.ui.setHint('想对你说', { delay: 1900 });
     }
@@ -521,7 +516,6 @@ export class Experience {
     this.phase = 'forever';
     this.stateTime = 0;
     if (this.ui) {
-      this.ui.setAct(3, '永远');
       this.ui.showFinale();
     }
     this.audio.finale();

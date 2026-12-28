@@ -500,7 +500,7 @@ button {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Bottom UI (dark scenes): hint, breath meter, act label             */
+/*  Bottom UI (dark scenes): hint and breath meter                      */
 /* ------------------------------------------------------------------ */
 
 .bottom-ui {
@@ -608,40 +608,6 @@ button {
   transition: transform 0.09s linear;
 }
 
-.act {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--f-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.24em;
-  color: rgba(246, 234, 215, 0.55);
-  transition: opacity 0.8s ease;
-}
-
-.act__num {
-  color: var(--gold-bright);
-}
-
-.act__rule {
-  display: block;
-  width: 26px;
-  height: 1px;
-  background: rgba(232, 183, 107, 0.45);
-}
-
-.act__name {
-  color: rgba(246, 234, 215, 0.8);
-  font-family: var(--f-body);
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
-}
-
-.act__total {
-  padding-left: 2px;
-  color: rgba(246, 234, 215, 0.32);
-}
-
 /* ------------------------------------------------------------------ */
 /*  Finale over the golden Venice                                      */
 /* ------------------------------------------------------------------ */
@@ -734,6 +700,174 @@ button {
   letter-spacing: 0.05em;
 }
 
+/* ------------------------------------------------------------------ */
+/*  Stardust gold lettering: the verse is set in gold foil with tiny   */
+/*  star grains, a slow sheen and twinkling sparkles inside the glyphs */
+/* ------------------------------------------------------------------ */
+
+.finale__quote .finale__lead,
+.finale__quote .finale__verse,
+.finale__quote .finale__turn,
+.finale__quote .finale__vow {
+  position: relative;
+  color: #efcf98;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.86);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .finale__quote .finale__lead,
+  .finale__quote .finale__verse,
+  .finale__quote .finale__turn,
+  .finale__quote .finale__vow {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image:
+      radial-gradient(circle at 28% 34%, #ffffff 0 0.125em, rgba(255, 248, 222, 0.98) 0.16em, rgba(255, 208, 126, 0.5) 0.24em, transparent 0.34em),
+      radial-gradient(circle at 68% 70%, #fffbea 0 0.1em, rgba(255, 234, 176, 0.95) 0.13em, rgba(255, 206, 130, 0.35) 0.2em, transparent 0.3em),
+      radial-gradient(circle at 44% 58%, #ffffff 0 0.08em, rgba(255, 240, 196, 0.9) 0.105em, transparent 0.2em),
+      radial-gradient(circle at 16% 76%, #fff6dd 0 0.06em, rgba(255, 226, 160, 0.8) 0.085em, transparent 0.17em),
+      radial-gradient(ellipse 0.52em 0.05em at 50% 50%, #ffffff 0 36%, rgba(255, 238, 186, 0.6) 55%, transparent 74%),
+      radial-gradient(ellipse 0.05em 0.52em at 50% 50%, #ffffff 0 36%, rgba(255, 238, 186, 0.6) 55%, transparent 74%),
+      radial-gradient(ellipse 0.36em 0.042em at 50% 50%, #fff7dd 0 36%, transparent 72%),
+      radial-gradient(ellipse 0.042em 0.36em at 50% 50%, #fff7dd 0 36%, transparent 72%),
+      linear-gradient(104deg, #9c6624 0%, #c48f3e 13%, #e9c178 26%, #b78236 40%, #8f5b1f 53%, #d5a252 67%, #f2d494 80%, #b8833a 93%, #9c6624 100%);
+    background-size:
+      1.02em 0.86em,
+      0.82em 0.96em,
+      0.64em 0.72em,
+      0.52em 0.58em,
+      1.7em 1.7em,
+      1.7em 1.7em,
+      2.3em 2.3em,
+      2.3em 2.3em,
+      230% 100%;
+    background-position:
+      0.06em 0.03em,
+      0.26em 0.22em,
+      0.4em 0.48em,
+      0.16em 0.3em,
+      0.12em 0.34em,
+      0.12em 0.34em,
+      0.8em 0.6em,
+      0.8em 0.6em,
+      0% 50%;
+    background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+    text-shadow: 0 0 20px rgba(255, 186, 96, 0.32), 0 2px 20px rgba(0, 0, 0, 0.82);
+  }
+
+  .finale__quote .finale__lead::before,
+  .finale__quote .finale__verse::before,
+  .finale__quote .finale__turn::before,
+  .finale__quote .finale__vow::before,
+  .finale__quote .finale__lead::after,
+  .finale__quote .finale__verse::after,
+  .finale__quote .finale__turn::after,
+  .finale__quote .finale__vow::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding-left: inherit;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-repeat: repeat;
+    text-shadow: none;
+    pointer-events: none;
+  }
+
+  /* a soft band of light that travels across each line */
+  .finale__quote .finale__lead::before,
+  .finale__quote .finale__verse::before,
+  .finale__quote .finale__turn::before,
+  .finale__quote .finale__vow::before {
+    background-image: linear-gradient(
+      108deg,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 250, 232, 0.95) 48%,
+      rgba(255, 236, 190, 0.65) 53%,
+      rgba(255, 255, 255, 0) 61%
+    );
+    background-size: 260% 100%;
+    background-position: 0% 0;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: finaleSheen 5.6s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.45s + 1.1s);
+  }
+
+  /* twinkling star glints scattered over the strokes */
+  .finale__quote .finale__lead::after,
+  .finale__quote .finale__verse::after,
+  .finale__quote .finale__turn::after,
+  .finale__quote .finale__vow::after {
+    background-image:
+      radial-gradient(circle at 30% 34%, #ffffff 0 0.2em, rgba(255, 250, 228, 0.98) 0.25em, rgba(255, 206, 120, 0.55) 0.36em, transparent 0.52em),
+      radial-gradient(circle at 72% 66%, #fffbe8 0 0.15em, rgba(255, 238, 186, 0.95) 0.19em, rgba(255, 208, 130, 0.4) 0.3em, transparent 0.42em),
+      radial-gradient(ellipse 0.82em 0.062em at 50% 50%, #ffffff 0 34%, rgba(255, 240, 196, 0.65) 52%, transparent 74%),
+      radial-gradient(ellipse 0.062em 0.82em at 50% 50%, #ffffff 0 34%, rgba(255, 240, 196, 0.65) 52%, transparent 74%),
+      radial-gradient(ellipse 0.5em 0.05em at 50% 50%, #fff8e0 0 34%, transparent 72%),
+      radial-gradient(ellipse 0.05em 0.5em at 50% 50%, #fff8e0 0 34%, transparent 72%);
+    background-size: 1.5em 1.25em, 1.12em 1.4em, 2em 2em, 2em 2em, 1.35em 1.35em, 1.35em 1.35em;
+    background-position: 0.12em 0.1em, 0.5em 0.42em, 0.4em 0.86em, 0.4em 0.86em, 0.72em 0.3em, 0.72em 0.3em;
+    opacity: 0;
+    animation: finaleTwinkle 3.1s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.58s + 0.5s);
+  }
+}
+
+@keyframes finaleSheen {
+  0% {
+    background-position: 0% 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  44% {
+    background-position: 72% 0;
+    opacity: 1;
+  }
+  52%,
+  100% {
+    background-position: 72% 0;
+    opacity: 0;
+  }
+}
+
+@keyframes finaleTwinkle {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.4;
+  }
+  28% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.22;
+  }
+  52% {
+    opacity: 1;
+  }
+  64% {
+    opacity: 0.5;
+  }
+  78% {
+    opacity: 0.95;
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .finale__meta {
   display: flex;
   align-items: center;
@@ -815,10 +949,29 @@ button {
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s ease, border-color 0.5s ease, color 0.5s ease, background-color 0.5s ease;
 }
 
-.finale__return {
-  padding: 10px 26px;
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
+.btn.finale__return {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  gap: 0;
+  border-radius: 50%;
+}
+
+.finale__return svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.finale__return:hover svg,
+.finale__return:focus-visible svg {
+  transform: rotate(-75deg);
+}
+
+.finale__return:focus-visible {
+  outline: 1px solid rgba(232, 183, 107, 0.65);
+  outline-offset: 4px;
 }
 
 .btn--ghost {
@@ -1022,9 +1175,14 @@ button {
     padding-left: 0.2em;
   }
 
-  .finale__return {
-    padding: 9px 22px;
-    font-size: 0.74rem;
+  .btn.finale__return {
+    width: 42px;
+    height: 42px;
+  }
+
+  .finale__return svg {
+    width: 19px;
+    height: 19px;
   }
 
   .btn--ghost {
@@ -1108,10 +1266,14 @@ button {
     margin-top: 6px;
   }
 
-  .finale__return {
-    padding: 7px 16px;
-    font-size: 0.66rem;
-    letter-spacing: 0.18em;
+  .btn.finale__return {
+    width: 36px;
+    height: 36px;
+  }
+
+  .finale__return svg {
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -1136,6 +1298,22 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .loader__star {
     animation: none;
+  }
+
+  .finale__quote .finale__lead::before,
+  .finale__quote .finale__verse::before,
+  .finale__quote .finale__turn::before,
+  .finale__quote .finale__vow::before {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .finale__quote .finale__lead::after,
+  .finale__quote .finale__verse::after,
+  .finale__quote .finale__turn::after,
+  .finale__quote .finale__vow::after {
+    animation: none !important;
+    opacity: 0.6;
   }
 
   .sky__title,
