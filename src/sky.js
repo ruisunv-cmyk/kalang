@@ -63,48 +63,83 @@ function makeGlow(size = 256) {
   const ctx = c.getContext('2d');
   const h = size / 2;
   const g = ctx.createRadialGradient(h, h, 0, h, h, h);
-  g.addColorStop(0, 'rgba(255, 246, 222, 0.95)');
-  g.addColorStop(0.14, 'rgba(255, 232, 178, 0.6)');
-  g.addColorStop(0.34, 'rgba(255, 208, 128, 0.2)');
-  g.addColorStop(0.62, 'rgba(255, 190, 100, 0.05)');
-  g.addColorStop(1, 'rgba(255, 180, 90, 0)');
+  g.addColorStop(0, 'rgba(255, 249, 234, 0.92)');
+  g.addColorStop(0.1, 'rgba(255, 240, 206, 0.5)');
+  g.addColorStop(0.26, 'rgba(255, 226, 170, 0.17)');
+  g.addColorStop(0.5, 'rgba(255, 214, 150, 0.045)');
+  g.addColorStop(0.78, 'rgba(255, 205, 140, 0.012)');
+  g.addColorStop(1, 'rgba(255, 200, 130, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
   return c;
 }
 
-function makeSpark(size = 128) {
+/* One star: a wide quiet halo, a round white core, four needle spikes and
+   four fainter diagonal pinions. The spikes are drawn as thin tapered
+   triangles so the space between them stays dark — it reads as light, not
+   as a diamond sticker. */
+function makeSpark(size = 160) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d');
   const h = size / 2;
-  const R = size * 0.32;
-  const k = R * 0.2;
+  const R = size * 0.4;
 
+  // soft atmospheric halo
   const g = ctx.createRadialGradient(h, h, 0, h, h, h);
-  g.addColorStop(0, 'rgba(255, 246, 220, 0.9)');
-  g.addColorStop(0.2, 'rgba(255, 226, 160, 0.42)');
-  g.addColorStop(0.5, 'rgba(255, 205, 120, 0.11)');
-  g.addColorStop(1, 'rgba(255, 200, 110, 0)');
+  g.addColorStop(0, 'rgba(255, 249, 234, 0.42)');
+  g.addColorStop(0.1, 'rgba(255, 239, 206, 0.2)');
+  g.addColorStop(0.3, 'rgba(255, 224, 172, 0.06)');
+  g.addColorStop(0.62, 'rgba(255, 212, 155, 0.014)');
+  g.addColorStop(1, 'rgba(255, 206, 145, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
 
-  ctx.beginPath();
-  ctx.moveTo(h, h - R);
-  ctx.quadraticCurveTo(h + k, h - k, h + R, h);
-  ctx.quadraticCurveTo(h + k, h + k, h, h + R);
-  ctx.quadraticCurveTo(h - k, h + k, h - R, h);
-  ctx.quadraticCurveTo(h - k, h - k, h, h - R);
-  ctx.closePath();
-  ctx.fillStyle = '#fffaf0';
-  ctx.fill();
+  const spike = (len, halfW, alpha) => {
+    const lg = ctx.createLinearGradient(0, 0, len, 0);
+    lg.addColorStop(0, `rgba(255, 253, 246, ${alpha})`);
+    lg.addColorStop(0.22, `rgba(255, 245, 220, ${alpha * 0.62})`);
+    lg.addColorStop(0.55, `rgba(255, 230, 180, ${alpha * 0.18})`);
+    lg.addColorStop(1, 'rgba(255, 214, 150, 0)');
+    ctx.fillStyle = lg;
+    ctx.beginPath();
+    ctx.moveTo(0, -halfW);
+    ctx.lineTo(len, 0);
+    ctx.lineTo(0, halfW);
+    ctx.closePath();
+    ctx.fill();
+  };
 
-  const cg = ctx.createRadialGradient(h, h, 0, h, h, R * 0.44);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.save();
+  ctx.translate(h, h);
+  // diagonal pinions, short and faint
+  for (let i = 0; i < 4; i++) {
+    ctx.save();
+    ctx.rotate(Math.PI / 4 + (i * Math.PI) / 2);
+    spike(R * 0.42, R * 0.026, 0.26);
+    ctx.restore();
+  }
+  // the four main needles
+  for (let i = 0; i < 4; i++) {
+    ctx.save();
+    ctx.rotate((i * Math.PI) / 2);
+    spike(R, R * 0.056, 0.95);
+    ctx.restore();
+  }
+  ctx.restore();
+  ctx.globalCompositeOperation = 'source-over';
+
+  // round white-hot core
+  const cr = R * 0.21;
+  const cg = ctx.createRadialGradient(h, h, 0, h, h, cr);
   cg.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  cg.addColorStop(1, 'rgba(255, 240, 205, 0)');
+  cg.addColorStop(0.34, 'rgba(255, 252, 242, 0.94)');
+  cg.addColorStop(0.68, 'rgba(255, 244, 220, 0.42)');
+  cg.addColorStop(1, 'rgba(255, 240, 210, 0)');
   ctx.fillStyle = cg;
   ctx.beginPath();
-  ctx.arc(h, h, R * 0.44, 0, TAU);
+  ctx.arc(h, h, cr, 0, TAU);
   ctx.fill();
   return c;
 }
@@ -115,9 +150,9 @@ function makeDot(size = 64) {
   const ctx = c.getContext('2d');
   const h = size / 2;
   const g = ctx.createRadialGradient(h, h, 0, h, h, h);
-  g.addColorStop(0, 'rgba(255, 244, 214, 0.95)');
-  g.addColorStop(0.3, 'rgba(255, 220, 150, 0.5)');
-  g.addColorStop(1, 'rgba(255, 200, 110, 0)');
+  g.addColorStop(0, 'rgba(255, 247, 230, 0.95)');
+  g.addColorStop(0.28, 'rgba(255, 228, 180, 0.42)');
+  g.addColorStop(1, 'rgba(255, 208, 140, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
   return c;
@@ -238,18 +273,45 @@ export class Sky {
   _makeBgStars() {
     const rnd = mulberry32(20261231);
     const list = [];
-    for (let i = 0; i < 98; i++) {
-      const big = i < 7;
+    const add = (o) =>
       list.push({
-        x: rnd(),
-        y: rnd(),
-        r: 0.5 + rnd() * 1.1,
-        s: 0.02 + rnd() * 0.018,
-        a: big ? 0.34 + rnd() * 0.28 : 0.12 + rnd() * 0.38,
+        rot: rnd() * 0.6 - 0.3,
         sp: 0.35 + rnd() * 1.5,
         ph: rnd() * TAU,
-        rot: rnd() * 0.6 - 0.3,
-        big,
+        big: false,
+        ...o,
+      });
+
+    // A faint river of dust drifting from lower-left to upper-right.
+    for (let i = 0; i < 46; i++) {
+      const t = rnd();
+      add({
+        x: 0.02 + t * 0.94 + (rnd() - 0.5) * 0.07,
+        y: 0.9 - t * 0.78 + (rnd() - 0.5) * 0.1,
+        r: 0.32 + rnd() * 0.5,
+        s: 0,
+        a: 0.1 + rnd() * 0.22,
+      });
+    }
+    // Scattered field stars.
+    for (let i = 0; i < 112; i++) {
+      add({
+        x: rnd(),
+        y: rnd(),
+        r: 0.38 + rnd() * 0.92,
+        s: 0,
+        a: 0.12 + rnd() * 0.36,
+      });
+    }
+    // A few brighter pinpoints with tiny flares.
+    for (let i = 0; i < 6; i++) {
+      add({
+        x: rnd(),
+        y: rnd() * 0.82,
+        r: 0,
+        s: 0.018 + rnd() * 0.015,
+        a: 0.42 + rnd() * 0.28,
+        big: true,
       });
     }
     return list;
@@ -260,9 +322,9 @@ export class Sky {
     const vh = this.vh;
     this.home = { x: vw * 0.5, y: vh * 0.56 };
 
-    const s = Math.min(vw * (vw < 640 ? 0.78 : 0.6), vh * 0.5) / GRID_W;
-    this.baseSize = clamp(s * 0.62, 15, 30);
-    this.heroSize = clamp(Math.min(vw, vh) * 0.085, 44, 76);
+    const s = Math.min(vw * (vw < 640 ? 0.72 : 0.56), vh * 0.46) / GRID_W;
+    this.baseSize = clamp(s * 0.58, 13, 27);
+    this.heroSize = clamp(Math.min(vw, vh) * 0.08, 40, 68);
 
     const cy = vh * (this.mode === 'return' ? 0.4 : 0.44);
     this.constellation = { x: vw / 2, y: cy, s };
@@ -624,7 +686,7 @@ export class Sky {
         this._spawnDust(
           c.x + (Math.random() - 0.5) * c.s * 13,
           c.y + (Math.random() - 0.5) * c.s * 9 + 24,
-          { vy: -9, spread: 4, size: 7, life: 2.6, alpha: 0.5 },
+          { vy: -9, spread: 4, size: 4.4, life: 2.6, alpha: 0.42 },
         );
       }
     }
@@ -651,9 +713,12 @@ export class Sky {
   }
 
   _blitHero(ctx, x, y, size, alpha, rot) {
-    const halo = size * 4.2;
-    ctx.globalAlpha = clamp(alpha * 0.8, 0, 1);
-    ctx.drawImage(this.sprites.glow, x - halo / 2, y - halo / 2, halo, halo);
+    const outer = size * 5.4;
+    ctx.globalAlpha = clamp(alpha * 0.5, 0, 1);
+    ctx.drawImage(this.sprites.glow, x - outer / 2, y - outer / 2, outer, outer);
+    const inner = size * 2.1;
+    ctx.globalAlpha = clamp(alpha * 0.6, 0, 1);
+    ctx.drawImage(this.sprites.glow, x - inner / 2, y - inner / 2, inner, inner);
     this._blitSparkle(ctx, x, y, size, alpha, rot);
     ctx.globalAlpha = 1;
   }
@@ -733,7 +798,7 @@ export class Sky {
         if (s.hero) {
           alpha = Math.min(1, alpha * 1.1);
           const gs = size * 4.6;
-          ctx.globalAlpha = clamp(alpha * 0.7, 0, 1);
+          ctx.globalAlpha = clamp(alpha * 0.52, 0, 1);
           ctx.drawImage(sp.glow, s.x - gs / 2, s.y - gs / 2, gs, gs);
         }
         this._blitSparkle(ctx, s.x, s.y, size, alpha, s.rot);
@@ -789,9 +854,9 @@ export class Sky {
     // ---- the stars come home
     if (this.mode === 'return') {
       const c = this.constellation;
-      const gs = c.s * 22;
+      const gs = c.s * 34;
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = 0.26 + 0.05 * Math.sin(t * 0.8);
+      ctx.globalAlpha = 0.07 + 0.018 * Math.sin(t * 0.8);
       ctx.drawImage(sp.glow, c.x - gs / 2, c.y - gs / 2, gs, gs);
       ctx.globalAlpha = 1;
       for (const s of this.stars) {
@@ -799,7 +864,7 @@ export class Sky {
         const size = this.baseSize * s.size * (s.hero ? 1.5 : 1);
         if (s.hero) {
           const g2 = size * 4.8;
-          ctx.globalAlpha = clamp(tw * 0.7, 0, 1);
+          ctx.globalAlpha = clamp(tw * 0.52, 0, 1);
           ctx.drawImage(sp.glow, s.x - g2 / 2, s.y - g2 / 2, g2, g2);
         }
         this._blitSparkle(ctx, s.x, s.y, size, 0.5 + 0.5 * tw, s.rot);

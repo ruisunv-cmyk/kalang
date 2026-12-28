@@ -10,9 +10,11 @@ async function waitForFonts() {
     const load = (spec, text) => document.fonts.load(spec, text).catch(() => null);
     await Promise.race([
       Promise.all([
+        load('300 40px "Noto Serif SC"', '今晚，你有一颗星'),
+        load('400 16px "Noto Serif SC"', '三十一岁，一颗星变成三十一颗。'),
         load('500 40px "LXGW WenKai"', '今晚，你有一颗星给家琅'),
         load('400 16px "LXGW WenKai"', '三十一岁，一颗星变成三十一颗。'),
-        load('italic 500 24px "Fraunces"', 'Tonight, you have a star'),
+        load('italic 500 24px "Fraunces"', 'Tonight, you have a star 31'),
         document.fonts.ready,
       ]),
       new Promise((resolve) => window.setTimeout(resolve, 2200)),
