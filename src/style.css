@@ -295,8 +295,7 @@ button {
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .sky__h1,
-  .sky__bless {
+  .sky__h1 {
     background-image: linear-gradient(180deg, #fffef9 0%, #faf2e2 46%, #eedcbc 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -504,15 +503,21 @@ button {
 }
 
 .sky__bless {
+  position: relative;
   margin: 0 0 clamp(24px, 3.8vh, 36px);
-  font-family: var(--f-serif);
-  font-weight: 300;
-  font-size: clamp(23px, 3.15vw, 38px);
-  line-height: 1.66;
-  letter-spacing: 0.16em;
-  padding-left: 0.16em;
-  color: #fbf5e8;
-  text-shadow: 0 2px 30px rgba(2, 14, 48, 0.58);
+  font-family: var(--f-body);
+  font-weight: 500;
+  font-size: clamp(24px, 3.2vw, 40px);
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  color: #ffe3ad;
+  text-shadow: 0 2px 26px rgba(2, 14, 48, 0.55);
+}
+
+.sky__bless-line {
+  position: relative;
+  display: block;
 }
 
 .sky__again {
@@ -523,7 +528,7 @@ button {
   border: 1px solid rgba(255, 246, 226, 0.26);
   border-radius: 999px;
   background: rgba(8, 28, 78, 0.24);
-  color: rgba(255, 249, 236, 0.9);
+  color: #ffe9bf;
   font-family: var(--f-serif);
   font-weight: 400;
   font-size: 13px;
@@ -532,6 +537,7 @@ button {
   white-space: nowrap;
   cursor: pointer;
   backdrop-filter: blur(10px);
+  text-shadow: 0 0 14px rgba(255, 198, 104, 0.4);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 34px rgba(2, 12, 44, 0.28);
   transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.4s var(--ease-out),
     box-shadow 0.4s ease;
@@ -545,14 +551,15 @@ button {
   flex: none;
   width: 14px;
   height: 14px;
-  opacity: 0.85;
+  color: #ffe3ad;
+  opacity: 0.9;
   transition: transform 0.7s var(--ease-out), opacity 0.4s ease;
 }
 
 .sky__again:hover {
-  background: rgba(255, 246, 226, 0.1);
-  border-color: rgba(255, 226, 176, 0.72);
-  color: #fff3d8;
+  background: rgba(255, 246, 226, 0.12);
+  border-color: rgba(255, 226, 176, 0.82);
+  color: #fff6dd;
   transform: translateY(-1px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 40px rgba(2, 12, 44, 0.36),
     0 0 26px rgba(255, 214, 140, 0.12);
@@ -561,6 +568,146 @@ button {
 .sky__again:hover svg {
   transform: rotate(-70deg);
   opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Return-page blessing in stardust gold: soft kai lettering filled   */
+/*  with sugar-bright star grains, four-point mini stars, a slow sheen */
+/*  and twinkling glints — golden even against the azure horizon.      */
+/* ------------------------------------------------------------------ */
+
+.sky__bless {
+  filter: drop-shadow(0 2px 2px rgba(2, 14, 52, 0.46)) drop-shadow(0 0 18px rgba(255, 196, 92, 0.42))
+    drop-shadow(0 14px 32px rgba(2, 12, 44, 0.38));
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .sky__bless-line {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image:
+      radial-gradient(circle at 30% 32%, #ffffff 0 0.18em, rgba(255, 252, 232, 0.98) 0.225em, rgba(255, 216, 136, 0.6) 0.33em, transparent 0.46em),
+      radial-gradient(circle at 68% 70%, #fffdf0 0 0.145em, rgba(255, 242, 196, 0.96) 0.19em, rgba(255, 210, 134, 0.45) 0.28em, transparent 0.41em),
+      radial-gradient(circle at 46% 56%, #ffffff 0 0.12em, rgba(255, 246, 210, 0.94) 0.155em, transparent 0.28em),
+      radial-gradient(circle at 16% 74%, #fff8e2 0 0.1em, rgba(255, 230, 168, 0.88) 0.13em, transparent 0.24em),
+      radial-gradient(circle at 82% 26%, #ffffff 0 0.09em, rgba(255, 238, 190, 0.88) 0.115em, transparent 0.23em),
+      radial-gradient(ellipse 0.74em 0.068em at 50% 50%, #ffffff 0 34%, rgba(255, 244, 200, 0.7) 52%, transparent 74%),
+      radial-gradient(ellipse 0.068em 0.74em at 50% 50%, #ffffff 0 34%, rgba(255, 244, 200, 0.7) 52%, transparent 74%),
+      radial-gradient(ellipse 0.52em 0.058em at 50% 50%, #fffbe8 0 34%, transparent 72%),
+      radial-gradient(ellipse 0.058em 0.52em at 50% 50%, #fffbe8 0 34%, transparent 72%),
+      linear-gradient(104deg, #a8691a 0%, #d99a2e 12%, #f8d272 26%, #c98d2c 40%, #9c6218 53%, #e9b650 67%, #ffe9a6 80%, #c98d2c 92%, #a8691a 100%);
+    background-size:
+      1.28em 1.06em,
+      1.02em 1.18em,
+      0.8em 0.88em,
+      0.66em 0.72em,
+      0.7em 0.76em,
+      2.1em 2.1em,
+      2.1em 2.1em,
+      2.7em 2.7em,
+      2.7em 2.7em,
+      230% 100%;
+    background-position:
+      0.06em 0.02em,
+      0.32em 0.22em,
+      0.46em 0.54em,
+      0.14em 0.3em,
+      0.56em 0.1em,
+      0.1em 0.38em,
+      0.1em 0.38em,
+      0.74em 0.66em,
+      0.74em 0.66em,
+      0% 50%;
+    background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+    text-shadow: none;
+  }
+
+  .sky__bless-line::before,
+  .sky__bless-line::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding-left: inherit;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-repeat: repeat;
+    text-shadow: none;
+    pointer-events: none;
+  }
+
+  /* a soft band of light that travels across each line */
+  .sky__bless-line::before {
+    background-image: linear-gradient(
+      108deg,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 252, 238, 0.96) 48%,
+      rgba(255, 238, 194, 0.66) 53%,
+      rgba(255, 255, 255, 0) 61%
+    );
+    background-size: 260% 100%;
+    background-position: 0% 0;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: finaleSheen 5.2s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.5s + 1s);
+  }
+
+  /* twinkling star glints scattered over the strokes */
+  .sky__bless-line::after {
+    background-image:
+      radial-gradient(circle at 30% 34%, #ffffff 0 0.24em, rgba(255, 252, 234, 0.98) 0.3em, rgba(255, 208, 124, 0.6) 0.42em, transparent 0.6em),
+      radial-gradient(circle at 72% 66%, #fffbe8 0 0.18em, rgba(255, 240, 190, 0.95) 0.23em, rgba(255, 210, 134, 0.45) 0.35em, transparent 0.48em),
+      radial-gradient(ellipse 0.98em 0.072em at 50% 50%, #ffffff 0 34%, rgba(255, 242, 200, 0.68) 52%, transparent 74%),
+      radial-gradient(ellipse 0.072em 0.98em at 50% 50%, #ffffff 0 34%, rgba(255, 242, 200, 0.68) 52%, transparent 74%),
+      radial-gradient(ellipse 0.6em 0.056em at 50% 50%, #fff8e0 0 34%, transparent 72%),
+      radial-gradient(ellipse 0.056em 0.6em at 50% 50%, #fff8e0 0 34%, transparent 72%);
+    background-size: 1.75em 1.45em, 1.3em 1.6em, 2.25em 2.25em, 2.25em 2.25em, 1.55em 1.55em, 1.55em 1.55em;
+    background-position: 0.12em 0.1em, 0.52em 0.44em, 0.42em 0.9em, 0.42em 0.9em, 0.74em 0.3em, 0.74em 0.3em;
+    opacity: 0;
+    animation: finaleTwinkle 2.9s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * -0.62s + 0.4s);
+  }
+}
+
+/* two little stars keeping the blessing company */
+.sky__finale::before,
+.sky__finale::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(150deg, #fffdf2 0%, #ffe6a8 46%, #f0b64a 100%);
+  clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
+  filter: drop-shadow(0 0 9px rgba(255, 214, 130, 0.85));
+  pointer-events: none;
+  animation: skyStarTwinkle 2.8s ease-in-out infinite;
+}
+
+.sky__finale::before {
+  top: 0.42em;
+  left: clamp(-46px, -3.2vw, -26px);
+}
+
+.sky__finale::after {
+  right: clamp(-44px, -3vw, -24px);
+  bottom: 5.2em;
+  width: 9px;
+  height: 9px;
+  animation-delay: -1.35s;
+}
+
+@keyframes skyStarTwinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.66) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(22deg);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -1351,9 +1498,21 @@ button {
   }
 
   .sky__bless {
-    font-size: 22px;
-    letter-spacing: 0.12em;
-    line-height: 1.6;
+    font-size: 23px;
+    letter-spacing: 0.1em;
+    line-height: 1.62;
+  }
+
+  .sky__finale::before {
+    left: -26px;
+    width: 11px;
+    height: 11px;
+  }
+
+  .sky__finale::after {
+    right: -24px;
+    width: 8px;
+    height: 8px;
   }
 
   .sky__finale {
@@ -1547,6 +1706,22 @@ button {
   }
 
   .sky__hint-rule {
+    opacity: 0.8;
+  }
+
+  .sky__bless-line::before {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .sky__bless-line::after {
+    animation: none !important;
+    opacity: 0.65;
+  }
+
+  .sky__finale::before,
+  .sky__finale::after {
+    animation: none;
     opacity: 0.8;
   }
 
