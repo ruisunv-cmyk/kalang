@@ -28,14 +28,6 @@
 }
 
 @font-face {
-  font-family: 'Fraunces';
-  src: url('/assets/fraunces-italic.woff2') format('woff2');
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
   font-family: 'Cormorant';
   src: url('/assets/cormorant-italic.woff2') format('woff2');
   font-weight: 400;
@@ -78,8 +70,7 @@
   --f-body: 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', serif;
   --f-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   --f-brush: 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
-  --f-en: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --f-brand: 'Cormorant', 'Fraunces', Georgia, 'Times New Roman', serif;
+  --f-brand: 'Cormorant', Georgia, 'Times New Roman', serif;
   --f-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
@@ -261,34 +252,6 @@ button {
   transition: opacity 0.8s ease;
 }
 
-/* Italic serif whisper, held between two hairlines. */
-.sky__eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 1.7vw, 22px);
-  margin: 0 0 clamp(15px, 2.3vh, 26px);
-  font-family: var(--f-en);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(13px, 1.2vw, 17px);
-  line-height: 1;
-  letter-spacing: 0.035em;
-  color: rgba(206, 226, 255, 0.8);
-  text-shadow: 0 1px 18px rgba(2, 12, 44, 0.6);
-}
-
-.sky__eyebrow i {
-  display: block;
-  width: clamp(24px, 3.6vw, 52px);
-  height: 1px;
-  background: linear-gradient(90deg, rgba(204, 226, 255, 0), rgba(204, 226, 255, 0.52));
-}
-
-.sky__eyebrow i:last-child {
-  transform: scaleX(-1);
-}
-
 /* Song-style serif, light weight, moonlit ivory foil. */
 .sky__h1 {
   margin: 0;
@@ -313,55 +276,6 @@ button {
     text-shadow: none;
     filter: drop-shadow(0 2px 1px rgba(3, 16, 54, 0.32)) drop-shadow(0 10px 30px rgba(2, 12, 44, 0.48));
   }
-}
-
-.sky__sub {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0.66em;
-  margin: clamp(15px, 2.5vh, 27px) 0 0;
-  font-family: var(--f-serif);
-  font-weight: 400;
-  font-size: clamp(11.5px, 1vw, 13.5px);
-  line-height: 1;
-  letter-spacing: 0.3em;
-  color: rgba(206, 226, 255, 0.74);
-}
-
-.sky__sub-lead {
-  letter-spacing: 0.3em;
-}
-
-.sky__sub-name {
-  font-family: var(--f-brush);
-  font-weight: 400;
-  font-size: 1.72em;
-  line-height: 0.9;
-  letter-spacing: 0.06em;
-  color: #ffe3ad;
-  text-shadow: 0 0 22px rgba(255, 214, 140, 0.4);
-}
-
-.sky__sub-dot {
-  margin: 0 0.2em 0 0.08em;
-  font-style: normal;
-  font-size: 1.1em;
-  opacity: 0.5;
-}
-
-.sky__sub-age {
-  letter-spacing: 0.24em;
-}
-
-.sky__sub-age em {
-  margin-right: 0.14em;
-  font-family: var(--f-en);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 1.6em;
-  letter-spacing: 0.02em;
-  color: rgba(244, 248, 255, 0.95);
 }
 
 .sky__caption {
@@ -1468,26 +1382,9 @@ button {
     top: clamp(72px, 11.5vh, 112px);
   }
 
-  .sky__eyebrow {
-    gap: 10px;
-    margin-bottom: 15px;
-    font-size: 12.5px;
-  }
-
-  .sky__eyebrow i {
-    width: 18px;
-  }
-
   .sky__h1 {
     letter-spacing: 0.08em;
     padding-left: 0.08em;
-  }
-
-  .sky__sub {
-    gap: 0.58em;
-    margin-top: 15px;
-    font-size: 11px;
-    letter-spacing: 0.22em;
   }
 
   .sky__caption {
@@ -1679,20 +1576,12 @@ button {
 }
 
 @media (max-height: 520px) and (orientation: landscape) {
-  .sky__eyebrow {
-    display: none;
-  }
-
   .sky__title {
     top: 48px;
   }
 
   .sky__h1 {
     font-size: clamp(24px, 5vh, 36px);
-  }
-
-  .sky__sub {
-    margin-top: 8px;
   }
 
   .sky__caption {
