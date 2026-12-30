@@ -36,6 +36,14 @@
 }
 
 @font-face {
+  font-family: 'Cormorant';
+  src: url('/assets/cormorant-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Space Mono';
   src: url('/assets/space-mono-400.woff2') format('woff2');
   font-weight: 400;
@@ -71,6 +79,7 @@
   --f-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   --f-brush: 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
   --f-en: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --f-brand: 'Cormorant', 'Fraunces', Georgia, 'Times New Roman', serif;
   --f-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
@@ -777,21 +786,21 @@ button {
 .topbar__brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--f-en);
+  gap: 11px;
+  font-family: var(--f-brand);
   font-style: italic;
-  font-weight: 500;
-  font-size: clamp(12.5px, 1.05vw, 14.5px);
+  font-weight: 400;
+  font-size: clamp(17px, 1.5vw, 21px);
   line-height: 1;
-  letter-spacing: 0.09em;
-  color: rgba(250, 247, 238, 0.88);
-  text-shadow: 0 1px 16px rgba(3, 16, 52, 0.55);
+  letter-spacing: 0.1em;
+  color: rgba(250, 244, 230, 0.94);
+  text-shadow: 0 1px 18px rgba(3, 16, 52, 0.5);
 }
 
 .topbar__star {
   flex: none;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   fill: #ffe3ad;
   filter: drop-shadow(0 0 7px rgba(255, 210, 130, 0.75));
 }

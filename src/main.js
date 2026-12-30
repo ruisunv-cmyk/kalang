@@ -15,6 +15,7 @@ async function waitForFonts() {
         load('500 40px "LXGW WenKai"', '今晚，你有一颗星给家琅'),
         load('400 16px "LXGW WenKai"', '三十一岁，一颗星变成三十一颗。'),
         load('italic 500 24px "Fraunces"', 'Tonight, you have a star 31'),
+        load('italic 400 20px "Cormorant"', 'to Kalang'),
         document.fonts.ready,
       ]),
       new Promise((resolve) => window.setTimeout(resolve, 2200)),

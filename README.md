@@ -14,7 +14,7 @@
 - **开场 `src/sky.js`**：Canvas 2D 手写场景——预渲染光晕 / 星芒（四根针状主芒 + 四根斜向小芒 + 白色星核）/ 星尘三张精灵图，另有 160 余颗远星与一条斜向星尘带；单星用弹簧（K=22, C=6.6）跟随指针、自动回巢；点击后 31 颗星按网格坐标（「3」19 颗 +「1」10 颗 + 2 颗飘星）沿二次贝塞尔弧线飞出、带回弹落位；流星沿三次贝塞尔坠落，落点触发 DOM 金色闪光并交给 WebGL。
 - **蛋糕与金色威尼斯 `src/scene/`**：原样复用第一版的 Three.js 场景（`CakeWorld.js` 黑金蛋糕 + 六支蜡烛 + 星尘成形粒子，`MemoryScene.js` GPGPU 粒子照片），加上 `Backdrop.js`、`PostFX.js`（Bloom + 胶片颗粒）。`Experience.js` 是改写后的控制器：去掉第一版的 Prelude 星尘开场，改为 `begin()` 由流星落点触发；开场时 WebGL 隐藏，`?skip=wish|lit|blow|memory|forever` 可直达任一幕。
 - **音效 `src/audio/`**：沿用第一版 `AudioEngine`（氛围和弦、烛光风铃、吹气、终章钟声）与 `BlowDetector`（麦克风吹气检测）；首次点击夜空时解锁音频，终章后可用右上角「声音 ON/OFF」开关。
-- **字体**：按用字子集化——Noto Serif SC 300/400（蓝页标题、回信祝福、说明文字，象牙白渐变字）、LXGW WenKai 400/500（暗场提示与终章诗行）、Ma Shan Zheng（「家琅」与终章落款）、Fraunces Italic（英文小标与「31」）、Space Mono（终章英文落款）。
+- **字体**：按用字子集化——Noto Serif SC 300/400（蓝页标题、回信祝福、说明文字，象牙白渐变字）、LXGW WenKai 400/500（暗场提示与终章诗行）、Ma Shan Zheng（「家琅」与终章落款）、Cormorant Italic（左上角「to Kalang」报头）、Fraunces Italic（英文小标与「31」）、Space Mono（终章英文落款）。
 - **依赖**：仅 `three@0.180`（运行时）。
 
 ## 本地运行
